@@ -417,7 +417,9 @@
     .mini-label { font-size: 12px; bottom: 6px; }
     .rstack { top: 10px; right: 148px; flex-direction: row-reverse; align-items: flex-start; }
     .pills { gap: 6px; }
-    .menus { flex-direction: column; }
+    .menus { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+    .menus .lbl { display: none; } /* icon buttons in a row beside the counters */
+    .menus button:not(#ctrlBtn) { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 18px; }
     .pill { font-size: 14px; padding: 4px 10px; }
     .help { max-width: calc(100% - var(--pad-w) - 312px); }
     /* no height to stack them above the camera row: context buttons go beside the pad instead */
