@@ -1,0 +1,15 @@
+{
+ "flow": "https://elevenlabs.io/app/flows/Vz91Y9m759EC9txQ4h2q",
+ "loops": {
+  "meadow": { "id": "s4KiBF6385ddCyi7AeaQ", "level": -34, "even": 0, "prompt": "Peaceful meadow by day, soft breeze through grass with occasional distant songbirds" },
+  "night": { "id": "HitRtUy0KZlogcBvfF4Y", "level": -36, "even": 0, "prompt": "Quiet countryside at night, steady soft crickets, light breeze, a rare distant owl" },
+  "town": { "id": "OMqBAbApRgmPAq1oRclC", "level": -33, "even": 0.3, "prompt": "Medieval village market ambience, soft distant crowd murmur with no clear words, occasional cart and wooden clatter" },
+  "shore": { "id": "SLUnxSNmFwMi5ZlxHHtL", "level": -31, "even": 0.2, "prompt": "Gentle waves lapping on a sandy shore, calm sea, a few distant seagulls" },
+  "mine": { "id": "Ban5UAh3ND0KCak8BdbL", "level": -32, "even": 0, "prompt": "Deep underground cave, low hollow air drone with slow echoing water drips" },
+  "crowd": { "id": "nerI7D7d7BMx6dxKLEqr", "level": -30, "even": 0.7, "prompt": "Large outdoor arena crowd, steady excited murmur and light cheering, no clear words" },
+  "room": { "id": "dJad9TQZ4kKYdf1Z78E3", "level": -34, "even": 0, "prompt": "Cozy wooden room, small crackling fireplace, quiet and warm" }
+ },
+ "music": {
+  "music": { "id": "pxcxh5p1kA2ISsg8Dybv", "level": -28, "model": "eleven_music_v2_5", "prompt": "Calm, cozy fantasy exploration music for a farming adventure game. Gentle acoustic guitar, soft wooden flute, light harp and warm strings. Relaxed 80 BPM, major key, sparse and unobtrusive, steady energy throughout, no drums, no intro, no big ending. Instrumental." }
+ }
+}

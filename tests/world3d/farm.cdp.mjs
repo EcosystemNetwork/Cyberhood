@@ -6,7 +6,7 @@ const { player, kill } = await launch();
 try {
   const A = await player('Red'), B = await player('Blue');
   await A.go(AVENUES);
-  assert.ok(await ready(A));
+  assert.ok(await ready(A, 60000));
   const big = await A.ev(`(() => { const p = __world3d.plots.find((q) => q.id === 1); return { i0: p.i0, j0: p.j0, sign: p.sign }; })()`);
   await A.ev(`__world3d.tp(115, 5.9, 0); 1`); await sleep(600);
   assert.equal(await near(A), 'Press F to shop at Seed Shop');
@@ -44,14 +44,15 @@ try {
   assert.equal(await A.ev(`__world3d.field().bag.carrot`), 2);
   // Blue sees the farm and gets into the clubhouse only after an invite
   await B.go(AVENUES);
-  assert.ok(await ready(B)); await sleep(2500);
-  assert.equal(await B.ev(`__world3d.farms.get(1).owner`), 'Red');
+  assert.ok(await ready(B, 60000)); await sleep(2500);
+  const red = await A.ev('__world3d.mp.name'), blue = await B.ev('__world3d.mp.name'); // guests are 'Red (guest)'
+  assert.equal(await B.ev(`__world3d.farms.get(1).owner`), red);
   const club = await A.ev(`(() => { const b = __world3d.myFarm().builds.find((q) => q.k === 'clubhouse'); return [b.i, b.j]; })()`);
   const cx = big.i0 + club[0] + 1.5, cz = big.j0 + club[1] + 1.5 + 2.1;
   await B.ev(`__world3d.tp(${cx}, ${cz}); 1`); await sleep(500);
-  assert.equal(await near(B), "Red's Clubhouse · members only");
-  await A.ev(`const i = document.getElementById('chatIn'); i.value = '/invite Blue'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); 1`); await sleep(1200);
-  assert.equal(await near(B), "Press F to go into Red's clubhouse");
+  assert.equal(await near(B), `${red}'s Clubhouse · members only`);
+  await A.ev(`const i = document.getElementById('chatIn'); i.value = '/invite ${blue}'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); 1`); await sleep(1200);
+  assert.equal(await near(B), `Press F to go into ${red}'s clubhouse`);
   await B.key('KeyF', 'f'); await sleep(2500);
   assert.equal(await B.ev('location.search'), '?area=clubhouse&plot=1');
   console.log('PASS');

@@ -140,7 +140,7 @@ try {
   await A.key('KeyN', 'n'); await sleep(500);
   assert.ok(await A.ev('__world3d.smoked()') > 0, 'smoke bomb: you vanish');
   assert.equal(await A.ev('__world3d.field().bag.smoke_bomb'), 0, 'smoke bomb: it is used up');
-  assert.equal(await B.ev(`[...__world3d.ghosts.values()].find((g) => g.name === 'Red').hid`), true, 'smoke bomb: the other player cannot see you');
+  assert.equal(await B.ev(`[...__world3d.ghosts.values()].find((g) => /^Red( \\(guest\\))?$/.test(g.name)).hid`), true, 'smoke bomb: the other player cannot see you');
   await sleep(3000);
   assert.equal(await A.ev('__world3d.smoked()'), 0, 'smoke bomb: it wears off');
 

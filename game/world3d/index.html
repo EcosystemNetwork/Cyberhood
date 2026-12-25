@@ -563,6 +563,7 @@ import { makeHero3D, loadBlenderParts } from '/game/lib/hero3d.js';
 import { loadBlenderHero, makeBlenderHero } from '/game/lib/blenderhero.js';
 import { loadGlbHero, makeGlbHero, loadGlbGear, wearFor, HERO_URL, glbHeroReady, GEAR_INFO, GEAR_FOR_ITEM } from '/game/lib/glbhero.js';
 import { sfx } from '/game/lib/sfx.js';
+import { ambience, sceneMix } from '/game/lib/ambience.js';
 import { SHOPS, SELL, RECIPES, CONSUMABLES } from './shops.js';
 import { CROPS, BUILDS, ALTAR, FARM_ITEMS } from './farm.js';
 import { BLOCKS, BLOCK_IDS, MAX_H, unpack, pack, standHeight, blockedAt, raycast, canPlace } from './blocks.js';
@@ -4290,6 +4291,15 @@ function setSound(on) {
   b.setAttribute('aria-pressed', String(!sfx.muted));
   if (on) sfx.play('ui');
 }
+// background sound for where you stand: how built-up it is, how near the sea, and how dark
+let ambientAt = 0;
+const SHORE_RING = [4, 9, 14].flatMap((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [Math.cos(i * Math.PI / 4) * r, Math.sin(i * Math.PI / 4) * r, 1 - (r - 4) / 14]));
+function updateAmbience() {
+  let shore = 0;
+  if (OUTDOOR && A.sea) for (const [dx, dz, k] of SHORE_RING) if (k > shore && A.sea(P.x + dx, P.z + dz)) shore = k;
+  const part = A.partAt?.(P.x, P.z);
+  ambience.set(sceneMix({ mine: UNDER, room: INDOOR, pit: PIT, town: +!!(part ? part.a.town : A.town), shore, night: OUTDOOR ? sky.night : 0 }), !UNDER && !PIT);
+}
 setSound(!sfx.muted);
 $('soundBtn').addEventListener('click', () => setSound(sfx.muted));
 function toggleBag(open) {
@@ -6967,6 +6977,8 @@ function update(dt, now) {
     $('miniLabel').textContent = region.title.replace('Taproot ', 'The ');
   }
 
+  if (now - ambientAt >= 500) { ambientAt = now; updateAmbience(); }
+
   // walk off the map through an opening (or into a door) -> the neighbouring area
   const gx = Math.floor(P.x), gz = Math.floor(P.z);
   const exit = A.exits.find(({ edge, range: [a, b] }) =>
@@ -7045,7 +7057,7 @@ Ledger.load();
 
 SPAWN_LIST.forEach((entry, i) => spawnMonster(entry, i));
 // debug hook for tests and screenshots: __world3d.tp(x, z) teleports, .P is the player state
-window.__world3d = { sfx, P, ghosts, guild: () => guildView, openGuild, spawnDrop, pools: () => poolView, openPools, orchard: () => orchardView, openOrchard, fenn: FENN, arena, social, party: () => party, trade: () => trade, target: () => target, ladders: LADDERS, action: () => action && action.text, runAction: () => action && action.run(),
+window.__world3d = { sfx, ambience, P, ghosts, guild: () => guildView, openGuild, spawnDrop, pools: () => poolView, openPools, orchard: () => orchardView, openOrchard, fenn: FENN, arena, social, party: () => party, trade: () => trade, target: () => target, ladders: LADDERS, action: () => action && action.text, runAction: () => action && action.run(),
   // can you walk (4-way, over the collision grid) from one tile to another?
   walkable: (x0, y0, x1, y1) => { const seen = new Set([`${x0},${y0}`]), q = [[x0, y0]]; while (q.length) { const [x, y] = q.pop(); if (x === x1 && y === y1) return true;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = `${nx},${ny}`; if (!seen.has(k) && blocked[ny] && blocked[ny][nx] === false) { seen.add(k); q.push([nx, ny]); } } } return false; },

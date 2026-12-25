@@ -1,5 +1,6 @@
-// Sound effects drawn in code, like the art: every sound is a few oscillators and noise bursts
-// through the Web Audio API, so there are no audio files to load.
+// Sound effects. The real sounds are short recordings in game/assets/sfx (made with ElevenLabs,
+// cut and levelled by tools/sfx/build.py), loaded after the first input. Every sound also has a
+// version drawn in code (SOUNDS), which plays until its recording is ready or if it can't load.
 //
 //   import { sfx } from '/game/lib/sfx.js';
 //   sfx.play('hit');                 // by name (see SOUNDS)
@@ -10,7 +11,7 @@
 // and anything played before it is dropped.
 
 const KEY = 'taproot_sfx';
-let ctx = null, master = null, noiseBuf = null;
+let ctx = null, master = null, bed = null, noiseBuf = null; // bed: background sound, see ambience.js
 let muted = false, volume = 0.6;
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || '{}');
@@ -29,9 +30,50 @@ function boot() {
   master = ctx.createGain();
   master.gain.value = muted ? 0 : volume;
   master.connect(comp).connect(ctx.destination);
+  bed = ctx.createGain(); // past the compressor, so a loud hit doesn't duck the music
+  bed.gain.value = master.gain.value;
+  bed.connect(ctx.destination);
+  // a hidden tab goes quiet
+  document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else ctx.resume(); });
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  loadClips();
+}
+
+// Recordings: how many takes each sound has (hit-1.mp3, hit-2.mp3, ...). tests/sfx-clips.test.mjs checks it.
+export const CLIPS = {
+  swing: 3, hit: 3, kill: 2, hurt: 3, faint: 1, cast: 2, boom: 2, parry: 2, splat: 1, throw: 2,
+  crate: 2, chill: 1, poof: 1, jump: 2, jump2: 1, land: 1, step: 4, coin: 3, pickup: 1, levelup: 1,
+  heal: 1, win: 1, buy: 2, craft: 1, equip: 2, plant: 2, harvest: 2, build: 3, break: 4, claim: 1,
+  ui: 1, open: 1, close: 1, chat: 1, ask: 1,
+};
+// Sounds heard over and over get a slightly different pitch each time.
+const VARY = { step: 0.08, hit: 0.06, swing: 0.06, break: 0.06, build: 0.05, coin: 0.03, pickup: 0.03, plant: 0.05, harvest: 0.05, jump: 0.04, land: 0.05, cast: 0.04, boom: 0.05, hurt: 0.05, throw: 0.05, splat: 0.05 };
+const clips = {}; // name -> decoded takes
+const lastTake = {};
+async function loadClips() {
+  await Promise.all(Object.entries(CLIPS).flatMap(([name, n]) => Array.from({ length: n }, async (_, i) => {
+    try {
+      const res = await fetch(new URL(`../assets/sfx/${name}-${i + 1}.mp3`, import.meta.url));
+      if (!res.ok) return;
+      const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+      (clips[name] = clips[name] || []).push(buf);
+    } catch (e) {} // the drawn version plays instead
+  })));
+}
+function playClip(name) {
+  const takes = clips[name];
+  if (!takes) return false;
+  let i = Math.floor(Math.random() * takes.length);
+  if (takes.length > 1 && i === lastTake[name]) i = (i + 1) % takes.length; // never the same take twice running
+  lastTake[name] = i;
+  const src = ctx.createBufferSource();
+  src.buffer = takes[i];
+  src.playbackRate.value = 1 + (Math.random() * 2 - 1) * (VARY[name] || 0);
+  src.connect(out);
+  src.start();
+  return true;
 }
 for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, boot, { capture: true, passive: true });
 
@@ -122,9 +164,11 @@ const GAP = { step: 0.12, hit: 0.03, coin: 0.05, pickup: 0.05 }; // seconds betw
 export const sfx = {
   get muted() { return muted; },
   get volume() { return volume; },
+  get audio() { return ctx && ctx.state === 'running' ? { ctx, bus: bed } : null; }, // for ambience.js
   get ready() { return !!ctx && ctx.state === 'running'; },
   count: 0, // sounds actually started (tests read this)
   log: [], // names of the last few sounds started, newest last
+  get loaded() { return Object.fromEntries(Object.entries(clips).map(([k, v]) => [k, v.length])); }, // recordings ready to play
   play(name, { dist = 0, vol = 1 } = {}) {
     const make = SOUNDS[name];
     if (!make || muted || !ctx || ctx.state !== 'running') return false;
@@ -136,19 +180,19 @@ export const sfx = {
     out = ctx.createGain();
     out.gain.value = k;
     out.connect(master);
-    try { make(); } catch (e) { return false; }
+    try { if (!playClip(name)) make(); } catch (e) { return false; }
     this.count++;
     this.log.push(name); if (this.log.length > 24) this.log.shift();
     return true;
   },
   setMuted(m) {
     muted = !!m; save();
-    if (master) master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02);
+    for (const g of [master, bed]) if (g) g.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02);
     return muted;
   },
   toggle() { return this.setMuted(!muted); },
   setVolume(v) {
     volume = Math.min(1, Math.max(0, +v || 0)); save();
-    if (master && !muted) master.gain.setTargetAtTime(volume, ctx.currentTime, 0.02);
+    for (const g of [master, bed]) if (g && !muted) g.gain.setTargetAtTime(volume, ctx.currentTime, 0.02);
   },
 };
