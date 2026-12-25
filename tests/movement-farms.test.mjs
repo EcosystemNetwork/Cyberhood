@@ -96,7 +96,7 @@ test('an old farm comes along with the import, rebuilt under the plot rules', ()
   assert.equal(f.crops['0,0'].t, T0);                               // so none come in ripe
   assert.deepEqual(f.boost, [0, 0]);                                // no free altar boost
   assert.equal(unpack(f.blocks, 8, 8).count(), 3);
-  assert.deepEqual(f.members, ['pal', 'a'.repeat(16)]);
+  assert.deepEqual(f.members, ['pal', 'a'.repeat(24)]);              // room for a name and ' (guest)'
 });
 
 test('the farm is paid for out of the same import budget', () => {

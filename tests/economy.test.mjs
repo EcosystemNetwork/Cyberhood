@@ -190,6 +190,12 @@ test('clubhouse members', () => {
   run({ t: 'invite', who: 'pal' }); run({ t: 'invite', who: 'pal' }); run({ t: 'invite', who: 'bud' });
   run({ t: 'kick', who: 'pal' });
   assert.deepEqual(s.farm.members, ['bud']);
+  const guest = 'Sixteen Letters! (guest)'; // the longest name there is
+  assert.equal(guest.length, 24);
+  run({ t: 'invite', who: guest });
+  assert.deepEqual(s.farm.members, ['bud', guest]);
+  run({ t: 'kick', who: guest });
+  assert.deepEqual(s.farm.members, ['bud']);
 });
 
 test('caster numbers match the weapons in /game/lib/hero3d.js', async () => {

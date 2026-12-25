@@ -231,6 +231,7 @@ export const zoneOf = (types) => Object.keys(ZONES).find((z) => z !== 'wild' && 
 export const MAX_PENDING = 30;   // uncollected drops kept per kind
 export const BAG_MAX = 99999;
 export const MAX_MEMBERS = 20;
+export const MEMBER_NAME = 24; // a player's 16 characters, and ' (guest)' for those without an account
 /* The two taps on farm and loot income. Shops buying from players is where new gold comes from
    (crops, drops, ores), so each account can sell shops at most SELL_DAY_GOLD a day; past that,
    Old Fenn's pools (pools.js) trade with other players, which makes no new gold. And a plot holds
@@ -405,7 +406,7 @@ function importFarm(s, f, budget, ctx) {
   });
   farm.blocks = pack(vox);
   farm.members = [...new Set((Array.isArray(f.members) ? f.members : []).filter((x) => typeof x === 'string' && x.trim())
-    .map((x) => x.trim().slice(0, 16)))].slice(0, MAX_MEMBERS);
+    .map((x) => x.trim().slice(0, MEMBER_NAME)))].slice(0, MAX_MEMBERS);
   s.farm = farm;
   return budget;
 }
@@ -722,7 +723,7 @@ function applyOne(s, a, ctx) {
     }
     case 'invite': case 'kick': {
       if (!farm) return 'no plot';
-      const who = String(a.who || '').trim().slice(0, 16);
+      const who = String(a.who || '').trim().slice(0, MEMBER_NAME);
       if (!who) return 'who?';
       farm.members = (farm.members || []).filter((m) => m !== who);
       if (a.t === 'invite') {

@@ -6401,7 +6401,7 @@ function updateFarm(dt, now) {
 }
 // chat commands for clubhouse owners: /invite name, /kick name, /members
 function farmCommand(txt) {
-  const [cmd, ...rest] = txt.trim().split(/\s+/), who = rest.join(' ').slice(0, 16);
+  const [cmd, ...rest] = txt.trim().split(/\s+/), who = rest.join(' ').slice(0, 24); // economy.js MEMBER_NAME
   if (!['/invite', '/kick', '/members'].includes(cmd)) return false;
   if (!myFarm) { chatLine('', 'You need a plot (and a clubhouse) first.', true); return true; }
   myFarm.members ||= [];
