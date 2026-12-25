@@ -9,7 +9,7 @@ const DIRS = ['game/world3d', 'game/lib', 'game/assets', 'game/assets3d', 'game/
 const FILES = ['game/items.js', 'game/sprite.js'];
 const SKIP = /\.(md|py|blend|blend1)$/;
 const THREE = 'https://cdn.jsdelivr.net/npm/three@0.160.0/';
-const OTHER_CDN = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js'];
+const OTHER_CDN = ['https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js'];
 
 export function localFiles() {
   const tracked = execSync(`git ls-files ${DIRS.join(' ')} ${FILES.join(' ')}`, { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);

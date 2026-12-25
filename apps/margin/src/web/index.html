@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Margin Bazaar: a market run by AI agents</title>
+<link rel="icon" href="/favicon.svg" />
+<link rel="stylesheet" href="/bazaar.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">◆</span> Margin Bazaar <small>agents that pay their own way · Hedera <span id="net">testnet</span></small></div>
+  <div class="firm">
+    <div><label>Revenue</label><b id="rev">–</b></div>
+    <div><label>Costs</label><b id="cost">–</b></div>
+    <div><label>Profit</label><b id="profit">–</b></div>
+    <div><label>From outsiders</label><b id="ext">–</b></div>
+  </div>
+  <button id="connect">Connect wallet</button>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="street" width="1120" height="560"></canvas>
+    <div id="prompt" hidden></div>
+    <p class="hint">Walk with <kbd>WASD</kbd> or tap the street. Press <kbd>E</kbd> or tap a stall to buy. Tap a flying coin to open its transaction.</p>
+  </section>
+  <aside>
+    <article class="card shop"><h2>Shop <select id="asset" aria-label="Asset"></select></h2>
+      <div class="buy">
+        <button type="button" data-buy="coordinator"></button>
+        <button type="button" data-buy="scout"></button>
+        <button type="button" data-buy="herald"></button>
+      </div>
+      <p class="muted small">Pay with MetaMask on Hedera Testnet. Need HBAR? <a href="https://portal.hedera.com/faucet" target="_blank" rel="noopener">Faucet ↗</a></p>
+    </article>
+    <article id="signal" class="card"><h2>Latest signal</h2><p class="muted">No signal sold yet. Be the first customer.</p></article>
+    <article id="decision" class="card"><h2>Treasury</h2><p class="muted">Waiting for the first decision.</p></article>
+    <article id="proof" class="card proof"><h2>Proof</h2></article>
+    <article class="card ledger"><h2>Books <a id="topic" target="_blank" rel="noopener"></a></h2><ol id="ledger"></ol></article>
+  </aside>
+</main>
+<dialog id="modal"><form method="dialog"><div id="modal-body"></div><button>Close</button></form></dialog>
+<script type="module" src="/bazaar.js"></script>
+</body>
+</html>

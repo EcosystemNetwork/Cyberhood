@@ -14,6 +14,8 @@
 import { SHOPS, SELL, RECIPES, CONSUMABLES } from './shops.js';
 import { CROPS, BUILDS, ALTAR } from './farm.js';
 import { BLOCKS, unpack, pack, canPlace } from './blocks.js';
+import { newQuests, normQuests, questAction, questEvent } from './quests.js';
+import { newWild, normWild, wildAction } from './wilds.js';
 import { GUILD_ITEMS, newGuild, normGuild, guildAction, heroById, heroBusy, allyKit, petOf, ALLY, ALLY_CD_SLACK } from './guild.js';
 
 // Each monster's HP and walking speed (tiles a second), and what it pays out: XP on the kill,
@@ -46,12 +48,12 @@ export const GEAR_DROPS = {
 };
 // All catalog items grouped by slot → [common[], uncommon[], rare[], legendary[]].
 const GEAR_BY_SLOT = {
-  head:  [['iron_helm','wizard_hat','ranger_hood','rogue_hood'],['chain_coif','pirate_tricorn'],['gold_crown','horned_helm'],['dragon_crown']],
-  eyes:  [['round_specs','eyepatch'],['shadow_visor','sun_goggles'],['mystic_monocle'],['dragons_gaze']],
-  body:  [['steel_armor','mage_robe','ranger_tunic','rogue_tunic'],['leather_vest','chainmail'],['pirate_coat'],['phoenix_plate']],
-  rhand: [['iron_sword','oak_staff','hunter_bow','shadow_dagger','apprentice_wand'],['composite_bow','cutlass','boomerang','fire_wand','ice_wand'],['ember_blade','trident','thunder_staff'],['void_blade','inferno_staff']],
-  lhand: [['wooden_shield','iron_buckler','tome_of_sparks','lantern'],['tower_shield','ships_compass'],['crystal_orb','captains_hook','mirror_shield'],['aegis']],
-  feet:  [['leather_boots','sea_boots'],['swift_sandals','iron_greaves'],['winged_boots','shadow_treads','hermes_sandals','windrunner_boots'],['dragons_stride']],
+  head:  [['iron_helm','wizard_hat','ranger_hood','rogue_hood','straw_hat'],['chain_coif','pirate_tricorn'],['gold_crown','horned_helm'],['dragon_crown']],
+  eyes:  [['round_specs','eyepatch'],['shadow_visor','sun_goggles','bloom_shades'],['mystic_monocle'],['dragons_gaze']],
+  body:  [['steel_armor','mage_robe','ranger_tunic','rogue_tunic','farmer_overalls'],['leather_vest','chainmail'],['pirate_coat'],['phoenix_plate']],
+  rhand: [['iron_sword','oak_staff','hunter_bow','shadow_dagger','apprentice_wand','garden_scythe'],['composite_bow','cutlass','boomerang','fire_wand','ice_wand','copper_axe'],['ember_blade','trident','thunder_staff','war_hammer','crystal_spear','moon_staff'],['void_blade','inferno_staff']],
+  lhand: [['wooden_shield','iron_buckler','tome_of_sparks','lantern'],['tower_shield','ships_compass','bark_shield'],['crystal_orb','captains_hook','mirror_shield'],['aegis']],
+  feet:  [['leather_boots','sea_boots','garden_clogs'],['swift_sandals','iron_greaves'],['winged_boots','shadow_treads','hermes_sandals','windrunner_boots'],['dragons_stride']],
 };
 const GEAR_SLOTS = Object.keys(GEAR_BY_SLOT);
 // Max bonus per stat (at ilvl 10, legendary). Scales down with ilvl and rarity.
@@ -105,6 +107,7 @@ export const CASTERS = {
   inferno_staff:   { cd: 0.6,  range: 16, aoe: 1.8 },
   ice_wand:        { cd: 0.5,  range: 15 },
   thunder_staff:   { cd: 0.8,  range: 16, chain: 2 },
+  moon_staff:      { cd: 0.65, range: 15, aoe: 1.4 },
   boomerang:       { cd: 1.1,  range: 9, boomerang: true },
 };
 /* Where things are. Each hit says where the player and the monster stood (tiles, on the map's
@@ -271,7 +274,7 @@ export const BAG_ITEMS = new Set([
 
 export function newEcon() {
   return { gold: 0, xp: 0, kills: 0, bag: {}, loot: [], gearInv: [], pending: { gold: {}, item: {} }, rl: {}, imported: false, foes: {}, hands: {}, clock: null,
-    sea: { gen: {}, back: {}, last: null }, guild: newGuild() };
+    sea: { gen: {}, back: {}, last: null }, guild: newGuild(), qlog: newQuests(), wild: newWild() };
 }
 // Fills in anything missing from a saved economy (older rows, new fields).
 export function normEcon(e) {
@@ -289,6 +292,8 @@ export function normEcon(e) {
     sea: { gen: { ...((e.sea && e.sea.gen) || {}) }, back: { ...((e.sea && e.sea.back) || {}) }, last: (e.sea && e.sea.last) || null },
     pos: Array.isArray(e.pos) ? [...e.pos] : null,
     guild: normGuild(e.guild),
+    qlog: normQuests(e.qlog), // quests.js
+    wild: normWild(e.wild), // wilds.js
     lp: Object.fromEntries(Object.entries((e.lp && typeof e.lp === 'object' && e.lp) || {}).filter(([, n]) => Number.isSafeInteger(n) && n > 0)), // pool shares (pools.js)
     bound: Number.isSafeInteger(e.bound) && e.bound > 0 ? e.bound : 0,
     boundGear: Array.isArray(e.boundGear) ? e.boundGear.filter((id) => typeof id === 'string') : [],
@@ -337,6 +342,7 @@ function credit(e, type, now, rand = Math.random) {
   const m = MONSTER_LOOT[type];
   if (!take(e, LIMITS['kill:' + type] ? 'kill:' + type : 'kill', now)) return 'too fast';
   e.xp += m.xp; e.kills += 1;
+  questEvent(e.qlog, 'kill', type);
   e.pending.gold[type] = Math.min(MAX_PENDING, (e.pending.gold[type] || 0) + 1);
   e.pending.item[m.drop] = Math.min(MAX_PENDING, (e.pending.item[m.drop] || 0) + 1);
   const gd = GEAR_DROPS[type];
@@ -431,7 +437,7 @@ function applyOne(s, a, ctx) {
 
   switch (a.t) {
     case 'area': { // { z: zone }: a new map loaded: the monsters of the last one are gone, and you're somewhere new
-      e.foes = {}; e.hands = {}; e.pos = null;
+      e.foes = {}; e.hands = {}; e.pos = null; e.wild.pos = null;
       const z = a.z === undefined ? 'wild' : a.z;
       if (!Object.prototype.hasOwnProperty.call(ZONES, z)) return 'bad area';
       if (z !== (e.zone || 'wild') && !take(e, 'zone', now)) return 'too fast';
@@ -443,6 +449,7 @@ function applyOne(s, a, ctx) {
       if (![x, z, at].every(Number.isFinite)) return 'bad warp';
       if (!take(e, 'warp', now)) return 'too fast';
       e.pos = [x, z, at];
+      e.wild.pos = null; // the walk back is measured afresh
       return '';
     }
     case 'spawn': { // { id, m }: a monster appeared, with full HP
@@ -586,6 +593,7 @@ function applyOne(s, a, ctx) {
       if (sold + SELL[a.id] * n > SELL_DAY_GOLD) return 'shops are full today';
       e.sold = [day, sold + SELL[a.id] * n];
       add(e.bag, a.id, -n); e.gold += SELL[a.id] * n;
+      questEvent(e.qlog, 'sold', a.id, SELL[a.id] * n);
       return '';
     }
     case 'craft': {
@@ -597,6 +605,7 @@ function applyOne(s, a, ctx) {
       for (const [k, n] of Object.entries(r.needs)) add(e.bag, k, -n);
       e.gold -= r.gold || 0;
       if (gear) s.owned.push(r.id); else add(e.bag, r.id, r.qty || 1);
+      questEvent(e.qlog, 'craft', r.id);
       return '';
     }
     case 'gdrop': { // discard a gear instance from the stash by uid
@@ -635,6 +644,7 @@ function applyOne(s, a, ctx) {
       sea.back[slot] = at + BARREL_RESPAWN_MS;
       sea.last = [x, z, at];
       e.gold += BARREL_GOLD;
+      questEvent(e.qlog, 'barrel', '*');
       return '';
     }
 
@@ -654,6 +664,7 @@ function applyOne(s, a, ctx) {
       if (!has(e.bag, a.k + '_seed', 1)) return 'no seeds';
       add(e.bag, a.k + '_seed', -1);
       farm.crops[key] = { k: a.k, t: now };
+      questEvent(e.qlog, 'plant', a.k);
       return '';
     }
     case 'harvest': {
@@ -663,6 +674,7 @@ function applyOne(s, a, ctx) {
       if (cropProgress(farm, c, now + HARVEST_SLACK_MS, minute) < 1) return 'not ripe';
       add(e.bag, c.k, CROPS[c.k].yield);
       delete farm.crops[key];
+      questEvent(e.qlog, 'harvest', c.k);
       return '';
     }
     case 'offer': {
@@ -773,7 +785,13 @@ function applyOne(s, a, ctx) {
       return '';
     }
   }
-  if (a.t.startsWith('g_')) return guildAction(e.guild, e, a, { now, minute, rand: ctx.rand }, add, has); // the Guild (guild.js)
+  if (a.t.startsWith('g_')) { // the Guild (guild.js)
+    const why = guildAction(e.guild, e, a, { now, minute, rand: ctx.rand }, add, has);
+    if (!why && a.t === 'g_recruit') questEvent(e.qlog, 'recruit', '*');
+    return why;
+  }
+  if (a.t.startsWith('q_')) return questAction(e.qlog, e, a, { now }, add); // quests (quests.js)
+  if (a.t.startsWith('w_')) return wildAction(e.wild, e, a, { now, dev: ctx.dev, add, clock: (at) => clockOk(e, at, now, ctx.sent), quest: (ev, key) => questEvent(e.qlog, ev, key) }); // the Wilds (wilds.js)
   return 'unknown action';
 }
 
@@ -811,4 +829,4 @@ export function swapTerms(e, give, get) {
   for (const [id, n] of Object.entries(get.items)) add(e.bag, id, n);
 }
 
-export const publicEcon = (e) => ({ gold: e.gold, xp: e.xp, kills: e.kills, bag: e.bag, loot: e.loot, gearInv: e.gearInv || [], imported: e.imported, barrels: (e.sea && e.sea.gen) || {}, guild: e.guild || newGuild(), lp: e.lp || {} });
+export const publicEcon = (e) => ({ gold: e.gold, xp: e.xp, kills: e.kills, bag: e.bag, loot: e.loot, gearInv: e.gearInv || [], imported: e.imported, barrels: (e.sea && e.sea.gen) || {}, guild: e.guild || newGuild(), lp: e.lp || {}, qlog: e.qlog || newQuests(), wild: normWild(e.wild) });

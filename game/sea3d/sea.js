@@ -16,6 +16,7 @@
      pitch and roll follow the waves, it leans into turns, the sail billows
      with speed and furls when stopped. Islands and galleons push it back.
    ============================================================================ */
+import { artful } from '/game/lib/uiart.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -23,9 +24,12 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeHero3D } from '/game/lib/hero3d.js';
 import { toon, buildIslands, buildPlayerBoat, buildGalleon, buildBarrel, buildGull, buildDolphin, jollyTexture } from './world.js';
+import { PRESETS, STORE_KEY as GFX_KEY, pickPreset, pixelRatio, createGovernor } from '../world3d/gfx.js';
 import { BARREL_GOLD, BARREL_SLOTS, BARREL_RESPAWN_MS, SEA_R, barrelSpot } from '../world3d/economy.js';
+import { normQuests, questEvent } from '../world3d/quests.js';
 
 const $ = (id) => document.getElementById(id);
+let chipIcon = ''; // what the prompt chip shows now
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -41,8 +45,12 @@ const save = () => { try { localStorage.setItem(FIELD_KEY, JSON.stringify(field)
 
 /* ---------- renderer, scene, lights ---------- */
 const canvas = $('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// The graphics preset picked ashore (world3d's gear button) applies at sea too; high if none was.
+const Q = new URLSearchParams(location.search);
+const GFX = pickPreset({ url: Q.get('gfx'), saved: (() => { try { return localStorage.getItem(GFX_KEY); } catch (e) { return null; } })() });
+const governor = createGovernor({ min: PRESETS[GFX].minScale }), GOVERN = Q.get('governor') !== '0';
+const renderer = new THREE.WebGLRenderer({ canvas }); // MSAA comes from the composer's target below
+renderer.setPixelRatio(pixelRatio(GFX, devicePixelRatio));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -56,16 +64,29 @@ scene.add(new THREE.HemisphereLight('#e8f6ff', '#2a7aa8', 1.35));
 const SUN_DIR = new THREE.Vector3(0.5, 0.75, 0.35).normalize();
 const sun = new THREE.DirectionalLight('#fff4dc', 2.3);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(PRESETS[GFX].shadowMap, PRESETS[GFX].shadowMap);
 Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 220 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
 
-const composer = new EffectComposer(renderer);
+// The composer's default target has no samples, so antialias on the canvas did nothing: multisample here.
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.86));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.86);
+bloom.enabled = PRESETS[GFX].bloom;
+composer.addPass(bloom);
 composer.addPass(new OutputPass());
+// Size everything for the window, the preset and the governor's scale. Also run once here: given its
+// own target, the composer applies the pixel ratio twice to its passes until it is next resized.
+function applyScale() {
+  const pr = pixelRatio(GFX, devicePixelRatio, GOVERN ? governor.scale : 1);
+  renderer.setPixelRatio(pr);
+  renderer.setSize(innerWidth, innerHeight);
+  composer._pixelRatio = pr; // setPixelRatio() would resize every target twice
+  composer.setSize(innerWidth, innerHeight);
+}
+applyScale();
 
 /* ---------- sky dome with a sun ---------- */
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({
@@ -194,7 +215,7 @@ const barrels = Array.from({ length: BARREL_SLOTS }, (_, slot) => {
 });
 const placeBarrel = (b) => { [b.x, b.z] = barrelSpot(b.slot, barrelGen[b.slot] || 0); };
 // for the browser tests (tests/economy.e2e.mjs)
-window.__sea3d = { B, barrels, barrelGen, field: () => field };
+window.__sea3d = { gfx: () => ({ preset: GFX, scale: governor.scale, pixelRatio: renderer.getPixelRatio(), shadowMap: sun.shadow.mapSize.x, bloom: bloom.enabled, bloomW: bloom.renderTargetBright.width }), B, barrels, barrelGen, field: () => field };
 const gulls = Array.from({ length: 16 }, (_, i) => {
   const b = buildGull(), I = islands[i % islands.length];
   scene.add(b.g);
@@ -294,8 +315,7 @@ tap('upBtn', sailUp); tap('downBtn', sailDown); tap('camBtn', cycleCam); tap('ac
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  composer.setSize(innerWidth, innerHeight);
+  applyScale();
 });
 
 /* ---------- docking and looting ---------- */
@@ -450,7 +470,9 @@ function update(dt) {
     if (Math.hypot(b.x - B.x, b.z - B.z) < 3) {
       b.gone = BARREL_RESPAWN_MS / 1000 + 0.5; b.g.visible = false;
       barrelGen[b.slot] = (barrelGen[b.slot] || 0) + 1;
-      field.gold += BARREL_GOLD; save(); updateHud();
+      field.gold += BARREL_GOLD;
+      field.qlog = normQuests(field.qlog); questEvent(field.qlog, 'barrel', '*'); // quests.js (online, the server counts it too)
+      save(); updateHud();
       Ledger.act({ t: 'barrel', slot: b.slot, at: Math.round(performance.timeOrigin + performance.now()) });
       floatText(b.x, 3, b.z, `+${BARREL_GOLD} gold`, '#ffd34a');
       splash(b.x, b.z, 8, 0.3);
@@ -516,7 +538,7 @@ function update(dt) {
     if (I) { chip = I.name; icon = '🏝'; } else if (dc > SEA_R - 20) { chip = 'The edge of the known sea'; icon = '🧭'; }
   }
   $('chip').hidden = !chip;
-  if (chip) { $('chipText').textContent = chip; $('chip').querySelector('.dot').textContent = icon; }
+  if (chip) { $('chipText').textContent = chip; if (chipIcon !== icon) { chipIcon = icon; $('chip').querySelector('.dot').innerHTML = artful(icon); } }
   $('actBtn').hidden = !action;
   if (action) $('actText').textContent = action.run === dock ? 'Dock' : 'Loot';
   $('sailText').textContent = gust ? 'Gust!' : SAIL_NAMES[B.level];
@@ -541,7 +563,8 @@ function update(dt) {
 
 setTimeout(() => { $('fade').style.opacity = 0; }, 60);
 (function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const rawDt = clock.getDelta(), dt = Math.min(rawDt, 0.05);
+  if (GOVERN) { const was = governor.scale; if (governor.push(rawDt * 1000, performance.now()) !== was) applyScale(); }
   update(dt);
   composer.render();
   requestAnimationFrame(frame);

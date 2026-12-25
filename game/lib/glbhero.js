@@ -38,7 +38,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { buildWeapon } from '/game/lib/hero3d.js';
+import { buildWeapon, followPet } from '/game/lib/hero3d.js';
+import { addExtras, isHat } from '/game/lib/glbextras.js';
+import { dressOutfit } from '/game/lib/glboutfit.js';
 
 const HEIGHT = 1.55; // matches HERO_H in world3d
 // Speeds (m/s, at HEIGHT) the walk / run clips cover with planted feet, measured in Blender.
@@ -155,7 +157,7 @@ export const GEAR_URL = {
   leather_boots: '/game/assets/3ditems/leather_boots_game.glb',
   medieval_tunic: '/game/assets/3ditems/medieval_tunic_game.glb',
 };
-export const GEAR_FOR_ITEM = { ranger_hood: 'green_cloak', ranger_tunic: 'green_cloak', leather_boots: 'leather_boots' };
+export const GEAR_FOR_ITEM = { ranger_hood: 'green_cloak', ranger_tunic: 'green_cloak', rogue_hood: 'green_cloak', leather_boots: 'leather_boots' };
 // The wardrobe (the Outfit rows in the world's bag): each piece's name and the part of the body it
 // goes on. One piece per part: putting one on takes off whatever was there.
 export const GEAR_INFO = {
@@ -262,6 +264,7 @@ export function makeGlbHero(look = {}) {
   model.traverse((o) => { if (o.isSkinnedMesh) bodies.push(o); });
   const hide = {};
   for (const id of wear) attachGear(model, GEAR[id], hide);
+  dressOutfit({ model, skins: bodies, eq }); // armour, robes, boots (before hideUnder: plates are fitted to the whole body)
   hideUnder(bodies, hide);
   // the hooded cloak carries its hood twice: up (hood) and pushed back onto the shoulders (cowl)
   const hoodUp = [], hoodDown = [];
@@ -270,12 +273,14 @@ export function makeGlbHero(look = {}) {
     if (/^hood(_\d+)?$/.test(o.name)) hoodUp.push(o);
     else if (/^cowl(_\d+)?$/.test(o.name)) hoodDown.push(o);
   });
-  let hood = hoodUp.length ? look.hood !== false : null;
+  let hat = null; // worn instead of the raised hood (glbextras.js)
+  let hood = hoodUp.length ? look.hood !== false && !isHat(eq.head) : null;
   const setHood = (up) => {
     if (hood === null) return null;
     hood = !!up;
     for (const o of hoodUp) o.visible = hood;
     for (const o of hoodDown) o.visible = !hood;
+    if (hat) hat.visible = !hood;
     return hood;
   };
   setHood(hood);
@@ -437,8 +442,10 @@ export function makeGlbHero(look = {}) {
   const R = hold(B.handR, eq.rhand, -1), Lh = hold(B.handL, eq.lhand, 1);
   // the back mounts are measured on idle's first frame: the GLB's bind pose (what the hand mounts
   // above are aimed from) holds the chest at a different angle from any pose the game shows
+  mixer.update(0);
+  const extras = addExtras({ root, bone, bodies, cloth: gearMeshes, eq }), pet = extras.pet; // hats, shields, off-hand items, pets
+  hat = extras.hat;
   if (R || Lh) {
-    mixer.update(0);
     model.updateMatrixWorld(true);
     // one mount per hood state (the hood up and the hood down cover the back differently)
     const h0 = hood;
@@ -804,6 +811,7 @@ export function makeGlbHero(look = {}) {
 
       // ---- 9 cape, last, so it reacts to the final pose
       simCape(dt, st.speed, pos.y);
+      if (pet && root.parent) followPet(pet, root.parent, root, dt, st.clock);
     },
     hurt() { st.hurt = HURT; st.hurtClip = pick(HITS.filter(has).length ? HITS.filter(has) : ['hit']); },
     emote(name = 'happy') {
@@ -811,8 +819,8 @@ export function makeGlbHero(look = {}) {
       if (opts.length) startGesture(pick(opts), false);
     },
     fidget(name) { return startGesture(name || pick(FIDGETS.filter(has)), true); },
-    dispose() { mixer.stopAllAction(); trail.removeFromParent(); tGeo.dispose(); },
-    setVisible(v) { root.visible = v; },
+    dispose() { mixer.stopAllAction(); trail.removeFromParent(); tGeo.dispose(); if (pet) pet.g.removeFromParent(); },
+    setVisible(v) { root.visible = v; if (pet) pet.g.visible = v; },
     canSheathe: !!((R && R.back) || (Lh && Lh.back)), // holding something that can go on the back
   };
 }

@@ -28,9 +28,12 @@
     rogue_tunic:  { tex: 'cloth', shirt: '#3c3c4a', sleeves: 'long', bracer: '#26232e', pants: '#2c2c38', boots: '#1f1d26', bootTop: 41, belt: '#2a2430', buckle: '#9aa3b0', extra: 'rogue' },
     chainmail:    { tex: 'mail', shirt: '#9aa3b0', sleeve: '#8a93a2', sleeves: 'long', gloves: '#8a93a2', pants: '#5a6270', boots: '#4a4450', belt: '#5a4632', buckle: '#c8ccd4', extra: 'chain' },
     pirate_coat:  { tex: 'cloth', shirt: '#b02a2c', sleeves: 'long', pants: '#2a2a34', boots: '#1f1d26', bootTop: 39, belt: '#1a1620', buckle: '#e0b450', extra: 'coat' },
+    farmer_overalls: { tex: 'cloth', shirt: '#d8573f', sleeves: 'short', pants: '#3f62a8', boots: '#6b4226', extra: 'overalls' },
+    silkweave_robe: { tex: 'fold', shirt: '#f2dbe6', sleeves: 'wide', boots: '#a52a3e', belt: '#a52a3e', robe: true, extra: 'robe' },
+    golem_plate:  { tex: 'plate', shirt: '#6d6a78', sleeve: '#565364', sleeves: 'long', gloves: '#565364', pants: '#4a4756', boots: '#5d5a6a', belt: '#3a3846', buckle: '#4fe0ff', extra: 'golem' },
   };
   // Footwear recolours the boots themselves, so it works in every walk frame.
-  const FEET_COLOR = { leather_boots: '#6b4226', swift_sandals: '#b07a46', iron_greaves: '#8f98a6', dragons_stride: '#7a1a24', sea_boots: '#26232e', shadow_treads: '#3a1a5a' };
+  const FEET_COLOR = { leather_boots: '#6b4226', swift_sandals: '#b07a46', iron_greaves: '#8f98a6', dragons_stride: '#7a1a24', sea_boots: '#26232e', shadow_treads: '#3a1a5a', garden_clogs: '#3f9a4a', silk_slippers: '#e88ab4' };
 
   const EXTRAS = {
     tee(d) { d.fill(18, 23, 21, 23, 'skinArm'); d.fill(19, 24, 20, 24, 'skinArm'); },
@@ -44,6 +47,8 @@
       d.fill(19, 24, 20, 43, 'trim'); d.fill(11, 44, 28, 44, 'trim'); d.sym(9, 33, 13, 33, 'trim');
       d.fill(14, 45, 18, 45, 'boot'); d.fill(21, 45, 25, 45, 'boot');
     },
+    overalls(d) { d.fill(16, 27, 23, 34, 'pants'); d.sym(16, 23, 17, 27, 'pants'); d.px(16, 27, 'button'); d.px(23, 27, 'button'); },
+    golem(d) { d.sym(9, 22, 13, 26, 'rock'); d.fill(16, 26, 23, 32, 'rock'); d.fill(19, 28, 20, 30, 'core'); },
     ranger(d) {
       d.fill(13, 35, 26, 36, 'body'); d.fill(19, 36, 20, 36, 'pants');
       for (let i = 0; i < 12; i++) { const y = 24 + Math.floor(i * 0.75); d.px(14 + i, y, 'strap'); d.px(14 + i, y + 1, 'strap'); }
@@ -154,6 +159,13 @@
       d.fill(12, 11, 27, 11, 'hornBand'); d.fill(19, 12, 20, 15, 'helm');
       d.px(16, 6, 'helmHi'); d.px(15, 7, 'helmHi');
     },
+    straw_hat(d) {
+      d.rows(2, [[16, 23], [14, 25], [13, 26], [13, 26]], 'straw'); d.fill(12, 6, 27, 7, 'strawBand');
+      d.rows(8, [[8, 31], [6, 33]], 'straw');
+    },
+    laurel_circlet(d) {
+      for (const [x, y] of [[12, 9], [13, 7], [15, 6], [17, 6]]) { d.sym(x, y, x + 1, y, 'leafGold'); d.sym(x, y - 1, x, y - 1, 'leafLime'); }
+    },
   };
 
   /* ---------- weapons (right hand) ---------- */
@@ -182,6 +194,28 @@
       for (let y = 13; y <= 31; y++) { const x = 30 + Math.round(((31 - y) / 18) ** 2 * 3); d.fill(x, y, x + 1, y, 'blade'); d.px(x, y, 'bladeHi'); }
       d.fill(28, 32, 33, 32, 'guard'); d.fill(28, 33, 28, 36, 'guard'); d.fill(33, 33, 33, 35, 'guard');   // basket guard
       d.fill(30, 33, 31, 38, 'grip');
+    },
+    sunblade(d) { sword(d); d.fill(29, 31, 32, 33, 'sun'); sparks(d, [[33, 12], [27, 16], [34, 21], [28, 25]]); },
+    garden_scythe(d) {
+      d.fill(30, 8, 31, 44, 'staff'); d.fill(29, 7, 31, 8, 'towerShield');
+      [[32, 34, 6], [33, 36, 7], [35, 38, 8], [37, 39, 9], [38, 39, 10], [39, 39, 11]].forEach(([a, b, y]) => d.fill(a, y, b, y, 'steel'));
+    },
+    copper_axe(d) {
+      d.fill(30, 18, 31, 42, 'staff');
+      d.rows(18, [[32, 35], [32, 36], [32, 37], [32, 37], [32, 37], [32, 36], [32, 35]], 'copper'); d.fill(29, 20, 31, 23, 'copper');
+    },
+    war_hammer(d) {
+      d.fill(30, 22, 31, 43, 'grip'); d.fill(26, 15, 35, 21, 'towerShield'); d.fill(25, 14, 26, 22, 'steel'); d.fill(35, 14, 36, 22, 'steel');
+      d.fill(30, 15, 31, 21, 'guard');
+    },
+    crystal_spear(d) {
+      d.fill(30, 10, 31, 45, 'ironStaff'); d.fill(29, 10, 32, 10, 'guard');
+      d.rows(1, [[30, 31], [30, 31], [29, 32], [29, 32], [29, 32], [28, 33], [29, 32], [30, 31], [30, 31]], 'iceGem');
+    },
+    moon_staff(d) {
+      d.fill(30, 9, 31, 44, 'ironStaff');
+      d.rows(1, [[29, 32], [28, 30], [27, 29], [27, 28], [27, 29], [28, 30], [29, 32]], 'moon'); d.fill(31, 4, 32, 5, 'crystal');
+      sparks(d, [[34, 2], [35, 6]]);
     },
     apprentice_wand(d) { WEAPONS.fire_wand(d); },
     fire_wand(d) {
@@ -229,6 +263,10 @@
       d.fill(18, 14, 21, 14, 'lensBridge');
       d.px(13, 14, 'lensBridge'); d.px(26, 14, 'lensBridge');
     },
+    bloom_shades(d) {
+      d.fill(13, 13, 18, 16, 'petal'); d.fill(21, 13, 26, 16, 'petal'); d.fill(15, 12, 16, 17, 'petal'); d.fill(23, 12, 24, 17, 'petal');
+      d.fill(15, 14, 16, 15, 'seedLens'); d.fill(23, 14, 24, 15, 'seedLens');
+    },
     eyepatch(d) {
       for (let x = 12; x <= 27; x++) d.px(x, 12 - Math.round((x - 12) / 15), 'patchStrap');
       d.fill(14, 13, 17, 16, 'patch');
@@ -257,6 +295,13 @@
     tower_shield(d) {
       d.fill(5, 25, 10, 38, 'towerShield'); d.fill(6, 26, 9, 37, 'towerFace');
       d.fill(7, 28, 8, 34, 'towerTrim'); d.fill(6, 30, 9, 30, 'towerTrim');
+    },
+    bark_shield(d) {
+      d.rows(28, [[7, 9], [6, 10], [6, 10], [6, 10], [6, 10], [7, 9]], 'staff');
+      d.px(8, 29, 'leafLime'); d.px(7, 30, 'leafLime'); d.px(9, 30, 'leafLime'); d.px(8, 31, 'leafLime');
+    },
+    golem_guard(d) {
+      d.rows(26, [[6, 9], [5, 10], [5, 11], [5, 11], [5, 11], [5, 11], [5, 10], [6, 9]], 'rock'); d.fill(7, 28, 9, 31, 'core');
     },
     aegis(d) {
       d.rows(27, [[6, 10], [5, 11], [5, 11], [5, 11], [6, 10], [7, 9], [8, 8]], 'aegis');
@@ -321,6 +366,16 @@
       d.fill(8, 18, 9, 20, 'parrotWing'); d.fill(8, 22, 9, 23, 'parrotWing');
       d.px(12, 17, 'beak'); d.px(10, 17, 'parrotEye');
     },
+    baby_golem(d) {
+      d.rows(35, [[33, 36], [33, 36], [33, 36], [32, 37], [31, 38], [31, 38], [32, 37], [32, 37]], 'rock');
+      d.fill(32, 43, 33, 45, 'rock'); d.fill(36, 43, 37, 45, 'rock');
+      d.px(33, 36, 'core'); d.px(36, 36, 'core'); d.fill(34, 39, 35, 40, 'core');
+    },
+    spiderling(d) {
+      d.rows(39, [[33, 36], [32, 37], [32, 37], [33, 36]], 'spider');
+      [[31, 39], [30, 40], [30, 41], [31, 42], [30, 43], [30, 44], [38, 39], [39, 40], [39, 41], [38, 42], [39, 43], [39, 44]].forEach(([x, y]) => d.px(x, y, 'spider'));
+      d.px(33, 41, 'krakenEyeS'); d.px(36, 41, 'krakenEyeS');
+    },
     baby_kraken(d) {
       d.rows(39, [[33, 36], [32, 37], [32, 37], [32, 37]], 'kraken');
       [[32, 43], [32, 44], [34, 43], [34, 44], [35, 43], [35, 44], [37, 43], [37, 44], [31, 45], [33, 45], [36, 45], [38, 45]].forEach(([x, y]) => d.px(x, y, 'kraken'));
@@ -329,12 +384,12 @@
   };
 
   /* ---------- materials ---------- */
-  const CAST = new Set(['hair', 'helm', 'helmDark', 'hat', 'hatBand', 'brim', 'hood', 'hoodIn', 'crown', 'tricorn', 'tricornTrim', 'hornBand']);
+  const CAST = new Set(['straw', 'strawBand', 'hair', 'helm', 'helmDark', 'hat', 'hatBand', 'brim', 'hood', 'hoodIn', 'crown', 'tricorn', 'tricornTrim', 'hornBand']);
 
   function materials(o, f, eq) {
     const skin = SKINS[o.skin] || SKINS[1], hc = HAIRS[o.hc] || HAIRS[0];
     const rogue = eq.head === 'rogue_hood';
-    const BLADES = { ember_blade: ['#ff5a2e', '#ffd36e'], shadow_dagger: ['#8d93c4', '#dfe3ff'], void_blade: ['#6a3ad8', '#d8c8ff'] };
+    const BLADES = { ember_blade: ['#ff5a2e', '#ffd36e'], shadow_dagger: ['#8d93c4', '#dfe3ff'], void_blade: ['#6a3ad8', '#d8c8ff'], sunblade: ['#ffc03a', '#fff4c0'] };
     const blade = BLADES[eq.rhand] || BLADES[eq.lhand] || ['#c3ccd8', '#f4f8fc'];
     return {
       skin: { c: skin }, ear: { c: skin }, skinArm: { c: skin }, hand: { c: f.gloves || skin },
@@ -400,6 +455,11 @@
       parrot: { c: '#d43a3a' }, parrotWing: { c: '#3a6ad8' }, beak: { c: '#efe6d0', flat: true, base: 'parrot' },
       parrotEye: { c: '#1a1422', flat: true, base: 'parrot' },
       kraken: { c: '#8a5ab4' }, krakenEye: { c: '#ffffff', flat: true, base: 'kraken' },
+      straw: { c: '#e2bd62', tex: 'cloth' }, strawBand: { c: '#c23b3b' }, leafGold: { c: '#e6c83a' }, leafLime: { c: '#8ac43a' },
+      petal: { c: '#ffc93a' }, seedLens: { c: '#5a3320', flat: true, base: 'petal' },
+      sun: { c: '#ffe27a' }, steel: { c: '#c3ccd8' }, copper: { c: '#d07a3c' }, moon: { c: '#dfe4f6' },
+      rock: { c: '#7a7788' }, core: { c: '#4fe0ff', flat: true, base: 'rock' },
+      spider: { c: '#5a2a3e' }, krakenEyeS: { c: '#ffffff', flat: true, base: 'spider' },
     };
   }
 
@@ -425,7 +485,7 @@
     if (FEET_VIS[eq.feet]) FEET_VIS[eq.feet](d);
     face(d, o);
     if (EYEWEAR[eq.eyes]) EYEWEAR[eq.eyes](d);
-    hair(d, o, eq.head && eq.head !== 'gold_crown' && !!HEADS[eq.head]);
+    hair(d, o, eq.head && eq.head !== 'gold_crown' && eq.head !== 'laurel_circlet' && !!HEADS[eq.head]);
     if (HEADS[eq.head]) HEADS[eq.head](d);
     if (weapon) { weapon(d); fill(28, 34, 31, 36, 'hand'); }
     else { fill(27, 34, 29, 35, 'hand'); fill(27, 36, 28, 36, 'hand'); }
@@ -523,7 +583,7 @@
     var eq = o.equipment || {};
     var f = OUTFITS[eq.body] || OUTFITS.bare;
     var weapon = rightItem(eq.rhand), weaponL = leftWeapon(eq.lhand);
-    var capped = eq.head && eq.head !== 'gold_crown' && !!HEADS[eq.head];
+    var capped = eq.head && eq.head !== 'gold_crown' && eq.head !== 'laurel_circlet' && !!HEADS[eq.head];
 
     if (dir === 'left') {
       paintLeftView(d, o, f, eq, frame, capped);

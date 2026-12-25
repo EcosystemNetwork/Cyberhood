@@ -1,0 +1,32 @@
+{
+  "name": "margin",
+  "private": true,
+  "type": "module",
+  "description": "Margin: a self-funding AI agent firm on Hedera, settling through Uniswap.",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "start": "tsx --env-file=.env src/server.ts",
+    "start:prod": "tsx src/server.ts",
+    "setup:hedera": "tsx --env-file=.env scripts/setup-hedera.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@hiero-ledger/sdk": "^2.90.1",
+    "@hono/node-server": "^1.14.0",
+    "@x402/core": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "@x402/hedera": "^2.33.0",
+    "@x402/hono": "^2.33.0",
+    "@x402/paywall": "^2.33.0",
+    "hono": "4.13.23",
+    "tsx": "^4.23.15",
+    "viem": "2.57.13",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.0"
+  }
+}

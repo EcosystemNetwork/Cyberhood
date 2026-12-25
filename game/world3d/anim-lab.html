@@ -11,6 +11,7 @@
            | hurt | turn (run a circle) | stop (run, then halt) | down (faint) | emote | fidget
      name: the emote / fidget to play (emote: happy | wave | victory | cheer | bow; fidget: look | stretch | fold)
      wear: gear ids to put on (green_cloak), or none. Left off, the hero wears its starting gear (human: green_cloak).
+     head, eyes, body, feet, lhand, rhand: an item id worn or held there (straw_hat, steel_armor, lantern).
      hood: 0 starts the cloak's hood down (on the back).
      t: seconds into the move, frozen there, or leave it off to loop live. w / h pin the canvas for captures. -->
 <style>html, body { margin: 0; background: #b9c7d6; overflow: hidden; } canvas { display: block; }
@@ -55,7 +56,8 @@ Math.random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 await loadGlbHero(HEROES[q.get('hero') || 'rogue']);
 const wear = wearFor(q.get('hero') || 'rogue', q.get('wear')); // wear=green_cloak, wear=none; default: the hero's START_WEAR
 if (wear.length) await loadGlbGear(wear);
-const hero = makeGlbHero({ equipment: eq ? { rhand: eq } : {}, wear, hood: q.get('hood') !== '0' }); // hood=0: the cloak's hood down on the back
+const extra = Object.fromEntries(['head', 'eyes', 'body', 'feet', 'lhand', 'rhand', 'pet'].filter((k) => q.get(k)).map((k) => [k, q.get(k)])); // head= / eyes= / body= / feet= / lhand= / rhand= / pet=: any item id
+const hero = makeGlbHero({ equipment: { ...(eq ? { rhand: eq } : {}), ...extra }, wear, hood: q.get('hood') !== '0' }); // hood=0: the cloak's hood down on the back
 scene.add(hero.root);
 // hide=tripo_part_12,tripo_part_32: hide mesh pieces by name (debugging which piece is which)
 const hide = (q.get('hide') || '').split(',').filter(Boolean);

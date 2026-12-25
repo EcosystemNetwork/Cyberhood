@@ -18,6 +18,7 @@ import {
   PETS, PET_MAX, HATCH_GOLD, TONICS, petBonus, petOf,
 } from './guild.js';
 import { createPetBrain } from './petbrain.js';
+import { artful, RARITY_INK } from '/game/lib/uiart.js';
 
 const ROLLED = new Set(['g_recruit', 'g_claim', 'g_train', 'g_summon', 'g_hatch']);
 const SHOWN_MAX = 8;
@@ -56,6 +57,7 @@ export function createGuildView(d) {
     const why = guildAction(G(), d.field, a, { now: now(), minute: min(), rand: Math.random }, add, has);
     if (why) { d.toast(REASONS[why] || why); return; }
     d.act(a); d.save(); d.refresh(); announce(); render();
+    if (d.done) d.done(a); // e.g. a hire counts for a quest (questview.js)
     if (a.t === 'g_quest') { ui.sel = []; d.sfx && d.sfx.play('buy'); }
   }
   const REASONS = {
@@ -97,12 +99,13 @@ export function createGuildView(d) {
       : `Companions ${g.heroes.length}/${ROSTER_MAX}. Recruit at the tavern, send them out, train them up, summon new ones.`;
     panel.tabs.innerHTML = [['roster', 'Roster'], ['quest', 'Expeditions'], ['summon', 'Summon'], ['pets', 'Pets'], ['recruit', 'Recruit']]
       .map(([t, n]) => `<button data-tab="g:${t}" class="${ui.tab === t ? 'on' : ''}">${n}${t === 'quest' && ready() ? ' \u{2757}' : ''}</button>`).join('');
-    panel.list.innerHTML = ({ roster, quest, summon, pets, recruit })[ui.tab]();
+    panel.list.innerHTML = artful(({ roster, quest, summon, pets, recruit })[ui.tab]());
   }
   const ready = () => G().quests.some((q) => now() >= q.end);
   const dis = (ok) => (ok && !pending ? '' : 'disabled');
   const row = (ico, title, small, btns = '') => `<div class="row"><div class="ico">${ico}</div><div class="txt"><b>${title}</b><small>${small}</small></div>${btns}</div>`;
-  const heroName = (h) => `${h.name} <span style="color:${rar(h).color};font-size:13px">${rar(h).name}</span>`;
+  const ink = (r) => RARITY_INK[r.name.toLowerCase()] || r.color; // readable on the panel's parchment
+  const heroName = (h) => `${h.name} <span style="color:${ink(rar(h))};font-size:13px">${rar(h).name}</span>`;
   function heroLine(h) {
     const st = staminaOf(h, now(), min());
     const pet = petOf(G(), h);
@@ -141,7 +144,7 @@ export function createGuildView(d) {
     const id = Object.keys(TONICS).find((k) => (d.field.bag[k] || 0) > 0);
     return id ? `<button class="alt" data-act="g_tonic" data-id="${h.id}" data-x="${id}" ${dis(true)} title="+${TONICS[id]} stamina">\u{1F9C3} +${TONICS[id]}</button>` : '';
   }
-  const petTitle = (p) => `${p.name} the ${PETS[p.kind].name} <span style="color:${RARITY[p.rar].color};font-size:13px">${RARITY[p.rar].name}</span>`;
+  const petTitle = (p) => `${p.name} the ${PETS[p.kind].name} <span style="color:${ink(RARITY[p.rar])};font-size:13px">${RARITY[p.rar].name}</span>`;
   const petPerk = (p) => (PETS[p.kind].prof === 'battle' ? `+${petBonus(p)}% damage when its companion fights at your side`
     : `+${petBonus(p)}% finds on ${PROFS[PETS[p.kind].prof].name} expeditions`);
   function pets() {
@@ -226,7 +229,7 @@ export function createGuildView(d) {
 
   function recruit() {
     const g = G();
-    const odds = RARITY.map((r) => `<span style="color:${r.color}">${r.name} ${r.weight}%</span>`).join(' · ');
+    const odds = RARITY.map((r) => `<span style="color:${ink(r)};font-weight:800">${r.name} ${r.weight}%</span>`).join(' · ');
     return row('\u{1F37A}', `Recruit a companion (${RECRUIT_GOLD}g)`, `Pip knows everyone in town looking for work: a Warden, Ranger, Sage or Rogue, with a trade. Odds: ${odds}`,
       `<button data-act="g_recruit" ${dis(d.field.gold >= RECRUIT_GOLD && g.heroes.length < ROSTER_MAX)}>Recruit</button>`)
       + row('\u{2139}️', 'How the guild works', 'Expeditions cost stamina (1 back every 20 min) and bring home ore, fish, herbs, crops, gold and Root Dew. Companions earn XP; train them here. Two companions can summon a new one with Root Dew.');

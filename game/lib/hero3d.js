@@ -51,10 +51,13 @@ const OUTFITS = {
   rogue_tunic:  { shirt: '#3c3c4a', sleeves: 'long', bracer: '#26232e', pants: '#2c2c38', boots: '#1f1d26', bootTop: true, belt: '#2a2430', buckle: '#9aa3b0', extra: 'rogue' },
   chainmail:    { shirt: '#9aa3b0', sleeve: '#8a93a2', sleeves: 'long', gloves: '#8a93a2', pants: '#5a6270', boots: '#4a4450', belt: '#5a4632', buckle: '#c8ccd4', extra: 'chain' },
   pirate_coat:  { shirt: '#b02a2c', sleeves: 'long', pants: '#2a2a34', boots: '#1f1d26', bootTop: true, belt: '#1a1620', buckle: '#e0b450', extra: 'coat' },
+  farmer_overalls: { shirt: '#d8573f', sleeves: 'short', pants: '#3f62a8', boots: '#6b4226', extra: 'overalls' },
+  silkweave_robe: { shirt: '#f2dbe6', sleeves: 'wide', boots: '#a52a3e', belt: '#a52a3e', robe: true, extra: 'robe' },
+  golem_plate:  { shirt: '#6d6a78', sleeve: '#565364', sleeves: 'long', gloves: '#565364', pants: '#4a4756', boots: '#5d5a6a', belt: '#3a3846', buckle: '#4fe0ff', extra: 'golem' },
 };
 const FEET = { leather_boots: '#6b4226', swift_sandals: '#b07a46', iron_greaves: '#8f98a6', dragons_stride: '#7a1a24', sea_boots: '#26232e', shadow_treads: '#3a1a5a', winged_boots: '#e8e0d0',
-  hermes_sandals: '#e0b450', windrunner_boots: '#3ab8c8' };
-const CAPPED = (eq) => !!eq.head && eq.head !== 'gold_crown';
+  hermes_sandals: '#e0b450', windrunner_boots: '#3ab8c8', garden_clogs: '#3f9a4a', silk_slippers: '#e88ab4' };
+const CAPPED = (eq) => !!eq.head && eq.head !== 'gold_crown' && eq.head !== 'laurel_circlet';
 
 const col = (c) => new THREE.Color(c);
 const mixc = (a, b, t) => '#' + col(a).lerp(col(b), t).getHexString();
@@ -368,6 +371,20 @@ const HEAD_GEAR = {
     part(G.dome, toon('#24222c'), hs, [0, 0.2, -0.01], [0.25, 0.17, 0.25]);
     part(rbox(0.07, 0.06, 0.02, 0.01), toon('#f2ead8'), hs, [0, 0.28, 0.2], null, [-0.6, 0, 0]);
   },
+  straw_hat(hs) {
+    const straw = toon('#e2bd62');
+    part(lathe([[0.2, 0.05], [0.34, 0.01], [0.47, -0.03], [0.475, -0.01], [0.34, 0.035], [0.2, 0.075]]), straw, hs, [0, 0.17, 0], null, [-0.12, 0, 0]);
+    part(G.dome, straw, hs, [0, 0.19, -0.01], [0.26, 0.19, 0.26], [-0.12, 0, 0]);
+    part(new THREE.TorusGeometry(0.255, 0.022, 8, 36), toon('#c23b3b'), hs, [0, 0.225, -0.01], null, [Math.PI / 2 - 0.12, 0, 0], false);
+  },
+  laurel_circlet(hs) {
+    const leaf = [toon('#e6c83a'), toon('#a8c43a')];
+    part(new THREE.TorusGeometry(0.305, 0.011, 6, 40), leaf[0], hs, [0, 0.15, -0.02], null, [Math.PI / 2 - 0.2, 0, 0], false);
+    for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { // two sprays of leaves, open over the brow
+      const a = 0.28 + i * 0.42, r = 0.325;
+      part(G.sphLo, leaf[i % 2], hs, [s * Math.sin(a) * r, 0.185 - Math.cos(a) * 0.055, Math.cos(a) * r - 0.02], [0.018, 0.07, 0.036], [0.35, s * a, s * -0.5], false);
+    }
+  },
 };
 
 /* ---------- eye gear (placed on the painted eyes) ---------- */
@@ -409,6 +426,14 @@ const EYE_GEAR = {
     });
     part(new THREE.TorusGeometry(0.285, 0.014, 6, 48), toon('#6b4a2e'), hs, [0, 0.13, -0.03], null, [Math.PI / 2 - 0.2, 0, 0], false);
   },
+  bloom_shades(hs) {
+    EYE_U.forEach((u) => {
+      const g = onFace(new THREE.Group(), u, EYE_V, 0.296);
+      hs.add(g);
+      for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; part(G.sphLo, toon('#ffc93a'), g, [Math.cos(a) * 0.062, Math.sin(a) * 0.062, 0], [0.026, 0.015, 0.008], [0, 0, a], false); }
+      part(new THREE.CircleGeometry(0.053, 24), toon('#5a3320', { opacity: 0.72 }), g, [0, 0, 0.006], null, null, false);
+    });
+  },
 };
 
 /* ---------- weapons (blade along +y from the grip) and off-hand items ---------- */
@@ -430,6 +455,50 @@ const WEAPONS = {
   },
   ember_blade: (w) => WEAPONS.sword(w, 0.55, '#ff6a2e', '#ff5a10'),
   void_blade: (w) => WEAPONS.sword(w, 0.55, '#8a5ae8', '#7a2aff'),
+  sunblade(w) {
+    const r = WEAPONS.sword(w, 0.58, '#ffae22', '#ffb52a', '#ffd970');
+    part(G.sphLo, glow('#ffe27a', 1.8), w, [0, 0.07, 0], [0.045, 0.045, 0.035], null, false);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; part(G.cone, toon('#ffcf4a'), w, [Math.cos(a) * 0.062, 0.07 + Math.sin(a) * 0.062, 0], [0.012, 0.04, 0.012], [0, 0, a - Math.PI / 2], false); }
+    return r;
+  },
+  copper_axe(w) {
+    part(G.cyl, toon('#7a5230'), w, [0, 0.16, 0], [0.019, 0.6, 0.019]);
+    const s = new THREE.Shape(); // the bit: a flared crescent edge
+    s.moveTo(0.01, 0.06); s.quadraticCurveTo(0.1, 0.06, 0.17, 0.15); s.quadraticCurveTo(0.225, 0, 0.17, -0.15); s.quadraticCurveTo(0.1, -0.05, 0.01, -0.06);
+    part(new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2 }), toon('#d07a3c', { emissive: '#ffffff', ei: 0.05 }), w, [0, 0.38, -0.01]);
+    part(rbox(0.07, 0.13, 0.05, 0.012), toon('#9a5428'), w, [0, 0.38, 0]);
+    part(G.sphLo, toon('#e0b450'), w, [0, 0.47, 0], 0.026, null, false);
+    return { type: 'blade', tip: [0.1, 0.48, 0], base: [0, 0.2, 0], trail: '#ffb070' };
+  },
+  war_hammer(w) {
+    part(G.cyl, toon('#4a3322'), w, [0, 0.18, 0], [0.022, 0.68, 0.022]);
+    part(rbox(0.3, 0.15, 0.15, 0.025), toon('#8f98a6'), w, [0, 0.5, 0]);
+    for (const s of [-1, 1]) part(rbox(0.045, 0.18, 0.18, 0.02), toon('#c3ccd8'), w, [s * 0.15, 0.5, 0]);
+    part(rbox(0.05, 0.16, 0.16, 0.01), toon('#e0b450'), w, [0, 0.5, 0], null, null, false);
+    part(G.sphLo, toon('#e0b450'), w, [0, -0.17, 0], 0.032);
+    return { type: 'blade', tip: [0, 0.58, 0], base: [0, 0.3, 0], trail: '#dfe8ff' };
+  },
+  garden_scythe(w) {
+    part(G.cyl, toon('#9a6a3e'), w, [0, 0.2, 0], [0.018, 1.0, 0.018]);
+    part(G.cyl, toon('#9a6a3e'), w, [0.05, 0.14, 0], [0.012, 0.1, 0.012], [0, 0, Math.PI / 2], false);
+    part(bladeShape(0.4, 0.075, 0.07), toon('#c3ccd8', { emissive: '#ffffff', ei: 0.06 }), w, [0, 0.68, 0], null, [0, 0, -Math.PI / 2 - 0.25]);
+    part(rbox(0.05, 0.07, 0.05, 0.012), toon('#5a6270'), w, [0, 0.67, 0]);
+    return { type: 'pole', tip: [0.3, 0.66, 0], base: [0, 0.5, 0], trail: '#d8ff9a' };
+  },
+  crystal_spear(w) {
+    part(G.cyl, toon('#54506a'), w, [0, 0.2, 0], [0.019, 1.05, 0.019]);
+    part(G.cyl, toon('#e0b450'), w, [0, 0.7, 0], [0.032, 0.05, 0.032]);
+    part(new THREE.OctahedronGeometry(0.06, 0), glow('#6fe4ff', 1.5), w, [0, 0.87, 0], [0.9, 2.9, 0.6], null, false);
+    for (const s of [-1, 1]) part(new THREE.OctahedronGeometry(0.04, 0), glow('#a9f0ff', 1.2), w, [s * 0.06, 0.76, 0], [0.7, 1.7, 0.6], [0, 0, -s * 0.55], false);
+    return { type: 'pole', tip: [0, 1.02, 0], base: [0, 0.65, 0], trail: '#8aeaff' };
+  },
+  // A moon staff: a silver crescent round a pale orb. Its bolt bursts softly where it lands.
+  moon_staff(w) {
+    part(new THREE.CylinderGeometry(0.018, 0.024, 1.0, 8), toon('#4a4470'), w, [0, 0.18, 0]);
+    part(new THREE.TorusGeometry(0.095, 0.021, 8, 26, Math.PI * 1.4), toon('#dfe4f6', { emissive: '#b8a0ff', ei: 0.25 }), w, [0, 0.79, 0], null, [0, 0, Math.PI * 0.8]);
+    part(G.sph, glow('#cbb8ff', 2), w, [0.012, 0.8, 0], 0.048, null, false);
+    return { type: 'pole', tip: [0, 0.84, 0], base: [0, 0.58, 0], trail: '#b8a0ff', cast: { color: '#b8a0ff', cd: 0.65, range: 15, aoe: 1.4, size: 1.15 } };
+  },
   shadow_dagger: (w) => WEAPONS.sword(w, 0.28, '#8d93c4', null, '#3c3646'),
   cutlass: (w) => WEAPONS.sword(w, 0.48, '#d0d8e4', null, '#d9b04f', 0.05),
   sword(w, len, c, em, guard = '#d9b04f', curve = 0) {
@@ -508,8 +577,18 @@ const OFFHAND = {
   wooden_shield: (h) => OFFHAND.round(h, 0.19, '#8b6b3e', '#a0a8b4'),
   iron_buckler: (h) => OFFHAND.round(h, 0.13, '#a0a8b4', '#6e7684'),
   aegis: (h) => { OFFHAND.round(h, 0.2, '#e0b450', '#fff2b0'); part(G.sphLo, glow('#7ae0ff', 1.4), h, [0.09, 0, 0.02], 0.05, null, false); },
+  bark_shield(h) {
+    OFFHAND.round(h, 0.185, '#7a5534', '#5a3a22');
+    for (const [y, z, a] of [[0.05, 0.03, 0.5], [0.05, -0.03, -0.5], [-0.04, 0, 0]]) part(G.sphLo, toon('#6ac24a'), h, [0.1, y, 0.03 + z], [0.012, 0.055, 0.03], [a, 0, 0], false);
+  },
+  golem_guard(h) {
+    const g = group(h, [0.07, 0.02, 0.03]);
+    part(new THREE.CylinderGeometry(0.21, 0.2, 0.06, 7), toon('#6d6a78', { flat: true }), g, [0, 0, 0], [1, 1, 0.9], [0, 0, Math.PI / 2]);
+    part(new THREE.CylinderGeometry(0.13, 0.15, 0.04, 7), toon('#8a8798', { flat: true }), g, [0.035, 0, 0], null, [0, 0, -Math.PI / 2]);
+    part(new THREE.OctahedronGeometry(0.06, 0), glow('#4fe0ff', 1.6), g, [0.055, 0, 0], [0.6, 1.2, 1], null, false);
+  },
   // the mirror shield: a polished face in a gold rim — raise it as a fireball arrives to send it back
-  mirror_shield: (h) => { OFFHAND.round(h, 0.19, '#dff3ff', '#e0b450'); part(G.sphLo, glow('#cfefff', 1.1), h, [0.1, 0, 0.03], 0.12, [0.25, 1, 1], false); },
+  mirror_shield: (h) => { OFFHAND.round(h, 0.19, '#dff3ff', '#e0b450'); part(G.sphLo, glow('#cfefff', 1.1), h, [0.085, 0, 0.03], [0.02, 0.12, 0.12], null, false); },
   round(h, r, c, rim) {
     const g = group(h, [0.07, 0, 0.03], [0, 0, Math.PI / 2]);
     part(G.cyl, toon(c), g, [0, 0, 0], [r, 0.035, r]);
@@ -543,7 +622,37 @@ const OFFHAND = {
 };
 
 /* ---------- pets ---------- */
-function makePet(type, M) {
+/** The parrot, perched at the group's origin. */
+export function buildParrot(p) {
+  part(G.sph, toon('#d43a3a'), p, [0, 0.06, 0], [0.05, 0.065, 0.05]);
+  part(G.sph, toon('#3a6ad8'), p, [0.035, 0.05, -0.01], [0.02, 0.05, 0.04]);
+  part(G.cone, toon('#efe6d0'), p, [0, 0.09, 0.05], [0.015, 0.035, 0.015], [Math.PI / 2, 0, 0]);
+  part(strand([[0, 0.02, -0.03], [0, -0.04, -0.08], [0, -0.1, -0.1]], 0.02, 0.004, 6, 5), toon('#3a6ad8'), p);
+}
+/** Walks a pet (makePet) along behind its owner, to the left; call it every frame. */
+export function followPet(pet, scene, root, dt, t) {
+  const pos = root.position, h = root.rotation.y, fx = Math.sin(h), fz = Math.cos(h);
+  if (!pet.g.parent) scene.add(pet.g);
+  const tx = pos.x + fz * 0.55 - fx * 0.6, tz = pos.z - fx * 0.55 - fz * 0.6;
+  if (!pet.placed) { pet.g.position.set(tx, 0, tz); pet.placed = true; }
+  const ox = pet.g.position.x, oz = pet.g.position.z;
+  pet.g.position.x = damp(ox, tx, 4, dt); pet.g.position.z = damp(oz, tz, 4, dt);
+  const pv = Math.hypot(pet.g.position.x - ox, pet.g.position.z - oz) / dt;
+  if (pv > 0.2) pet.g.rotation.y = damp(pet.g.rotation.y, pet.g.rotation.y + wrap(Math.atan2(pet.g.position.x - ox, pet.g.position.z - oz) - pet.g.rotation.y), 8, dt);
+  else pet.g.rotation.y += wrap(h - pet.g.rotation.y) * Math.min(1, dt * 3);
+  if (pet.float) {
+    pet.body.position.y = 0.95 + Math.sin(t * 2.2) * 0.08;
+    if (pet.ring) pet.ring.rotation.set(t * 1.3, t * 0.7, 0);
+    if (pet.light) pet.light.intensity = 0.7 + Math.sin(t * 9) * 0.15;
+    if (pet.legs) pet.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 5 + i) * 0.35; });
+  } else {
+    const hop = pet.type === 'baby_slime' ? Math.abs(Math.sin(t * (pv > 0.2 ? 9 : 3))) : (pv > 0.2 ? Math.abs(Math.sin(t * 12)) * 0.4 : 0);
+    pet.body.position.y = hop * 0.12;
+    if (pet.type === 'baby_slime') pet.body.scale.set(1 + (1 - hop) * 0.12, 1 - (1 - hop) * 0.12, 1 + (1 - hop) * 0.12);
+    if (pet.tail) pet.tail.rotation.y = Math.sin(t * (pv > 0.2 ? 12 : 3)) * 0.4;
+  }
+}
+export function makePet(type) {
   const g = new THREE.Group(), body = group(g), P = { g, body, type, float: false };
   const eyes = (parent, sep, y, z, r) => [-1, 1].forEach((s) => {
     part(G.sphLo, toon('#ffffff'), parent, [s * sep, y, z], r, null, false);
@@ -563,6 +672,26 @@ function makePet(type, M) {
     part(G.sphLo, white, P.tail, [0, 0.12, -0.2], 0.03, null, false);
     for (const [x, z] of [[-0.05, 0.08], [0.05, 0.08], [-0.05, -0.08], [0.05, -0.08]]) part(G.cyl, toon('#3a2418'), body, [x, 0.05, z], [0.018, 0.1, 0.018]);
     eyes(body, 0.04, 0.29, 0.19, 0.022);
+  } else if (type === 'baby_golem') {
+    const rk = toon('#7a7788'), rd = toon('#5d5a6a'), rock = new THREE.IcosahedronGeometry(1, 0);
+    part(rock, rk, body, [0, 0.17, 0], [0.12, 0.11, 0.1]);
+    part(rock, rk, body, [0, 0.31, 0.02], [0.085, 0.07, 0.08]);
+    for (const s of [-1, 1]) {
+      part(rock, rd, body, [s * 0.14, 0.15, 0.02], [0.045, 0.07, 0.05]);
+      part(rock, rd, body, [s * 0.06, 0.045, 0], [0.045, 0.05, 0.05]);
+      part(G.sphLo, glow('#4fe0ff', 1.8), body, [s * 0.034, 0.315, 0.09], 0.016, null, false);
+    }
+    part(new THREE.OctahedronGeometry(0.035, 0), glow('#4fe0ff', 1.6), body, [0, 0.18, 0.1], null, null, false);
+  } else if (type === 'spiderling') {
+    const fur = toon('#5a2a3e'), leg = toon('#3a1a2a');
+    part(G.sph, fur, body, [0, 0.16, -0.09], [0.11, 0.1, 0.12]);
+    part(G.sph, fur, body, [0, 0.14, 0.05], 0.07);
+    part(G.sphLo, toon('#ff8aa8'), body, [0, 0.235, -0.1], [0.035, 0.02, 0.05], null, false);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const z = 0.08 - i * 0.05, o = (1.5 - i) * 0.05;
+      part(strand([[s * 0.05, 0.13, z], [s * 0.15, 0.22, z + o], [s * 0.2, 0.1, z + o * 1.6], [s * 0.22, 0.005, z + o * 2]], 0.014, 0.005, 8, 5), leg, body, [0, 0, 0], null, null, false);
+    }
+    eyes(body, 0.028, 0.155, 0.11, 0.022);
   } else if (type === 'ember_sprite' || type === 'void_familiar') {
     const c = type === 'ember_sprite' ? '#ff8a3a' : '#9a5aff';
     part(G.sph, glow(c, 1.6), body, [0, 0, 0], 0.09, null, false);
@@ -663,6 +792,18 @@ export function makeHero3D(look = {}) {
     part(rbox(0.05, 0.2, 0.014, 0.006), toon('#5a3570'), tails, [0, -0.1, 0], null, [0.1, 0, 0.12]);
     part(rbox(0.05, 0.16, 0.014, 0.006), toon('#5a3570'), tails, [-0.05, -0.08, 0], null, [0.1, 0, -0.08]);
     part(rbox(0.06, 0.06, 0.04, 0.015), toon('#6b4a2e'), spine, [0.13, -0.02, 0.06]);
+  } else if (f.extra === 'overalls') {
+    part(rbox(0.17, 0.14, 0.02, 0.008), M.pants, spine, [0, 0.12, 0.124]);
+    part(rbox(0.08, 0.05, 0.012, 0.005), toon('#35528e'), spine, [0, 0.115, 0.137], null, null, false);
+    for (const s of [-1, 1]) {
+      part(strand([[s * 0.075, 0.17, 0.13], [s * 0.09, 0.255, 0.07], [s * 0.085, 0.255, -0.06], [s * 0.05, 0.08, -0.125]], 0.017, 0.015, 10, 6), M.pants, spine);
+      part(G.sphLo, M.gold, spine, [s * 0.072, 0.17, 0.142], 0.013, null, false);
+    }
+  } else if (f.extra === 'golem') {
+    const rock = new THREE.IcosahedronGeometry(1, 0);
+    part(rock, toon('#8a8798'), spine, [0, 0.14, 0.09], [0.13, 0.1, 0.06]);
+    part(new THREE.OctahedronGeometry(0.045, 0), glow('#4fe0ff', 1.8), spine, [0, 0.14, 0.15], [1, 1.2, 0.5], null, false);
+    for (const s of [-1, 1]) part(rock, toon('#7a7788'), hips, [s * 0.12, -0.05, 0.03], [0.07, 0.08, 0.09]);
   } else if (f.extra === 'coat') {
     const tails = group(hips, [0, 0.02, -0.07]);
     springs.push({ obj: tails, k: 50, c: 5, gain: 0.8 });
@@ -680,6 +821,7 @@ export function makeHero3D(look = {}) {
       part(capsule(0.043, 0.08), M.skin, sh, [0, -0.085, 0]);
     } else part(capsule(0.047, 0.08), M.sleeve, sh, [0, -0.075, 0]);
     if (f.extra === 'knight') part(G.dome, M.metal, sh, [side * 0.01, 0.0, 0], [0.085, 0.07, 0.085], [0, 0, -side * 0.35]);
+    if (f.extra === 'golem') part(new THREE.IcosahedronGeometry(1, 0), toon('#8a8798'), sh, [side * 0.02, 0.025, 0], [0.095, 0.08, 0.09]);
     const el = group(sh, [0, -0.15, 0]);
     part(capsule(0.041, 0.065), short ? M.skin : M.sleeve, el, [0, -0.065, 0]);
     if (f.sleeves === 'wide') {
@@ -760,12 +902,9 @@ export function makeHero3D(look = {}) {
   let pet = null;
   if (eq.pet === 'parrot') {
     const p = group(J.shL, [0.01, 0.07, -0.01]);
-    part(G.sph, toon('#d43a3a'), p, [0, 0.06, 0], [0.05, 0.065, 0.05]);
-    part(G.sph, toon('#3a6ad8'), p, [0.035, 0.05, -0.01], [0.02, 0.05, 0.04]);
-    part(G.cone, toon('#efe6d0'), p, [0, 0.09, 0.05], [0.015, 0.035, 0.015], [Math.PI / 2, 0, 0]);
-    part(strand([[0, 0.02, -0.03], [0, -0.04, -0.08], [0, -0.1, -0.1]], 0.02, 0.004, 6, 5), toon('#3a6ad8'), p);
+    buildParrot(p);
     springs.push({ obj: p, k: 60, c: 5, gain: 0.3 });
-  } else if (eq.pet) pet = makePet(eq.pet, M);
+  } else if (eq.pet) pet = makePet(eq.pet);
 
   /* ---------- runtime ---------- */
   const st = {
@@ -991,27 +1130,7 @@ export function makeHero3D(look = {}) {
     if (ctx.light) ctx.light.intensity = 1.3 + Math.sin(t * 17) * 0.1 + Math.sin(t * 7.3) * 0.12;
 
     // pet follows behind and to the left
-    if (pet && scene) {
-      if (!pet.g.parent) scene.add(pet.g);
-      const tx = pos.x + fz * 0.55 - fx * 0.6, tz = pos.z - fx * 0.55 - fz * 0.6;
-      if (!st.petInit) { pet.g.position.set(tx, 0, tz); st.petInit = true; }
-      const ox = pet.g.position.x, oz = pet.g.position.z;
-      pet.g.position.x = damp(ox, tx, 4, dt); pet.g.position.z = damp(oz, tz, 4, dt);
-      const pv = Math.hypot(pet.g.position.x - ox, pet.g.position.z - oz) / dt;
-      if (pv > 0.2) pet.g.rotation.y = damp(pet.g.rotation.y, pet.g.rotation.y + wrap(Math.atan2(pet.g.position.x - ox, pet.g.position.z - oz) - pet.g.rotation.y), 8, dt);
-      else pet.g.rotation.y += wrap(h - pet.g.rotation.y) * Math.min(1, dt * 3);
-      if (pet.float) {
-        pet.body.position.y = 0.95 + Math.sin(t * 2.2) * 0.08;
-        if (pet.ring) pet.ring.rotation.set(t * 1.3, t * 0.7, 0);
-        if (pet.light) pet.light.intensity = 0.7 + Math.sin(t * 9) * 0.15;
-        if (pet.legs) pet.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 5 + i) * 0.35; });
-      } else {
-        const hop = pet.type === 'baby_slime' ? Math.abs(Math.sin(t * (pv > 0.2 ? 9 : 3))) : (pv > 0.2 ? Math.abs(Math.sin(t * 12)) * 0.4 : 0);
-        pet.body.position.y = hop * 0.12;
-        if (pet.type === 'baby_slime') pet.body.scale.set(1 + (1 - hop) * 0.12, 1 - (1 - hop) * 0.12, 1 + (1 - hop) * 0.12);
-        if (pet.tail) pet.tail.rotation.y = Math.sin(t * (pv > 0.2 ? 12 : 3)) * 0.4;
-      }
-    }
+    if (pet && scene) followPet(pet, scene, root, dt, t);
   }
 
   return {
@@ -1028,9 +1147,31 @@ export function makeHero3D(look = {}) {
     },
     emote(name, dur = 0.8) { st.emote = name; st.emoteT = dur; },
     setVisible(v) { root.visible = v; },
+    // Level of detail, from the caller's camera distance. Far away the ink outline is a pixel or
+    // two but still one draw call per body part (about half the hero's), so it goes.
+    lod(dist) {
+      const level = dist > 30 ? 1 : 0;
+      if (level === st.lod) return;
+      st.lod = level;
+      root.traverse((o) => { if (o.material === OUTLINE) o.visible = level === 0; });
+    },
   };
 }
 
 // Shared with blenderhero.js: the same toon material, outline shell and weapon builders.
 export { toon as heroToon, OUTLINE as HERO_OUTLINE };
 export function buildWeapon(id, group) { return WEAPONS[id] ? WEAPONS[id](group) : null; }
+// Shared with glbextras.js. Hoods and the coif are left out: they are cloth round the toon hero's neck.
+export const HATS = Object.keys(HEAD_GEAR).filter((id) => !/hood|coif/.test(id) && id !== 'crown');
+export const SHIELDS = Object.keys(OFFHAND).filter((id) => /shield|buckler|aegis|guard/.test(id));
+/** Builds a hat round a head of radius 0.27 at the group's origin. */
+export function buildHeadgear(id, group) {
+  if (HATS.includes(id)) HEAD_GEAR[id](group, { helm: toon('#b4bcc8'), helmDk: toon('#6e7684'), gold: toon('#e0b450') }, { springs: [] });
+}
+/** Builds a shield (its face towards +x) or another off-hand item in the group. */
+export const isOffhand = (id) => !!OFFHAND[id] && id !== 'round';
+export function buildOffhand(id, group) {
+  const ctx = {};
+  OFFHAND[id](group, ctx);
+  (ctx.sparks || []).forEach((s, i) => s.position.set(0.05 + 0.03 * i, 0.1 + 0.04 * (i % 2), 0.02 + 0.05 * i));
+}

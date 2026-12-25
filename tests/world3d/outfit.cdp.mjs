@@ -75,7 +75,7 @@ try {
 
   // a classic (toon) hero has no Outfit section
   const B = await player('Blue');
-  await B.ev(`localStorage.removeItem('taproot_character'); localStorage.removeItem('taproot3d_fp'); 1`);
+  await B.ev(`localStorage.setItem('taproot_character', JSON.stringify({ name: 'Blue', cls: 'knight', skin: 1, hs: 'short', hc: 1, equipment: {} })); localStorage.removeItem('taproot3d_fp'); 1`);
   await B.go(`${BASE}/game/world3d/?area=city&hour=13&nomp=1`);
   await B.ev(`new Promise((r) => { const t = setInterval(() => { if (window.__world3d) { clearInterval(t); r(1); } }, 200); })`);
   await sleep(1000);
@@ -87,3 +87,4 @@ try {
 } finally {
   kill();
 }
+process.exit(0);
