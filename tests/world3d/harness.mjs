@@ -1,7 +1,7 @@
 // Headless Chrome harness for /game/world3d checks. Needs the game server on :8137
 // (node game-dev-server.js, the "game" entry in .claude/launch.json).
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,7 @@ export async function launch() {
     '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', ...(process.env.CHROME_ANGLE ? [`--use-angle=${process.env.CHROME_ANGLE}`, '--ignore-gpu-blocklist'] : process.platform === 'darwin' ? ['--use-angle=metal'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), 'about:blank'],
   { stdio: 'ignore', detached: true });
   const kill = () => { try { process.kill(-chrome.pid); } catch (e) {} };
-  process.on('exit', kill);
+  process.on('exit', () => { kill(); try { rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) {} }); // each profile is ~300 files: don't leave it in the temp folder
   // a timeout or Ctrl-C would otherwise leave a headless Chrome rendering at full CPU
   for (const sig of ['SIGINT', 'SIGTERM']) process.once(sig, () => { kill(); process.exit(130); });
   let ver;

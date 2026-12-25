@@ -46,10 +46,26 @@ function play(g, ms, n, t = 0) {
   return t;
 }
 
-test('a slow machine steps down, but never below the floor', () => {
+// a GPU whose frame time follows the pixels drawn
+function playGpu(g, fullMs, n, t = 0) {
+  for (let i = 0; i < n; i++) { const ms = fullMs * g.scale ** 2; t += ms; g.push(ms, t); }
+  return t;
+}
+
+test('a slow GPU steps down, but never below the floor', () => {
   const g = createGovernor({ min: 0.68 });
-  play(g, 40, 5000);
+  playGpu(g, 60, 5000);
   assert.equal(g.scale, 0.68);
+});
+
+test('when fewer pixels do not help (busy CPU, 30 Hz screen) it goes back to full scale and stays', () => {
+  const g = createGovernor();
+  let low = 1, t = 0;
+  for (let i = 0; i < 600; i++) { t += 33.4; g.push(33.4, t); low = Math.min(low, g.scale); }
+  assert.equal(low, 0.68, 'it tried');
+  assert.equal(g.scale, 1);
+  play(g, 33.4, 5000, t);
+  assert.equal(g.scale, 1, 'and does not keep trying');
 });
 
 test('a fast machine stays at full scale', () => {
@@ -75,7 +91,7 @@ test('it waits out the cooldown between steps', () => {
 
 test('it climbs back once the slow patch passes', () => {
   const g = createGovernor();
-  let t = play(g, 40, 3000);
+  let t = playGpu(g, 60, 3000);
   assert.ok(g.scale < 1);
   play(g, 8, 6000, t);
   assert.equal(g.scale, 1);

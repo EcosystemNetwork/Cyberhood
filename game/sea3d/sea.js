@@ -16,17 +16,21 @@
      pitch and roll follow the waves, it leans into turns, the sail billows
      with speed and furls when stopped. Islands and galleons push it back.
    ============================================================================ */
+import { artful } from '/game/lib/uiart.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { makeHero3D } from '/game/lib/hero3d.js';
+import { ANIME, celShading, createAnimeSky, createInkPass } from '/game/lib/anime.js';
 import { toon, buildIslands, buildPlayerBoat, buildGalleon, buildBarrel, buildGull, buildDolphin, jollyTexture } from './world.js';
+import { PRESETS, STORE_KEY as GFX_KEY, pickPreset, pixelRatio, createGovernor } from '../world3d/gfx.js';
 import { BARREL_GOLD, BARREL_SLOTS, BARREL_RESPAWN_MS, SEA_R, barrelSpot } from '../world3d/economy.js';
 import { normQuests, questEvent } from '../world3d/quests.js';
 
 const $ = (id) => document.getElementById(id);
+let chipIcon = ''; // what the prompt chip shows now
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -42,31 +46,51 @@ const save = () => { try { localStorage.setItem(FIELD_KEY, JSON.stringify(field)
 
 /* ---------- renderer, scene, lights ---------- */
 const canvas = $('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+if (ANIME) celShading(THREE); // before any material compiles
+// The graphics preset picked ashore (world3d's gear button) applies at sea too; high if none was.
+const Q = new URLSearchParams(location.search);
+const GFX = pickPreset({ url: Q.get('gfx'), saved: (() => { try { return localStorage.getItem(GFX_KEY); } catch (e) { return null; } })() });
+const governor = createGovernor({ min: PRESETS[GFX].minScale }), GOVERN = Q.get('governor') !== '0';
+const renderer = new THREE.WebGLRenderer({ canvas }); // MSAA comes from the composer's target below
+renderer.setPixelRatio(pixelRatio(GFX, devicePixelRatio));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-const HORIZON = new THREE.Color('#d4ecfa');
+const HORIZON = new THREE.Color(ANIME ? '#a6e2ff' : '#d4ecfa');
 scene.background = HORIZON;
 scene.fog = new THREE.Fog(HORIZON, 160, 720);
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 4000);
 
-scene.add(new THREE.HemisphereLight('#e8f6ff', '#2a7aa8', 1.35));
+scene.add(ANIME ? new THREE.HemisphereLight('#b4bcff', '#5a7ab8', 1.2) : new THREE.HemisphereLight('#e8f6ff', '#2a7aa8', 1.35));
 const SUN_DIR = new THREE.Vector3(0.5, 0.75, 0.35).normalize();
 const sun = new THREE.DirectionalLight('#fff4dc', 2.3);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(PRESETS[GFX].shadowMap, PRESETS[GFX].shadowMap);
 Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 220 });
 sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
 
-const composer = new EffectComposer(renderer);
+// The composer's default target has no samples, so antialias on the canvas did nothing: multisample here.
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: 4,
+  ...(ANIME ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType) } : {}) }));
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.86));
+if (ANIME) composer.addPass(createInkPass(THREE, camera)); // ink lines and the colour grade
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.3, 0.5, 0.86);
+bloom.enabled = PRESETS[GFX].bloom;
+composer.addPass(bloom);
 composer.addPass(new OutputPass());
+// Size everything for the window, the preset and the governor's scale. Also run once here: given its
+// own target, the composer applies the pixel ratio twice to its passes until it is next resized.
+function applyScale() {
+  const pr = pixelRatio(GFX, devicePixelRatio, GOVERN ? governor.scale : 1);
+  renderer.setPixelRatio(pr);
+  renderer.setSize(innerWidth, innerHeight);
+  composer._pixelRatio = pr; // setPixelRatio() would resize every target twice
+  composer.setSize(innerWidth, innerHeight);
+}
+applyScale();
 
 /* ---------- sky dome with a sun ---------- */
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({
@@ -83,12 +107,16 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.Sha
       gl_FragColor = vec4(c, 1.0);
     }`,
 }));
-scene.add(sky);
+const animeSky = ANIME ? createAnimeSky(THREE, renderer, { size: matchMedia('(pointer: coarse)').matches ? 2048 : 4096 }) : null; // painted, clouds and all
+if (animeSky) {
+  animeSky.uniforms.uTop.value.set('#1d6be0'); animeSky.uniforms.uLow.value.copy(HORIZON); animeSky.uniforms.uSun.value.copy(SUN_DIR);
+  scene.add(animeSky.dome);
+} else scene.add(sky);
 
 // big soft clouds far out (no fog, so they stay bright)
 const cloudMat = toon({ color: '#ffffff', emissive: '#bcd8ee', emissiveIntensity: 0.35, fog: false });
 const CLOUD = new THREE.SphereGeometry(1, 16, 12);
-for (let i = 0; i < 26; i++) {
+for (let i = 0; i < (ANIME ? 0 : 26); i++) {
   const a = (i / 26) * Math.PI * 2 + Math.random() * 0.2, r = 350 + Math.random() * 600, y = 60 + Math.random() * 90, s = 14 + Math.random() * 22;
   const g = new THREE.Group();
   for (let k = 0; k < 6; k++) {
@@ -195,7 +223,7 @@ const barrels = Array.from({ length: BARREL_SLOTS }, (_, slot) => {
 });
 const placeBarrel = (b) => { [b.x, b.z] = barrelSpot(b.slot, barrelGen[b.slot] || 0); };
 // for the browser tests (tests/economy.e2e.mjs)
-window.__sea3d = { B, barrels, barrelGen, field: () => field };
+window.__sea3d = { gfx: () => ({ preset: GFX, scale: governor.scale, pixelRatio: renderer.getPixelRatio(), shadowMap: sun.shadow.mapSize.x, bloom: bloom.enabled, bloomW: bloom.renderTargetBright.width }), B, barrels, barrelGen, field: () => field };
 const gulls = Array.from({ length: 16 }, (_, i) => {
   const b = buildGull(), I = islands[i % islands.length];
   scene.add(b.g);
@@ -295,8 +323,7 @@ tap('upBtn', sailUp); tap('downBtn', sailDown); tap('camBtn', cycleCam); tap('ac
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-  composer.setSize(innerWidth, innerHeight);
+  applyScale();
 });
 
 /* ---------- docking and looting ---------- */
@@ -507,6 +534,7 @@ function update(dt) {
   camera.lookAt(lookAt);
   oceanU.uCam.value.copy(camera.position);
   sky.position.copy(camera.position);
+  if (animeSky) { animeSky.dome.position.copy(camera.position); animeSky.uniforms.uTurn.value = t * 0.0004; }
   ocean.position.set(Math.round(B.x / 5) * 5, 0, Math.round(B.z / 5) * 5);
   sun.position.set(B.x + SUN_DIR.x * 90, SUN_DIR.y * 90, B.z + SUN_DIR.z * 90);
   sun.target.position.set(B.x, 0, B.z);
@@ -519,7 +547,7 @@ function update(dt) {
     if (I) { chip = I.name; icon = '🏝'; } else if (dc > SEA_R - 20) { chip = 'The edge of the known sea'; icon = '🧭'; }
   }
   $('chip').hidden = !chip;
-  if (chip) { $('chipText').textContent = chip; $('chip').querySelector('.dot').textContent = icon; }
+  if (chip) { $('chipText').textContent = chip; if (chipIcon !== icon) { chipIcon = icon; $('chip').querySelector('.dot').innerHTML = artful(icon); } }
   $('actBtn').hidden = !action;
   if (action) $('actText').textContent = action.run === dock ? 'Dock' : 'Loot';
   $('sailText').textContent = gust ? 'Gust!' : SAIL_NAMES[B.level];
@@ -544,7 +572,8 @@ function update(dt) {
 
 setTimeout(() => { $('fade').style.opacity = 0; }, 60);
 (function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const rawDt = clock.getDelta(), dt = Math.min(rawDt, 0.05);
+  if (GOVERN) { const was = governor.scale; if (governor.push(rawDt * 1000, performance.now()) !== was) applyScale(); }
   update(dt);
   composer.render();
   requestAnimationFrame(frame);

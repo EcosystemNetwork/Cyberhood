@@ -23,6 +23,9 @@ try {
   await A.key('Space', ' ');
   await sleep(300);
   assert.ok(await A.ev('__world3d.sfx.ready'), 'the first key press starts the audio');
+  // and loads the recordings: every take in CLIPS decodes, and none is silent
+  for (let i = 0; i < 100 && !(await A.ev(`import('/game/lib/sfx.js').then(({ CLIPS, sfx }) => Object.entries(CLIPS).every(([k, n]) => sfx.loaded[k] === n))`)); i++) await sleep(100);
+  assert.deepEqual(await A.ev(`import('/game/lib/sfx.js').then(({ CLIPS, sfx }) => Object.entries(CLIPS).filter(([k, n]) => sfx.loaded[k] !== n).map(([k]) => k))`), [], 'every recording loads');
   await A.ev(`new Promise((r) => { const t = setInterval(() => { if (__world3d.P.grounded === 0) { clearInterval(t); r(1); } }, 100); })`); // back on the ground
   await A.key('Space', ' ');
   await until('land');

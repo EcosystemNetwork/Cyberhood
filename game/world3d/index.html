@@ -6,6 +6,7 @@
 <title>Taproot Overworld 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -137,8 +138,7 @@
   .bag { position: fixed; z-index: 4; right: calc(var(--pad-w) + 26px); top: 200px; width: 260px; max-height: calc(100vh - 224px); overflow-y: auto; scrollbar-width: thin; padding: 12px; }
   .bag-head { display: flex; justify-content: space-between; align-items: center; font: 400 20px/1 'Lilita One', sans-serif; margin-bottom: 10px; }
   .bag-head span { display: flex; align-items: center; gap: 4px; font-size: 16px; color: var(--gold); }
-  .bag-head img, .bag-item img { image-rendering: pixelated; }
-  .bag-head img { width: 20px; height: 20px; }
+    .bag-head img { width: 24px; height: 24px; }
   #gearBtn { margin-left: auto; margin-right: 10px; padding: 5px 12px; border-radius: 999px; border: 2px solid #2a0a3a; cursor: pointer;
     font: 14px 'Lilita One', sans-serif; color: #2a1200; background: linear-gradient(#ffd27a, #e89a2a); box-shadow: 0 2px 0 #8a4a10; }
   /* the Armory from the pre-game page, laid over the world when you open Gear */
@@ -168,9 +168,9 @@
   .shop-tabs button.on { background: #4a2c18; color: #fff2d0; border-color: #4a2c18; }
   .shop-list { overflow-y: auto; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 6px; }
   .row { display: flex; align-items: center; gap: 10px; padding: 7px 9px; background: #ece0c0; border: 2px solid #c8b088; border-radius: 10px; }
-  .row .ico { width: 34px; height: 34px; flex: none; display: grid; place-items: center; font-size: 22px; border-radius: 8px; background: #fff8e6; }
-  .row .ico img { width: 30px; height: 30px; image-rendering: pixelated; }
-  .row .txt { flex: 1; min-width: 0; }
+  .row .ico { width: 50px; height: 50px; flex: none; display: grid; place-items: center; font-size: 22px; border-radius: 8px; background: #fff8e6; }
+  .row .ico img { width: 44px; height: 44px; }
+  .row .txt { flex: 1 1 150px; min-width: 0; }
   .row .txt b { display: block; font: 400 16px 'Lilita One', sans-serif; }
   .row .txt small { color: #7a5a3a; }
   .row .need { color: #3f8a3a; } .row .need.miss { color: #b8322e; }
@@ -200,8 +200,8 @@
   .gear-grid { display: grid; grid-template-columns: repeat(5, 44px); grid-auto-rows: 44px; gap: 2px; background: #07011a; border: 2px solid #2a0a4a; border-radius: 8px; padding: 3px; overflow: hidden; }
   .gear-cell { background: #150f24; border: 1.5px solid #2a1a3a; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; position: relative; }
   .gear-cell[data-w="2"] { grid-column: span 2; } .gear-cell[data-h="2"] { grid-row: span 2; } .gear-cell[data-h="3"] { grid-row: span 3; }
-  .gear-cell img { width: 60%; height: 60%; object-fit: contain; image-rendering: pixelated; }
-  .gear-cell[data-w="2"] img, .gear-cell[data-h="2"] img { width: 54%; height: 54%; }
+  .gear-cell img { width: 88%; height: 88%; object-fit: contain; }
+  .gear-cell[data-w="2"] img, .gear-cell[data-h="2"] img { width: 86%; height: 86%; }
   .gear-cell:hover, .gear-cell:focus-visible { border-color: var(--lime); outline: none; }
   .gear-cell[data-rarity="uncommon"] { border-color: #3aad4a; }
   .gear-cell[data-rarity="rare"] { border-color: #5080f0; box-shadow: 0 0 5px rgba(80,128,240,0.35) inset; }
@@ -284,7 +284,7 @@
   .trade-cols .shop-list { padding: 0 0 8px; max-height: 46vh; }
   .tr-gold, .tr-item { display: flex; align-items: center; gap: 5px; padding: 5px 7px; background: #ece0c0; border: 2px solid #c8b088; border-radius: 10px; }
   .tr-item.on { border-color: #3f8a3a; } .tr-item span:not(.emo) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tr-item img { width: 24px; height: 24px; image-rendering: pixelated; } .tr-item .emo { font-size: 18px; }
+  .tr-item img, .tr-gold img { width: 30px; height: 30px; } .tr-item .emo { font-size: 18px; }
   .tr-gold small { margin-left: auto; color: #7a5a3a; }
   .tr-gold button, .tr-item button { padding: 2px 7px; border: 0; border-radius: 8px; background: #4a2c18; color: #fff; font: 400 13px 'Lilita One', sans-serif; cursor: pointer; }
   .trade-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 6px 14px 14px; }
@@ -364,8 +364,6 @@
   }
   /* Fold closed (very narrow): small buttons two abreast so the column stays short */
   @media (pointer: coarse) and (max-width: 400px) {
-    .actions { display: grid; grid-template-columns: auto auto; justify-items: center; }
-    .actions .thumbs, .actions .tilt { grid-column: 1 / -1; }
     .mini { width: 104px; height: 104px; }
     .pills { top: 120px; }
     .tl { width: calc(100% - 132px); }
@@ -433,6 +431,75 @@
     .help { display: none; }
     #nearChip { top: 112px; left: 12px; transform: none; font-size: 14px; }
   }
+
+  /* ---- Blender-rendered UI art (tools/blender/ui_icons.py, game/lib/uiart.js) ---- */
+  .art { display: block; width: 28px; height: 28px; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+  .art.inl { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -0.32em; }
+  .row .ico .art.inl { width: 44px; height: 44px; vertical-align: 0; }
+  /* carved frames, laid over the panel so they take no room inside it */
+  .shop::before, .tl::before, #death .card::before, .wm-box::before { content: ''; position: absolute; pointer-events: none; z-index: 1; border: solid transparent; }
+  .shop { border: 0; border-radius: 10px; box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55); }
+  .shop::before { inset: -14px; border-width: 34px; border-image: url(/game/assets/icons/frame_wood.webp) 19% / 34px stretch; }
+  .shop-head { padding: 16px 20px 6px; } .shop-greet { margin: 0 20px 10px; } .shop-tabs { padding: 0 20px 10px; } .shop-list { padding: 0 20px 20px; margin-bottom: 8px; scrollbar-color: #b08a58 transparent; }
+  .shop-head, .shop-greet, .shop-tabs, .shop-list, .trade-cols, .trade-foot { position: relative; z-index: 2; }
+  .shop-head span { display: flex; align-items: center; gap: 6px; }
+  .shop-head button { width: 40px; height: 40px; }
+  .tl::before, #death .card::before, .wm-box::before { inset: -5px; border-width: 24px; border-image: url(/game/assets/icons/frame_dark.webp) 20% / 24px stretch; }
+  .tl { border-color: transparent; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); padding: 13px 18px 13px 14px; }
+  .avatar { position: relative; width: 50px; height: 50px; }
+  .avatar::after { content: ''; position: absolute; inset: -8px; background: url(/game/assets/icons/ring_avatar.webp) center / contain no-repeat; }
+  #death .card { position: relative; }
+  .bag { width: 292px; padding: 0 4px 0 0; border: 22px solid transparent; border-image: url(/game/assets/icons/frame_dark.webp) 20% / 22px stretch; border-radius: 26px; background: rgba(36, 10, 50, 0.95); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); scrollbar-color: #7a4aa8 transparent; }
+  .bag-head span { white-space: nowrap; }
+  .gear-grid:has(.gear-empty) { display: block; } .gear-empty { margin: 0; color: #b8a4cc; }
+  .mini::before { content: ''; position: absolute; inset: -6.5%; z-index: 1; pointer-events: none; background: url(/game/assets/icons/ring_map.webp) center / contain no-repeat; }
+  .mini { top: 16px; right: 18px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
+  .mini-label { z-index: 2; bottom: 14%; }
+  /* menu: labelled tiles with their key in the corner */
+  .menus button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 54px; height: 56px; padding: 3px 0 4px; border-radius: 14px; font-size: 11px; line-height: 1.1;
+    color: #fff; text-shadow: 0 1px 0 #000; background: linear-gradient(#4a2470, #2a1044); border: 2px solid #1a0628; box-shadow: 0 0 0 1px rgba(255, 194, 58, 0.55), 0 3px 0 1px #14041e; }
+  .menus button:hover { background: linear-gradient(#6a35a0, #3a175e); }
+  .menus .art { width: 34px; height: 34px; }
+  .menus kbd { position: absolute; right: -5px; top: -6px; margin: 0; min-width: 16px; padding: 1px 4px; border-radius: 6px; font: 700 10px/1.3 'Nunito', sans-serif; text-align: center; color: #3a1200; text-shadow: none; background: #ffc23a; opacity: 1; }
+  .menus { gap: 7px; }
+  .pill { padding: 3px 14px 3px 6px; } .pill .art { width: 30px; height: 30px; margin: -4px 0; }
+  .actions button { display: grid; place-items: center; }
+  .ctx button { display: flex; align-items: center; gap: 6px; } .ctx button[hidden] { display: none; }
+  .ctx .art { width: 28px; height: 28px; margin: -4px 0; } .ctx .art.inl { width: 28px; height: 28px; }
+  .camrow .art { width: 28px; height: 28px; }
+  #attackBtn .art { width: 56px; height: 56px; } #jumpBtn .art { width: 44px; height: 44px; } #dodgeBtn .art { width: 30px; height: 30px; } #aimBtn .art { width: 32px; height: 32px; }
+  #sprintBtn .art { width: 24px; height: 24px; margin-bottom: -2px; }
+  .combat kbd, .camrow kbd { display: none; }
+  /* bag: a grid of tiles, count in the corner; the ones you can use are buttons */
+  #bagGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #bagGrid .bag-item { position: relative; flex-direction: column; justify-content: flex-start; gap: 2px; padding: 6px 3px 5px; text-align: center; font-size: 11px; line-height: 1.15; }
+  #bagGrid .bag-item .art { width: 46px; height: 46px; }
+  #bagGrid .bag-item b { position: absolute; right: 3px; top: 3px; margin: 0; min-width: 18px; padding: 1px 5px; border-radius: 999px; font-size: 12px; line-height: 1.25; background: #0d0216; }
+  #bagGrid .bag-item.use { border-color: #7a9a2a; }
+  #outfitGrid .bag-item { flex-direction: column; text-align: center; gap: 2px; } #outfitGrid .bag-item b { margin: 0; } #outfitGrid .art { width: 46px; height: 46px; }
+  .bag-item img { width: 34px; height: 34px; }
+  .farmbar .e .art { width: 46px; height: 46px; margin: 0 auto; } .farmbar .seed kbd { z-index: 1; }
+  /* controls: keycaps, essentials first */
+  .help { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; padding: 7px 12px; border-color: transparent; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
+  .help > span, .help .more > span { white-space: nowrap; }
+  .help .more { display: none; } .help.full .more { display: contents; }
+  .help b { display: inline-block; min-width: 20px; margin-right: 4px; padding: 1px 6px 2px; border-radius: 6px; text-align: center; font-size: 12px; line-height: 1.3; color: #2a1200; background: linear-gradient(#fff6dc, #e8cf98); box-shadow: 0 2px 0 #7a5a2a; }
+  #helpMore { padding: 3px 10px; border: 1px solid rgba(255, 194, 58, 0.6); border-radius: 999px; background: none; color: #ffcf3a; font-size: 12px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffcf3a; outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .shop { width: calc(100vw - 32px); }
+    .row { flex-wrap: wrap; justify-content: flex-end; } .row button { min-height: 44px; }
+    .row:has(button ~ button) .txt { flex-basis: calc(100% - 64px); } /* two or more buttons get their own line, together */
+    .shop-tabs { flex-wrap: wrap; } .shop-tabs button { min-height: 40px; }
+    .pill { white-space: nowrap; }
+    .menus button { width: 44px; height: 44px; border-radius: 12px; padding: 0; } .menus { gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 142px; }
+    .menus .art { width: 32px; height: 32px; }
+    .mini { top: 14px; right: 14px; } .mini-label { bottom: 12%; }
+    .pill .art { width: 24px; height: 24px; }
+    .bag { width: min(300px, calc(100% - 24px)); }
+  }
+  @media (pointer: coarse) { .menus kbd, .ctx kbd, .help { display: none; } }
+  @media (max-height: 700px) and (min-width: 641px) { .rstack { right: 158px; } .menus { flex-direction: row; } .mini-label { bottom: 12%; } }
 </style>
 <script src="/game/world3d/solo.js"></script>
 <script>
@@ -451,7 +518,8 @@ if (!window.SOLO) {
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
 } }
 </script>
 </head>
@@ -529,46 +597,49 @@ if (!window.SOLO) {
 <div class="bosses" id="bosses" hidden></div>
 <div class="rstack">
   <div class="pills">
-    <div class="pill" style="--c: #ffb03a"><span>&#127942;</span><b class="lv" id="lvText">Lv 1</b><i id="xpText">0/100 XP</i></div>
-    <div class="pill" style="--c: #ffcf3a"><span>&#128176;</span><b id="goldText">0</b></div>
-    <div class="pill" style="--c: #5ab4ff"><span>&#11088;</span><b id="killText">0</b></div>
+    <div class="pill" style="--c: #ffb03a"><img class="art" src="/game/assets/icons/ui_trophy.webp" alt="" draggable="false"><b class="lv" id="lvText">Lv 1</b><i id="xpText">0/100 XP</i></div>
+    <div class="pill" style="--c: #ffcf3a"><img class="art" src="/game/assets/icons/ui_gold.webp" alt="" draggable="false"><b id="goldText">0</b></div>
+    <div class="pill" style="--c: #5ab4ff" title="Monsters defeated"><img class="art" src="/game/assets/icons/ui_kills.webp" alt="" draggable="false"><b id="killText">0</b></div>
   </div>
   <div class="menus">
-    <button id="questBtn" type="button" tabindex="-1" aria-label="Quests">&#128220;<span class="lbl"> Quests</span><i class="dot" hidden></i></button>
-    <button id="bagBtn" type="button" tabindex="-1" aria-label="Bag">&#127890;<span class="lbl"> Bag</span><kbd>B</kbd></button>
-    <button id="guildBtn" type="button" tabindex="-1" aria-label="Guild">&#127984;<span class="lbl"> Guild</span><kbd>Y</kbd></button>
-    <button id="chatBtn" type="button" tabindex="-1" aria-label="Chat">&#128172;<span class="lbl"> Chat</span><kbd>T</kbd></button>
-    <button id="soundBtn" type="button" tabindex="-1" aria-label="Sound" aria-pressed="true">&#128266;<kbd>O</kbd></button>
+    <button id="questBtn" type="button" tabindex="-1" aria-label="Quests"><img class="art" src="/game/assets/icons/ui_quest.webp" alt="" draggable="false"><span class="lbl">Quests</span><i class="dot" hidden></i></button>
+    <button id="bagBtn" type="button" tabindex="-1" aria-label="Bag"><img class="art" src="/game/assets/icons/ui_bag.webp" alt="" draggable="false"><span class="lbl">Bag</span><kbd>B</kbd></button>
+    <button id="guildBtn" type="button" tabindex="-1" aria-label="Guild"><img class="art" src="/game/assets/icons/ui_guild.webp" alt="" draggable="false"><span class="lbl">Guild</span><kbd>Y</kbd></button>
+    <button id="chatBtn" type="button" tabindex="-1" aria-label="Chat"><img class="art" src="/game/assets/icons/ui_chat.webp" alt="" draggable="false"><span class="lbl">Chat</span><kbd>T</kbd></button>
+    <button id="soundBtn" type="button" tabindex="-1" aria-label="Sound" aria-pressed="true"><img class="art" src="/game/assets/icons/ui_sound.webp" alt="" draggable="false"><span class="lbl">Sound</span><kbd>O</kbd></button>
     <button id="ctrlBtn" type="button" tabindex="-1" aria-label="Controls">Classic<kbd>\</kbd></button>
-    <button id="gfxBtn" type="button" tabindex="-1" aria-label="Graphics" title="Graphics: low / medium / high">&#9881;&#65039;<span class="lbl"></span></button>
+    <button id="gfxBtn" type="button" tabindex="-1" aria-label="Graphics" title="Graphics: low / medium / high"><img class="art" src="/game/assets/icons/ui_gear.webp" alt="" draggable="false"><span class="lbl"></span></button>
   </div>
 </div>
 
 <div class="actions">
   <div class="ctx">
-    <button id="breakBtn" class="touch" type="button" tabindex="-1" hidden>&#9935; Break</button>
-    <button id="rotBtn" class="touch" type="button" tabindex="-1" hidden>&#8635; Turn</button>
+    <button id="breakBtn" class="touch" type="button" tabindex="-1" hidden><img class="art" src="/game/assets/icons/ui_pickaxe.webp" alt="" draggable="false"> Break</button>
+    <button id="rotBtn" class="touch" type="button" tabindex="-1" hidden><img class="art" src="/game/assets/icons/ui_turn.webp" alt="" draggable="false"> Turn</button>
     <button id="nextBtn" class="touch" type="button" tabindex="-1" hidden>&#9654; Next</button>
-    <button id="buildBtn" class="touch" type="button" tabindex="-1" hidden>&#128296; Build</button>
-    <button id="leaveBtn" type="button" tabindex="-1" hidden>&#128682; Leave</button>
-    <button id="sailBtn" type="button" tabindex="-1" hidden>&#9973; Set sail<kbd>F</kbd></button>
+    <button id="buildBtn" class="touch" type="button" tabindex="-1" hidden><img class="art" src="/game/assets/icons/ui_hammer.webp" alt="" draggable="false"> Build</button>
+    <button id="leaveBtn" type="button" tabindex="-1" hidden><img class="art" src="/game/assets/icons/ui_leave.webp" alt="" draggable="false"> Leave</button>
+    <button id="sailBtn" type="button" tabindex="-1" hidden><img class="art" src="/game/assets/icons/ui_sail.webp" alt="" draggable="false"> Set sail<kbd>F</kbd></button>
   </div>
   <div class="camrow">
     <button id="camUpBtn" type="button" tabindex="-1" aria-label="Camera higher" title="Camera higher (Z)">&#9650;</button>
     <button id="camDownBtn" type="button" tabindex="-1" aria-label="Camera lower" title="Camera lower (X)">&#9660;</button>
-    <button id="camBtn" type="button" tabindex="-1" aria-label="Camera view" title="Camera (C)">&#127909;<kbd>C</kbd></button>
-    <button id="viewBtn" type="button" tabindex="-1" aria-label="Change view" title="View (V)">&#128065;<kbd>V</kbd></button>
+    <button id="camBtn" type="button" tabindex="-1" aria-label="Camera view" title="Camera (C)"><img class="art" src="/game/assets/icons/ui_camera.webp" alt="" draggable="false"><kbd>C</kbd></button>
+    <button id="viewBtn" type="button" tabindex="-1" aria-label="Change view" title="View (V)"><img class="art" src="/game/assets/icons/ui_eye.webp" alt="" draggable="false"><kbd>V</kbd></button>
   </div>
   <div class="combat">
-    <button id="aimBtn" type="button" tabindex="-1" aria-label="Auto-aim" title="Auto-aim (L)">&#127919;<kbd>L</kbd></button>
-    <button id="sprintBtn" type="button" tabindex="-1" aria-label="Sprint" title="Sprint (U, or hold Shift)"><span>&#9889;</span><span class="bar"><span id="nitroFill" style="display: block"></span></span><span id="nitroText">Ready</span></button>
-    <button id="jumpBtn" type="button" tabindex="-1" aria-label="Jump" title="Jump (Space)">JUMP</button>
-    <button id="dodgeBtn" type="button" tabindex="-1" aria-label="Dodge roll" title="Dodge roll (Alt, or double-tap a direction)">ROLL</button>
-    <button id="attackBtn" type="button" tabindex="-1" aria-label="Attack">&#9876;&#65039;</button>
+    <button id="aimBtn" type="button" tabindex="-1" aria-label="Auto-aim" title="Auto-aim (L)"><img class="art" src="/game/assets/icons/ui_target.webp" alt="" draggable="false"><kbd>L</kbd></button>
+    <button id="sprintBtn" type="button" tabindex="-1" aria-label="Sprint" title="Sprint (U, or hold Shift)"><img class="art" src="/game/assets/icons/ui_bolt.webp" alt="" draggable="false"><span class="bar"><span id="nitroFill" style="display: block"></span></span><span id="nitroText">Ready</span></button>
+    <button id="jumpBtn" type="button" tabindex="-1" aria-label="Jump" title="Jump (Space)"><img class="art" src="/game/assets/icons/ui_jump.webp" alt="" draggable="false"></button>
+    <button id="dodgeBtn" type="button" tabindex="-1" aria-label="Dodge roll" title="Dodge roll (Alt, or double-tap a direction)"><img class="art" src="/game/assets/icons/ui_roll.webp" alt="" draggable="false"></button>
+    <button id="attackBtn" type="button" tabindex="-1" aria-label="Attack"><img class="art" src="/game/assets/icons/ui_swords.webp" alt="" draggable="false"></button>
   </div>
 </div>
 <div id="joyRing" hidden><i></i></div>
-<div class="help" id="helpBar"><b>I</b> hide &middot; <span id="lookHelp"><b>WASD</b> move &middot; <b>Drag / Q E</b> look &middot; <b>Z X</b> tilt &middot;</span> <b>Space</b> jump (at a ledge: climb) &middot; <b>Alt</b> / double-tap roll &middot; <b>'</b> / <b>J</b> right hand &middot; <b>;</b> left hand &middot; <b>Shift</b> nitro &middot; <b>C</b> camera &middot; <b>F</b> use &middot; <b>H</b> hood up / down &middot; <b>R</b> potion &middot; <b>N</b> smoke &middot; <b>B</b> bag &middot; <b>&#128220;</b> quests &middot; <b>U</b> sprint toggle &middot; <b>P</b> sheathe / draw &middot; <b>V</b> view &middot; <b>L</b> auto-aim &middot; <b>T</b> chat &middot; <b>M</b> map &middot; <b>O</b> sound &middot; <b>\</b> controls &middot; <b>&#9881;&#65039;</b> graphics &middot; <b>Tab</b> target &middot; <b>/help</b> social</div>
+<div class="help" id="helpBar">
+  <span id="lookHelp"><b>WASD</b> move &middot; <b>Drag</b> look</span> <span><b>Space</b> jump</span> <span><b>Shift</b> sprint</span> <span><b>J</b> attack</span> <span><b>Alt</b> roll</span> <span><b>F</b> use</span> <span><b>R</b> potion</span> <span><b>M</b> map</span>
+  <span class="more"><span><b>Q</b><b>E</b> turn</span> <span><b>Z</b><b>X</b> tilt</span> <span><b>Space</b> at a ledge: climb</span> <span><b>;</b> left hand</span> <span><b>U</b> sprint on / off</span> <span><b>P</b> sheathe</span> <span><b>H</b> hood</span> <span><b>N</b> smoke</span> <span><b>Tab</b> target</span> <span><b>L</b> auto-aim</span> <span><b>C</b> camera</span> <span><b>V</b> view</span> <span><b>B</b> bag</span> <span><b>Y</b> guild</span> <span><b>T</b> chat</span> <span><b>/help</b> social</span> <span><b>O</b> sound</span> <span><b>\</b> controls</span></span>
+  <button id="helpMore" type="button" tabindex="-1" aria-expanded="false">More</button> <span><b>I</b> hide</span></div>
 <div id="crosshair" hidden></div>
 <div id="aimRing" hidden></div>
 <div id="aimArc" hidden></div>
@@ -602,7 +673,7 @@ if (!window.SOLO) {
 </div>
 <div class="qtrack" id="questTrack" hidden></div>
 <div class="panel bag" id="bagPanel" hidden>
-  <div class="bag-head">Bag <button id="gearBtn" type="button">&#128737; Gear</button><span id="bagGold"></span></div>
+  <div class="bag-head">Bag <button id="gearBtn" type="button">Gear</button><span id="bagGold"></span></div>
   <div id="outfit" hidden><div class="bag-sub">Outfit</div><div class="bag-grid" id="outfitGrid"></div></div>
   <div class="bag-sub">Gear Stash <span id="gearStashCount" class="bag-count"></span></div>
   <div class="gear-grid" id="gearStash"></div>
@@ -648,10 +719,15 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
+import { TOWN_KINDS, townKind, fitScale, loadTown, loadProps } from './models3d.js';
+import { PRESETS, STORE_KEY as GFX_KEY, pickPreset, nextPreset, pixelRatio, createGovernor } from './gfx.js';
 import { makeHero3D, loadBlenderParts } from '/game/lib/hero3d.js';
 import { loadBlenderHero, makeBlenderHero } from '/game/lib/blenderhero.js';
 import { loadGlbHero, makeGlbHero, loadGlbGear, wearFor, HERO_URL, glbHeroReady, GEAR_INFO, GEAR_FOR_ITEM } from '/game/lib/glbhero.js';
+import { ANIME, celShading, createInkPass, createAnimeSky, createPetals, sakura, animeTexture } from '/game/lib/anime.js';
 import { sfx } from '/game/lib/sfx.js';
+import { art, artful, ICON_URL, RARITY_INK } from '/game/lib/uiart.js';
 import { SHOPS, SELL, RECIPES, CONSUMABLES } from './shops.js';
 import { CROPS, BUILDS, ALTAR, FARM_ITEMS } from './farm.js';
 import { BLOCKS, BLOCK_IDS, MAX_H, unpack, pack, standHeight, blockedAt, raycast, canPlace } from './blocks.js';
@@ -663,13 +739,16 @@ import { FLOORS, floorMap, BELOW, ABOVE, SHIFT_1F } from './mine.js';
 import { makePortal, makeSprout } from './portal.js';
 import { makeSafeCamp } from './safe.js';
 import { openFossilDig } from './fossil.js';
+import { CAPITAL, MAP_ROOFS, MAP_LABELS, GUARD_POSTS, PATROLS, STROLLS } from './capital.js';
+import { CAPITAL_ROOMS } from './capital_rooms.js';
+import { KEEPERS, KEEPER_TURN, GUARD_LINES, CITIZEN_LINES, CITIZEN_LOOKS } from './capital_people.js';
+import { createCityLife } from './citylife.js';
 import { GUILD_ITEMS, PETS } from './guild.js';
 import { createGuildView } from './guildview.js';
 import { createPoolView } from './poolview.js';
 import { createOrchardView, ROWAN, ORCHARD_TREES } from './orchardview.js';
 import { findLedge, climbPose, CLIMB_TIME, ROLL, rollSpeed, rollPose, rollSafe } from './parkour.js';
 import { createRain } from './weather.js';
-import { PRESETS, STORE_KEY as GFX_KEY, pickPreset, nextPreset, pixelRatio, createGovernor } from './gfx.js';
 import { createQuestView } from './questview.js';
 for (const id of BLOCK_IDS) FARM_ITEMS['block_' + id] = { name: BLOCKS[id].name, emoji: BLOCKS[id].emoji, info: 'Building block · place it on your plot in build mode (G)' };
 for (const [id, it] of Object.entries(GUILD_ITEMS)) FARM_ITEMS[id] = it; // what Guild expeditions bring home
@@ -1170,8 +1249,13 @@ function stitch(title, size, parts) {
   world.paths.push([143, 70, 146.5, 70, 2.6]); // and a short run of road up to them
   world.grid.box[3] = 54.2; // the seam avenue and its sidewalk spill just past the Avenues' old edge
   world.orchard = { ox: 96, oy: 52 }; // the city's offset above
+  // the north road out of the Avenues leads up to Highcrown, the walled capital (capital.js)
+  world.exits.push({ edge: 'n', range: [119, 121], href: '/game/world3d/?area=capital&from=avenues', name: 'Highcrown' });
+  world.arrive.capital = { x: 120, y: 4 };
   for (const k of ['fields', 'city', 'avenues', 'woods', 'docks']) AREAS[k] = world;
 }
+AREAS.capital = { ...CAPITAL, npcs: KEEPERS };
+Object.assign(AREAS, CAPITAL_ROOMS); // the throne room, the cathedral and the Crowned Stag
 const A = AREAS[AREA] || AREAS.fields;
 if (SOLO) A.doors = (A.doors || []).filter((d) => !/area=(arena|stands)/.test(d.href)); // no PvP in solo: the colosseum gates stay shut
 if (SOLO) document.body.classList.add('solo');
@@ -1182,6 +1266,8 @@ const [MAP_W, MAP_H] = A.size || (AREA === 'workshop' ? [14, 10] : [48, 36]);
 const CLUB = AREA === 'clubhouse' && PLOT_Q;
 const DAY = A.sky === 'day'; // blue sky, clouds and real mountains instead of the neon backdrop
 const TOWN = !!A.town;
+const CAPITAL_MAP = !!A.capital; // the walled city: guards, crowds and streets of instanced houses
+const GRAND = AREA in CAPITAL_ROOMS; // a big room in the capital, dressed differently from the timber workshop
 const INDOOR = !!A.indoor; // a room: plank floor, walls, warm lamps, no sky     // city areas use the Phaser town look: timber cottages, cobbles, no neon
 const UNDER = !!MINE;       // underground: no sky, dark fog, torches and a lantern
 const COLO = A.colosseum;   // the landmark ring in the overworld, if this map has one
@@ -1346,7 +1432,11 @@ PLANKS.forEach(([x1, , x2, y2, kind]) => {
   if (kind !== 'quay') return;
   for (let x = x1; x <= x2; x++) if (!PLANKS.some(([a, b, c, d, k]) => k === 'dock' && x >= a && x <= c && y2 >= b && y2 <= d)) blocked[y2][x] = true;
 });
-A.objects.forEach(([key, x, y, w, h, name, ry]) => addObject(key, x, y, w, h, name, ry));
+A.objects.forEach(([key, x, y, w, h, name, ry]) => {
+  if (key !== 'gatehouse') return addObject(key, x, y, w, h, name, ry);
+  if (w > h) { block(x, y, 3, h); block(x + w - 3, y, 3, h); } else { block(x, y, w, 3); block(x, y + h - 3, w, 3); } // the flanks: the arch between them is the way through
+  placed.push({ key, tx: x, ty: y, w, h, name, ry });
+});
 (A.npcs || []).forEach(([, , x, z]) => { blocked[Math.floor(z)][Math.floor(x)] = true; });
 if (A.orchard) ORCHARD_TREES.forEach(([x, z]) => { blocked[Math.floor(z + A.orchard.oy)][Math.floor(x + A.orchard.ox)] = true; });
 if (INDOOR) {
@@ -1420,7 +1510,7 @@ const groundChunks = []; // { canvas, glow, x, y } in texture pixels
 const GROUND_CACHE = 'taproot-ground', GROUND_AREA = `/__ground/${AREA || 'world'}`;
 const fingerprint = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const GROUND_KEY = await (async () => {
-  try { return fingerprint((await (await fetch(location.pathname)).text()) + JSON.stringify(MINE) + `${MAP_W}x${MAP_H}|${S}`); } catch (e) { return null; }
+  try { return fingerprint((await (await fetch(location.pathname)).text()) + JSON.stringify(MINE) + `${MAP_W}x${MAP_H}|${S}|${ANIME}`); } catch (e) { return null; }
 })();
 async function loadGround() {
   try {
@@ -1452,11 +1542,13 @@ if (cachedGround) groundChunks.push(...cachedGround);
 else {
   const GRASS = { grass: [rgb('#7cba4c'), rgb('#62a03e')], town: [rgb('#78b04a'), rgb('#5f9a3c')], forest: [rgb('#4f9a3a'), rgb('#3f8530')] };
   const PATH = [rgb('#d8b48a'), rgb('#c8a074')], PATH_LIP = rgb('#a8805a');
+  if (ANIME) { Object.assign(GRASS, { grass: [rgb('#93d455'), rgb('#74c24a')], town: [rgb('#93d455'), rgb('#70c04a')], forest: [rgb('#66b84c'), rgb('#4da646')] }); PATH[0] = rgb('#f0cf9c'); PATH[1] = rgb('#e2ba84'); }
   const BEACH = [rgb('#f4dca4'), rgb('#e6c98c')], SAND = rgb('#eed39a');
   const ASPHALT = [rgb('#4c4c5a'), rgb('#3e3e4a')], PAINT = rgb('#f4f4f6'), CURB = rgb('#8e8a9a'), BRICK = [rgb('#e6d0aa'), rgb('#d4b890')], BRICK_J = rgb('#a8906c');
   const DIRT = [rgb('#8a6440'), rgb('#7a5636')], FURROW = rgb('#5a3e28');
   const PLANK = [rgb('#b07a48'), rgb('#946238')], PLANK_J = rgb('#5a3a22');
   const COBBLE = [rgb('#b4b0a6'), rgb('#94908a')], COBBLE_J = rgb('#5e5a58'), COBBLE_K = rgb('#d2ccbe');
+  if (ANIME) [[COBBLE[0], '#e6dac6'], [COBBLE[1], '#d2c3b2'], [COBBLE_J, '#ab9a98'], [COBBLE_K, '#f6ecd8']].forEach(([c, h]) => rgb(h).forEach((v, i) => { c[i] = v; })); // sunny, low-contrast paving
   const ROCK_D = [rgb('#241c34'), rgb('#1a1428')], ROCK_F = [rgb('#4a405e'), rgb('#3c344e')], POOL = [rgb('#1a6a8a'), rgb('#124a6a')];
   const SAND_A = [rgb('#e8cc92'), rgb('#d8b67a')], SAND_RIM = rgb('#c8a66c'), SAND_RED = rgb('#b8452e');
   const DEEP = rgb('#2f6cc0'), RIPPLE = rgb('#6aa8e8'), SHALLOW = rgb('#4c96d6'), FOAM = rgb('#dcf4ff');
@@ -1489,8 +1581,36 @@ else {
   }
   const tileOf = (px, py) => Math.min(MAP_H - 1, Math.max(0, Math.floor(py / T))) * MAP_W + Math.min(MAP_W - 1, Math.max(0, Math.floor(px / T)));
   const chunkCount = Math.ceil(GH / CH) * Math.ceil(GW / CH);
-  for (let cy0 = 0; cy0 < GH; cy0 += CH) for (let cx0 = 0; cx0 < GW; cx0 += CH) {
-    await LOAD.tick(28 + 22 * groundChunks.length / chunkCount); // keep the bar moving through the long paint
+  // Baked contact shade: a soft dark pool under every tree, rock and building, so props sit on the
+  // ground even out past the sun's shadow camera. Quarter-tile cells, sampled bilinearly.
+  const AOR = 4, AW = MAP_W * AOR, AH = MAP_H * AOR, ao = new Float32Array(AW * AH);
+  const shadeAt = (cx, cy, rx, ry, r, k) => { // a box (rx, ry half-sizes, tiles) with a soft rim r
+    for (let y = Math.max(0, Math.floor((cy - ry - r) * AOR)); y < Math.min(AH, Math.ceil((cy + ry + r) * AOR)); y++)
+      for (let x = Math.max(0, Math.floor((cx - rx - r) * AOR)); x < Math.min(AW, Math.ceil((cx + rx + r) * AOR)); x++) {
+        const dx = Math.max(0, Math.abs((x + 0.5) / AOR - cx) - rx), dy = Math.max(0, Math.abs((y + 0.5) / AOR - cy) - ry), f = Math.max(0, 1 - Math.hypot(dx, dy) / r);
+        const i = y * AW + x; ao[i] = Math.max(ao[i], k * f * f * (3 - 2 * f));
+      }
+  };
+  if (!INDOOR && !CAVE && !PIT) for (const o of placed) {
+    if (o.key === 'fence') continue;
+    if (/tree|palm/.test(o.key)) shadeAt(o.tx + 1, o.ty + 1, 0, 0, 2.1, 0.34);
+    else if (o.w * o.h <= 1) shadeAt(o.tx + 0.5, o.ty + 0.5, 0, 0, 0.95, 0.24);
+    else shadeAt(o.tx + o.w / 2, o.ty + o.h / 2, o.w / 2 - 0.15, o.h / 2 - 0.15, 0.9, 0.3);
+  }
+  const aoAt = (tx, ty) => {
+    const gx = tx * AOR - 0.5, gy = ty * AOR - 0.5, x0 = Math.max(0, Math.min(AW - 2, Math.floor(gx))), y0 = Math.max(0, Math.min(AH - 2, Math.floor(gy)));
+    const u = Math.max(0, Math.min(1, gx - x0)), v = Math.max(0, Math.min(1, gy - y0)), i = y0 * AW + x0;
+    return (ao[i] * (1 - u) + ao[i + 1] * u) * (1 - v) + (ao[i + AW] * (1 - u) + ao[i + AW + 1] * u) * v;
+  };
+  // the painted path edge wobbles smoothly (pathEdge's blocky jitter stays for layout rules)
+  const pathEdgeS = (x, y) => {
+    let best = 1e9;
+    for (const s of pathList) best = Math.min(best, distSeg(x / T, y / T, s) - s[4]);
+    return best + (vnoise(x + 311, y, 9) - 0.5) * 0.34 + (hash(x * 2, y * 2, 9) - 0.5) * 0.05;
+  };
+  const MEADOW = rgb('#a9c95c'), SHADE_G = rgb('#3d7a3c'), FLECK = [235, 250, 190];
+  // one chunk per call: a function gets V8's optimizing compiler, a loop in module top-level code barely does
+  const paintChunk = (cx0, cy0) => {
     const w = Math.min(CH, GW - cx0), h = Math.min(CH, GH - cy0), PW = w + PAD * 2, PH = h + PAD * 2;
     const bx1 = cx0 / S / T - 1, by1 = cy0 / S / T - 1, bx2 = (cx0 + w) / S / T + 1, by2 = (cy0 + h) / S / T + 1;
     pathList = PATHS.filter(([x1, y1, x2, y2, r]) => Math.max(x1, x2) + r + 1 > bx1 && Math.min(x1, x2) - r - 1 < bx2 && Math.max(y1, y2) + r + 1 > by1 && Math.min(y1, y2) - r - 1 < by2);
@@ -1508,25 +1628,44 @@ else {
     const near = (x, y, test, max) => { for (let d = 1; d <= max; d++) if (test(x, y - d) || test(x - d, y) || test(x + d, y) || test(x, y + d)) return d; return 99; };
     const canvas = canvasOf(w, h), glowC = UNDER ? canvasOf(w, h) : null;
     const img = canvas.getContext('2d').createImageData(w, h), glow = UNDER ? glowC.getContext('2d').createImageData(w, h) : null;
+    let wmask = null;
+    // smooth noise fields sampled on a coarse grid along each row (they're far broader than a texel)
+    const macro = new Float32Array(((w >> 2) + 1) * 4), aoRow = new Float32Array((w >> 1) + 1);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const gx = cx0 + x, gy = cy0 + y, mx = x + PAD, my = y + PAD, mi = my * PW + mx, px = gx / S, py = gy / S;
+      if (!(x & 3) && !(y & 3)) { const j = x; macro[j] = vnoise(px + 1000, py, 170); macro[j + 1] = vnoise(px, py + 2000, 64); macro[j + 2] = vnoise(px + 77, py, 40); macro[j + 3] = vnoise(px, py + 55, 90); }
+      if (!(x & 1) && !(y & 1)) aoRow[x >> 1] = aoAt(px / T, py / T);
+      const mj = (x >> 2) << 2;
       const tile = tileOf(px, py), n = vnoise((gx & ~1) / S, (gy & ~1) / S, 22), style = styleT[tile], G = GRASS[style] || GRASS.grass;
-      let c = beachT[tile] === 1 || (beachT[tile] === 2 && A.beach(px / T, py / T)) ? mix(BEACH[0], BEACH[1], n) : mix(G[0], G[1], n), g = NONE;
-      const e = clearT[tile] ? 9 : pathEdge(px, py);
+      const sandy = beachT[tile] === 1 || (beachT[tile] === 2 && A.beach(px / T, py / T));
+      let c = sandy ? mix(BEACH[0], BEACH[1], n) : mix(G[0], G[1], n), g = NONE;
+      if (!sandy && !INDOOR && !CAVE) { // broad sunny meadows and darker hollows across the map
+        // in place: c is a fresh array here, and ~20M texels make every allocation count
+        const t1 = Math.max(0, macro[mj] - 0.42) * 0.75, t2 = Math.max(0, macro[mj + 1] - 0.58) * 0.9;
+        for (let q = 0; q < 3; q++) { c[q] += (MEADOW[q] - c[q]) * t1; c[q] += (SHADE_G[q] - c[q]) * t2; }
+        if (hash(gx >> 1, gy >> 1, 47) > 0.985) for (let q = 0; q < 3; q++) c[q] += (FLECK[q] - c[q]) * 0.22; // sunlit flecks
+      }
+      const e = clearT[tile] ? 9 : pathEdgeS(px, py);
       if (e < 0 && style === 'town') {
         // cobblestones: staggered rows of rounded grey stones with dark mortar, a lighter kerb at the edge
         const row = Math.floor(py / 5), sx = px + (row % 2) * 3.5, col = Math.floor(sx / 7), fx = sx % 7, fy = py % 5;
         c = e > -0.1 ? COBBLE_K : fx < 0.8 || fy < 0.8 ? COBBLE_J : mix(COBBLE[0], COBBLE[1], hash(col, row, 43));
         if (fx > 1.5 && fx < 3 && fy > 1.2 && fy < 2.2 && e <= -0.1) c = mix(c, [255, 255, 255], 0.12); // highlight
-      } else if (e < 0) {
-        c = e > -0.07 ? PATH_LIP : mix(PATH[0], PATH[1], vnoise(px, py, 9));
-        if (hash(gx >> 2, gy >> 2, 44) > 0.94) c = mix(c, [255, 240, 210], 0.25); // pebbles
+      } else if (e < 0.035) { // dirt path: a darker lip, blended over a texel or two so the edge doesn't stair-step
+        let cp = mix(PATH_LIP, mix(PATH[0], PATH[1], vnoise(px, py, 9)), clamp((-e - 0.05) / 0.04, 0, 1));
+        if (hash(gx >> 2, gy >> 2, 44) > 0.94 && e < -0.1) cp = mix(cp, [255, 240, 210], 0.25); // pebbles
+        c = mix(mix(c, [40, 60, 20], 0.3), cp, clamp(0.5 - e / 0.07, 0, 1));
       } else if (e < 0.08) c = mix(c, [40, 60, 20], 0.3); // soft grass shadow along the edge
       if (wet[mi]) {
         const d = near(mx, my, isDry, 7);
-        const ripple = Math.sin(px * 0.32 + Math.sin(py * 0.21) * 2.5 + n * 5) > 0.93;
-        c = d <= 2 ? FOAM : d <= 6 ? SHALLOW : ripple ? RIPPLE : DEEP;
+        // shore foam, then shallows that deepen smoothly, with slow patches of darker deep water
+        c = d <= 2 ? FOAM : mix(SHALLOW, mix(DEEP, RIPPLE, Math.max(0, macro[mj + 2] - 0.6) * 0.9), Math.min(1, (d - 2) / 5));
+        if (d > 7 || d === 99) c = mix(c, [24, 70, 150], Math.max(0, macro[mj + 3] - 0.45) * 0.7);
         if (PONDS[wet[mi] - 1] && PONDS[wet[mi] - 1].murky) c = [c[0] * 0.5, c[1] * 0.9, c[2] * 0.75];
+        if (!CAVE && !INDOOR) {
+          if (!wmask) wmask = new Uint8ClampedArray(w * h * 4);
+          const k = (y * w + x) * 4; wmask[k] = 255; wmask[k + 1] = Math.min(255, (d - 1) * 40); wmask[k + 3] = 255;
+        }
       } else if (!farT[tile] && plk[mi] < 0 && near(mx, my, isWet, 9) <= 9) c = SAND;
       if (A.grid && !(A.grid.box && (px / T < A.grid.box[0] || py / T < A.grid.box[1] || px / T >= A.grid.box[2] || py / T >= A.grid.box[3]))) {
         const tx = px / T, ty = py / T, kind = gridKind(tx, ty), plot = plotAt(tx, ty);
@@ -1562,13 +1701,22 @@ else {
           c = py % 8 < 0.8 || bx < 0.8 ? COBBLE_J : mix(COBBLE[0], COBBLE[1], hash(Math.floor((px + (row % 2) * 6) / 12), row, 46));
         }
       }
+      if (!wet[mi]) { const a = aoRow[x >> 1]; if (a > 0.004) c = [c[0] * (1 - a), c[1] * (1 - a * 0.88), c[2] * (1 - a * 0.7)]; }
       const k = (y * w + x) * 4;
       img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255;
       if (glow) { glow.data[k] = g[0]; glow.data[k + 1] = g[1]; glow.data[k + 2] = g[2]; glow.data[k + 3] = 255; }
     }
     canvas.getContext('2d').putImageData(img, 0, 0);
     if (glow) glowC.getContext('2d').putImageData(glow, 0, 0);
-    groundChunks.push({ canvas, glow: glowC, x: cx0, y: cy0 });
+    let water = null;
+    if (wmask) { // R = water, G = distance from the shore; opaque, so the canvas keeps the channels exact
+      for (let i = 3; i < wmask.length; i += 4) wmask[i] = 255;
+      water = canvasOf(w, h); water.getContext('2d').putImageData(new ImageData(wmask, w, h), 0, 0); }
+    groundChunks.push({ canvas, glow: glowC, water, x: cx0, y: cy0 });
+  };
+  for (let cy0 = 0; cy0 < GH; cy0 += CH) for (let cx0 = 0; cx0 < GW; cx0 += CH) {
+    await LOAD.tick(28 + 22 * groundChunks.length / chunkCount); // keep the bar moving through the long paint
+    paintChunk(cx0, cy0);
   }
   pathList = PATHS;
 }
@@ -1579,17 +1727,22 @@ const canvas = document.getElementById('scene');
 // Phones (touch screens) get a lighter frame: fewer pixels, no glow pass, cheaper shadows and
 // sparser grass. Desktop is untouched. ?phone=0 / ?phone=1 forces either for testing.
 const PHONE = new URLSearchParams(location.search).has('phone') ? new URLSearchParams(location.search).get('phone') !== '0' : matchMedia('(pointer: coarse)').matches;
-// Graphics preset (gfx.js): low is the old phone frame, high the old desktop one. ?gfx= forces one.
+// Graphics preset (gfx.js): low is the phone frame, high the desktop one. ?gfx= forces one.
 const GFX = { name: pickPreset({
   url: new URLSearchParams(location.search).get('gfx'),
-  saved: (() => { try { return localStorage.getItem(GFX_KEY); } catch { return null; } })(),
+  saved: (() => { try { return localStorage.getItem(GFX_KEY); } catch (e) { return null; } })(),
   phone: PHONE,
 }) };
 GFX.p = PRESETS[GFX.name];
 // the frame-rate governor lowers the render resolution a step when frames run long (?governor=0 turns it off)
 const governor = createGovernor({ min: GFX.p.minScale });
 const GOVERN = new URLSearchParams(location.search).get('governor') !== '0';
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+// Without the glow pass a frame can go straight to the canvas, using the canvas's own MSAA. With
+// it, frames go through the composer's multisampled target, so an MSAA canvas would be wasted.
+// Canvas MSAA is fixed at creation, so it follows the preset the page opened with.
+const CANVAS_AA = !GFX.p.bloom;
+if (ANIME) celShading(THREE); // before any material compiles
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: CANVAS_AA });
 renderer.setPixelRatio(pixelRatio(GFX.name, devicePixelRatio));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -1618,9 +1771,26 @@ Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, n
 sun.shadow.bias = -0.0005;
 sun.shadow.normalBias = 0.04;
 scene.add(sun, sun.target);
+// The shadow box follows the player. Moved by fractions of a shadow-map texel, every shadow edge
+// re-rasterises a little differently each frame and crawls; moved in whole texels (across the
+// light's view: the axes its lookAt builds), the edges hold still.
+const SS_F = new THREE.Vector3(), SS_R = new THREE.Vector3(), SS_U = new THREE.Vector3(), SS_D = new THREE.Vector3(), SS_UP = new THREE.Vector3(0, 1, 0);
+function snapShadow() {
+  const cam = sun.shadow.camera, texel = (cam.right - cam.left) / sun.shadow.mapSize.x;
+  SS_F.subVectors(sun.position, sun.target.position).normalize();
+  SS_R.crossVectors(SS_UP, SS_F).normalize();
+  SS_U.crossVectors(SS_F, SS_R);
+  const t = sun.target.position, a = t.dot(SS_R), b = t.dot(SS_U);
+  SS_D.copy(SS_R).multiplyScalar(Math.round(a / texel) * texel - a).addScaledVector(SS_U, Math.round(b / texel) * texel - b);
+  sun.target.position.add(SS_D);
+  sun.position.add(SS_D);
+}
 
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: 4,
+  ...(ANIME ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType) } : {}) }));
 composer.addPass(new RenderPass(scene, camera));
+const inkPass = ANIME ? createInkPass(THREE, camera, { saturation: INDOOR || UNDER ? 1.08 : 1.16 }) : null; // ink lines and the colour grade (lib/anime.js)
+if (inkPass) composer.addPass(inkPass);
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), TOWN ? 0.18 : INDOOR ? 0.3 : 0.5, 0.45, TOWN ? 0.9 : 0.78); // barely any glow in town
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
@@ -1635,19 +1805,25 @@ rain?.setCount(GFX.p.rain);
 // which district a point is in: the stitched overworld knows its parts; any other map is one district
 const districtAt = (x, z) => (A.partAt ? (A.partAt(x, z)?.a.title ?? null) : A.title);
 
-// apply the render scale: the preset's pixel-ratio cap times the governor's scale
+// Size everything for the window, the preset's pixel-ratio cap and the governor's scale. Also run
+// once here: given its own target, the composer takes that target's size as CSS pixels and
+// multiplies by the pixel ratio again, so its passes start out too big on a hi-dpi screen.
 function applyScale() {
   const pr = pixelRatio(GFX.name, devicePixelRatio, GOVERN ? governor.scale : 1);
+  bloom.enabled = GFX.p.bloom;
   renderer.setPixelRatio(pr);
   renderer.setSize(innerWidth, innerHeight);
-  composer.setPixelRatio(pr);
+  composer._pixelRatio = pr; // setPixelRatio() would resize every target twice
   composer.setSize(innerWidth, innerHeight);
 }
-// switch presets while playing (the ⚙ button); remembered for next visit
+applyScale();
+// one frame: straight to the canvas when it can be (no glow, and the canvas has MSAA), else the composer
+const renderFrame = () => { if (!GFX.p.bloom && CANVAS_AA) renderer.render(scene, camera); else composer.render(); };
+// switch presets while playing (the gear button); remembered for next visit
 function setGfx(name) {
   if (!PRESETS[name]) return;
   GFX.name = name; GFX.p = PRESETS[name];
-  try { localStorage.setItem(GFX_KEY, name); } catch { /* private window: just this visit */ }
+  try { localStorage.setItem(GFX_KEY, name); } catch (e) { /* private window: just this visit */ }
   governor.setRange(GFX.p.minScale);
   governor.reset();
   if (sun.shadow.mapSize.x !== GFX.p.shadowMap) {
@@ -1671,6 +1847,7 @@ const GEO = {
   trunk: new THREE.CylinderGeometry(0.7, 1, 1, 8), cone: new THREE.ConeGeometry(1, 1, 10), pyr: new THREE.ConeGeometry(1, 1, 4),
   tri: new THREE.ConeGeometry(1, 1, 3), dod: new THREE.DodecahedronGeometry(1, 0), oct: new THREE.OctahedronGeometry(1, 0),
   tor: new THREE.TorusGeometry(1, 0.28, 8, 20), half: new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+  peak: new THREE.ConeGeometry(1, 1, 6), hill: new THREE.SphereGeometry(1, 9, 5, 0, Math.PI * 2, 0, Math.PI / 2),
 };
 for (const k in GEO) if (GEO[k].index) GEO[k] = GEO[k].toNonIndexed();
 const BATCH_MATS = {
@@ -1688,28 +1865,53 @@ function put(kind, geo, color, x, y, z, sx, sy = sx, sz = sx, rx = 0, ry = 0, rz
   const g = GEO[geo].clone().applyMatrix4(M4), c = new THREE.Color(color), n = g.attributes.position.count, arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
-  (parts[kind] ||= []).push(g);
+  // Scenery is merged per 24-tile chunk (by each piece's origin), so chunks off screen or outside
+  // the sun's shadow box are culled rather than the whole map drawn twice a frame.
+  const key = inGroup ? kind : `${kind}|${Math.floor(M4.elements[12] / 24)},${Math.floor(M4.elements[14] / 24)}`;
+  (parts[key] ||= []).push(g);
 }
+let inGroup = false;
+let CITY_PROPS = {}; // Highcrown's street furniture (props_city.glb); placed by name
+let PROPS3D = {}; // the Blender-built props (models3d.js), by name; empty until they load
+// Adds a Blender-built prop to the batch where put() would draw. False if there is none by that name.
+function putModel(name) {
+  if (!PROPS3D[name]) return false;
+  const e = BASE.elements;
+  for (const { kind, geo } of PROPS3D[name]) (parts[inGroup ? kind : `${kind}|${Math.floor(e[12] / 24)},${Math.floor(e[14] / 24)}`] ||= []).push(geo.clone().applyMatrix4(BASE));
+  return true;
+}
+// Has a table of code-built shapes draw the Blender-built prop instead wherever there is one.
+const useModels = (table, alias = {}) => { for (const k of Object.keys(table)) if (PROPS3D[alias[k] || k]) table[k] = () => { putModel(alias[k] || k); }; };
 const worldMeshes = []; // the merged scenery, for the camera's line-of-sight test
 function flushBatch(target = scene) {
-  for (const [kind, list] of Object.entries(parts)) {
+  for (const [key, list] of Object.entries(parts)) {
+    const kind = key.split('|')[0];
     const m = new THREE.Mesh(mergeGeometries(list), BATCH_MATS[kind]);
     m.castShadow = kind !== 'glow';
     m.receiveShadow = true;
     target.add(m);
-    if (target === scene && kind !== 'glow') worldMeshes.push(m);
+    if (target === scene && kind !== 'glow') {
+      // A plain raycast tests every triangle of every chunk the ray's bounds touch (once the whole
+      // map, most of the frame). A BVH makes the camera's line-of-sight casts cheap. indirect:
+      // leaves the drawn geometry's vertex order alone.
+      m.geometry.boundsTree = new MeshBVH(m.geometry, { indirect: true });
+      m.raycast = acceleratedRaycast;
+      worldMeshes.push(m);
+    }
     list.forEach((g) => g.dispose());
   }
   parts = {};
 }
 // Runs a builder into its own merged group instead of the static batch.
 function buildGroup(fn) {
-  const saved = parts, g = new THREE.Group();
+  const saved = parts, wasIn = inGroup, g = new THREE.Group();
   parts = {};
+  inGroup = true;
   at(0, 0);
   fn();
   flushBatch(g);
   parts = saved;
+  inGroup = wasIn;
   return g;
 }
 
@@ -1792,14 +1994,29 @@ const BUILD = {
     put('flat', 'pyr', '#ff3a6a', 0, 6.2, 0, 0.6, 0.7, 0.6);
   },
   ship(len, beam, sail, masts) {
-    put('toon', 'box', '#6a3420', 0, 0.1, 0, beam, 0.9, len);
-    put('flat', 'pyr', '#6a3420', 0, 0.1, len / 2 + 0.4, beam / 1.414, 0.9, 1.2, Math.PI / 2, Math.PI / 4, 0);
-    put('toon', 'box', '#c08a5a', 0, 0.57, 0, beam - 0.2, 0.05, len - 0.2);
-    put('glow', 'box', '#ffcf3a', 0, 0.6, 0, beam + 0.04, 0.06, len + 0.04);
+    // hull: a dark keel narrowing below a red-brown strake, a plank deck inside a thin gilded rim
+    put('toon', 'box', '#3a2216', 0, -0.2, 0, beam * 0.55, 0.5, len * 0.9);
+    put('toon', 'box', '#6a3420', 0, 0.2, 0, beam, 0.6, len);
+    put('toon', 'box', '#8a2a22', 0, 0.36, 0, beam + 0.03, 0.12, len + 0.02);
+    put('flat', 'pyr', '#6a3420', 0, 0.15, len / 2 + 0.4, beam / 1.414, 0.7, 1.2, Math.PI / 2, Math.PI / 4, 0);
+    put('toon', 'box', '#c08a5a', 0, 0.5, 0, beam - 0.16, 0.04, len - 0.1);
+    for (let k = -2; k <= 2; k++) if (beam > 1) put('toon', 'box', '#a8744a', (k * (beam - 0.3)) / 5, 0.525, 0, 0.02, 0.01, len - 0.2);
+    for (const sx of [-1, 1]) put('toon', 'box', '#5a2c1a', (sx * (beam - 0.06)) / 2, 0.62, 0, 0.08, 0.2, len);
+    put('toon', 'box', '#5a2c1a', 0, 0.62, -len / 2 + 0.04, beam, 0.2, 0.08);
+    for (const sx of [-1, 1]) put('toon', 'box', '#e8b63a', (sx * beam) / 2, 0.73, 0, 0.1, 0.04, len + 0.02);
+    if (beam > 2) { // stern cabin with windows on the big ship
+      put('toon', 'box', '#7a4428', 0, 0.95, -len / 2 + 0.75, beam - 0.3, 0.9, 1.2);
+      put('toon', 'box', '#5a2c1a', 0, 1.44, -len / 2 + 0.75, beam - 0.1, 0.1, 1.35);
+      for (const sx of [-0.5, 0.5]) put('glow', 'box', '#ffd27a', sx, 1.0, -len / 2 + 0.14, 0.26, 0.24, 0.04);
+    }
     masts.forEach((z, i) => {
       put('toon', 'cyl', WOOD_DK, 0, 2.2, z, 0.08, 3.4, 0.08);
-      if (sail) put('toon', 'box', sail, 0, 2.4 - i * 0.2, z + 0.05, beam * 0.9, 2.0, 0.05);
+      if (!sail) return;
+      put('toon', 'cyl', WOOD_DK, 0, 3.35 - i * 0.2, z + 0.06, 0.04, beam * 1.0, 0.04, 0, 0, Math.PI / 2); // yard
+      put('toon', 'box', sail, 0, 2.4 - i * 0.2, z + 0.12, beam * 0.9, 1.85, 0.05, 0.12, 0, 0); // bellied a little forward
+      put('toon', 'box', sail === '#2a1a2a' ? '#c8283a' : '#e05a3a', 0, 2.75 - i * 0.2, z + 0.16, beam * 0.92, 0.18, 0.06, 0.12, 0, 0); // a stripe
     });
+    if (masts.length) put('toon', 'box', sail === '#2a1a2a' ? '#1a1a1a' : '#e05a3a', 0.2, 4.0, masts[0], 0.4, 0.22, 0.02); // pennant
   },
   pirate_ship(r, w, d) { BUILD.ship(d * 1.4, 2.4, '#2a1a2a', [-1.2, 1.0]); },
   sloop(r, w, d) { BUILD.ship(d * 1.4, 1.4, '#fff4e0', [0]); },
@@ -2227,14 +2444,82 @@ const seaMat = DAY ? toon({ color: '#3f86d8', emissive: '#0a2850' }) : toon({ co
   sea.rotation.x = -Math.PI / 2;
   sea.position.set(MAP_W / 2, -0.7, MAP_H / 2);
   if (!UNDER && !INDOOR) scene.add(sea);
+  // Animated water on top of the painted ponds and sea: drifting toon glints, and a foam line that
+  // rolls in and out at the shore. One transparent plane per chunk that has water, masked by the
+  // painter's water mask (R = water, G = distance from the shore); the open sea gets glints only.
+  if (!UNDER && !INDOOR) {
+    const u = { uTime: { value: 0 }, uK: { value: 1 } };
+    const tick = () => { u.uTime.value = (performance.now() / 1000) % 1000; u.uK.value = clamp(sun.intensity / 1.7, 0.3, 1); };
+    const waterMat = (mask) => new THREE.ShaderMaterial({
+      uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), uMask: { value: mask }, uHasMask: { value: mask ? 1 : 0 }, ...u },
+      transparent: true, depthWrite: false, fog: true,
+      vertexShader: `#include <fog_pars_vertex>
+        varying vec2 vUv; varying vec2 vW;
+        void main() { vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xz; vec4 mvPosition = viewMatrix * wp; gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `#include <fog_pars_fragment>
+        uniform sampler2D uMask; uniform float uHasMask, uTime, uK;
+        varying vec2 vUv; varying vec2 vW;
+        float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
+        void main() {
+          vec2 m = uHasMask > 0.5 ? texture2D(uMask, vUv).rg : vec2(1.0);
+          if (m.r < 0.5) discard;
+          float shore = m.g;
+          float a = n(vW * vec2(0.8, 2.1) + vec2(uTime * 0.33, uTime * 0.11));
+          float b = n(vW * vec2(1.9, 0.7) - vec2(uTime * 0.21, -uTime * 0.27) + 13.0);
+          float glint = smoothstep(0.82, 0.88, a * 0.6 + b * 0.6 - 0.12) * smoothstep(0.2, 0.6, shore);
+          float wave = 0.3 + 0.12 * sin(uTime * 1.3 + n(vW * 0.5) * 6.283);
+          float foam = (1.0 - smoothstep(wave - 0.06, wave, shore)) * smoothstep(wave - 0.2, wave - 0.1, shore) * step(0.001, 1.0 - shore);
+          gl_FragColor = vec4(vec3(0.92, 0.98, 1.0), clamp(glint * 0.45 + foam * 0.7, 0.0, 1.0) * uK);
+          #include <fog_fragment>
+        }`,
+    });
+    const px2tile = 1 / (S * T);
+    for (const ch of groundChunks) if (ch.water) {
+      const t = new THREE.CanvasTexture(ch.water);
+      t.colorSpace = THREE.NoColorSpace;
+      const w = ch.water.width * px2tile, h = ch.water.height * px2tile;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), waterMat(t));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(ch.x * px2tile + w / 2, 0.015, ch.y * px2tile + h / 2);
+      m.renderOrder = 1;
+      m.onBeforeRender = tick;
+      scene.add(m);
+    }
+    const open = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), waterMat(null));
+    open.rotation.x = -Math.PI / 2;
+    open.position.set(MAP_W / 2, -0.69, MAP_H / 2);
+    open.onBeforeRender = tick;
+    scene.add(open);
+  }
 }
 
 const signs = []; // named buildings get a floating sign
 const circles = []; // round colliders [x, z, r] on top of the tile grid
 const boats = [];   // { g, x, y, z, ph, sail? } bob on the water; sailing ones cruise back and forth
-// Style test: ?blender=1 swaps the town cottages for the Blender-built model (tools/blender/cottage.py).
-const BLENDER = new URLSearchParams(location.search).has('blender');
-const BLENDER_COTTAGE = BLENDER ? (await new GLTFLoader().loadAsync('/game/assets3d/cottage.glb')).scene : null;
+const NO_BLENDER = new URLSearchParams(location.search).get('blender') === '0'; // the code-built trees, peaks and houses, for comparison
+const BLENDER = new URLSearchParams(location.search).has('blender') && !NO_BLENDER;
+// Town houses are the Blender-built cottages (tools/blender/cottage.py) unless ?blender=0. Each .glb
+// holds the full model and a `<name>_lod` mesh for far away. [file, wall width, wall depth] in tiles.
+const HOUSE_KINDS = [['cottage', 4.3, 3.3], ['cottage_slate', 4.3, 3.3], ['cottage_small', 3.3, 2.3]];
+const BLENDER_HOUSES = TOWN && !NO_BLENDER ? (await Promise.all(HOUSE_KINDS.map(([k, W, D]) =>
+  new GLTFLoader().loadAsync(`/game/assets3d/${k}.glb`).then((g) => {
+    const near = g.scene.getObjectByName(k);
+    return near?.isMesh ? { near, far: g.scene.getObjectByName(`${k}_lod`), W, D, mat: null } : null;
+  }).catch(() => null)))).filter(Boolean) : [];
+// The rest of the town (tools/blender/town.py) and every prop (tools/blender/props.py), likewise.
+const TOWN3D = TOWN && !NO_BLENDER ? await loadTown(new GLTFLoader(), placed.map((o) => townKind(o.key, o.name)).filter(Boolean)) : {};
+if (!NO_BLENDER) {
+  PROPS3D = await loadProps(THREE, new GLTFLoader());
+  if (CAPITAL_MAP || GRAND) CITY_PROPS = await loadProps(THREE, new GLTFLoader(), '/game/assets3d/props_city.glb');
+  Object.assign(PROPS3D, CITY_PROPS);
+  useModels(BUILD, { lamp: 'streetlamp' });
+  useModels(TOWN_BUILD, { lamp: 'streetlamp', crystal_pad: 'well' });
+  useModels(PROPS);
+}
 // Style test: ?hero=blender makes your own hero the fully modelled, rigged Blender character.
 const BLENDER_HERO = new URLSearchParams(location.search).get('hero') === 'blender';
 if (BLENDER || BLENDER_HERO) await loadBlenderParts('/game/assets3d/hero_parts.glb');
@@ -2256,36 +2541,115 @@ let GLB_WEAR = (!WEAR_Q && savedWear()) || wearFor(MY_BODY, WEAR_Q);
 // the cloak's hood: up or down (H), kept for next time and shown to everyone
 let HOOD_UP = (() => { try { return localStorage.getItem('taproot3d_hood') !== 'down'; } catch (e) { return true; } })();
 if (GLB_HERO) await loadGlbGear();
-// Trees are instanced: one geometry per kind (node transforms baked in), drawn hundreds of times.
+// Trees are the Blender-built ones (tools/blender/trees.py) unless ?blender=0. They are instanced:
+// one geometry per kind (node transforms baked in), drawn hundreds of times.
 const BLENDER_TREES = {};
-if (BLENDER) await Promise.all(['tree_round', 'tree_oak', 'tree_pine'].map(async (k) => {
+if (!NO_BLENDER) await Promise.all(['tree_round', 'tree_oak', 'tree_pine'].map(async (k) => {
   const g = (await new GLTFLoader().loadAsync(`/game/assets3d/${k}.glb`)).scene;
   g.updateMatrixWorld(true);
   const geos = [];
   g.traverse((o) => { if (o.isMesh) geos.push(o.geometry.clone().applyMatrix4(o.matrixWorld)); });
-  BLENDER_TREES[k] = { geo: geos.length > 1 ? mergeGeometries(geos) : geos[0], spots: [] };
+  // the far version (tools/blender/tree_lod.py, about a fifth of the triangles); optional
+  const lo = await new GLTFLoader().loadAsync(`/game/assets3d/${k}_lod.glb`).then((l) => {
+    l.scene.updateMatrixWorld(true);
+    let geo = null;
+    l.scene.traverse((o) => { if (o.isMesh && !geo) geo = o.geometry.clone().applyMatrix4(o.matrixWorld); });
+    return geo;
+  }).catch(() => null);
+  BLENDER_TREES[k] = { geo: geos.length > 1 ? mergeGeometries(geos) : geos[0], lo, spots: [] };
 }));
-function addModel(src, x, z, ry, sx, sz) {
-  const m = src.clone(true);
-  m.traverse((o) => {
-    if (!o.isMesh) return;
-    o.material = toon({ map: o.material.map });
+if (ANIME && TOWN && BLENDER_TREES.tree_round) { const t = BLENDER_TREES.tree_round; BLENDER_TREES.tree_sakura = { geo: sakura(THREE, t.geo), lo: t.lo && sakura(THREE, t.lo), spots: [] }; }
+const HOUSE_LOD_DIST = 45;
+const houseMat = (map) => (ANIME ? animeTexture(toon({ map })) : toon({ map }));
+const treeChunks = []; // instanced chunks that swap to a light mesh far away: { im, hi, lo } (treeLod)
+function addModel(kind, x, z, ry, sx, sz) {
+  kind.mat ||= houseMat(kind.near.material.map);
+  const copy = (src) => {
+    const o = src.clone(); // keeps the node transform that undoes the mesh quantization
+    o.material = kind.mat;
     o.castShadow = o.receiveShadow = true;
-  });
+    return o;
+  };
+  const m = new THREE.LOD();
+  m.addLevel(copy(kind.near), 0);
+  if (kind.far?.isMesh) m.addLevel(copy(kind.far), HOUSE_LOD_DIST);
   m.position.set(x, 0, z);
   m.rotation.y = ry;
   m.scale.set(sx, (sx + sz) / 2, sz);
+  if (kind.glow) { const g = kind.glow.clone(); g.material = BATCH_MATS.glow; m.add(g); } // lit windows, coals: unlit, at any distance
   scene.add(m);
+  return m;
+}
+// Highcrown repeats a few models many times (walls, towers, terraces), so there each kind is
+// instanced per 24-tile chunk, like the trees, and treeLod() swaps far chunks to the light mesh.
+const cityCopies = new Map(); // `kind|chunk` -> [{ x, z, ry, sx, sz }]
+const bakedGeo = (o) => { // node transform (it undoes the mesh quantization) folded into plain floats
+  const g = o.geometry.clone();
+  for (const k of ['position', 'normal']) {
+    const a = g.attributes[k], f = new Float32Array(a.count * 3);
+    for (let i = 0; i < a.count; i++) { f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); }
+    g.setAttribute(k, new THREE.BufferAttribute(f, 3));
+  }
+  o.updateWorldMatrix(true, false);
+  return g.applyMatrix4(o.matrixWorld);
+};
+function flushCity() {
+  const geos = {}, m = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  for (const [k, list] of cityCopies) {
+    const kind = k.split('|')[0], src = TOWN3D[kind];
+    const g = geos[kind] ||= { near: bakedGeo(src.near), far: src.far?.isMesh ? bakedGeo(src.far) : null, glow: src.glow ? bakedGeo(src.glow) : null };
+    src.mat ||= houseMat(src.near.material.map);
+    const make = (geo, mat, shadow) => {
+      const im = new THREE.InstancedMesh(geo, mat, list.length);
+      list.forEach((c, i) => im.setMatrixAt(i, m.compose(p.set(c.x, 0, c.z), q.setFromAxisAngle(up, c.ry), sc.set(c.sx, (c.sx + c.sz) / 2, c.sz))));
+      im.computeBoundingSphere();
+      im.castShadow = im.receiveShadow = shadow;
+      scene.add(im);
+      return im;
+    };
+    const im = make(g.near, src.mat, true);
+    if (g.far) treeChunks.push({ im, hi: g.near, lo: g.far });
+    if (g.glow) make(g.glow, BATCH_MATS.glow, false);
+  }
 }
 placed.forEach(({ key, tx, ty, w, h, name, ry }) => {
   const r = hash(tx, ty, 71);
   if (BLENDER_TREES[key]) {
-    BLENDER_TREES[key].spots.push([tx + w / 2, ty + h / 2, r * Math.PI * 2, 0.85 + hash(tx, ty, 72) * 0.35]);
+    const kind = key !== 'tree_pine' && BLENDER_TREES.tree_sakura && (!A.groundAt || A.groundAt(tx, ty) === 'town') && hash(tx, ty, 73) < 0.5 ? 'tree_sakura' : key; // half the town's leafy trees are cherries
+    BLENDER_TREES[kind].spots.push([tx + w / 2, ty + h / 2, r * Math.PI * 2, 0.85 + hash(tx, ty, 72) * 0.35]);
     return;
   }
-  if (BLENDER_COTTAGE && TOWN && (key === 'house_a' || key === 'house_b')) {
+  if (BLENDER_HOUSES.length && (key === 'house_a' || key === 'house_b')) {
+    // the kinds whose walls best fit this footprint, then one of those by the spot's hash
+    const W = w - 0.7, D = h - 0.7, fit = (k) => Math.abs(k.W - W) + Math.abs(k.D - D);
+    const best = Math.min(...BLENDER_HOUSES.map(fit)), pool = BLENDER_HOUSES.filter((k) => fit(k) < best + 0.01);
+    const kind = pool[Math.floor(r * pool.length)];
+    let sx = W / kind.W, sz = D / kind.D;
+    sx = Math.min(sx, sz * 1.25); // never squash a house more than 25% to fit
+    sz = Math.min(sz, sx * 1.25);
     if (name) signs.push({ x: tx + w / 2, z: ty + h / 2, y: 4.9, name });
-    addModel(BLENDER_COTTAGE, tx + w / 2, ty + h / 2, ry || 0, (w - 0.7) / 4.3, (h - 0.7) / 3.3);
+    addModel(kind, tx + w / 2, ty + h / 2, ry || 0, sx, sz);
+    return;
+  }
+  const tk = townKind(key, name);
+  if (TOWN3D[tk]) {
+    const side = Math.abs(Math.sin(ry || 0)) > 0.7; // turned sideways: the map footprint is the model's, swapped
+    const [sx, sz] = side ? fitScale(tk, h, w) : fitScale(tk, w, h), { sign, solid } = TOWN_KINDS[tk];
+    const cx = tx + w / 2, cz = ty + h / 2;
+    let m;
+    if (CAPITAL_MAP) {
+      const k = `${tk}|${Math.floor(cx / 24)},${Math.floor(cz / 24)}`;
+      (cityCopies.get(k) || cityCopies.set(k, []).get(k)).push({ x: cx, z: cz, ry: ry || 0, sx, sz });
+      m = new THREE.Object3D(); // only its transform is used, for the sign and the line-of-sight box
+      m.position.set(cx, 0, cz); m.rotation.y = ry || 0; m.scale.set(sx, (sx + sz) / 2, sz);
+    } else m = addModel(TOWN3D[tk], cx, cz, ry || 0, sx, sz);
+    if (name) signs.push({ x: tx + w / 2, z: ty + h / 2, y: sign * m.scale.y, name });
+    if (solid) { // never drawn: a plain box for the camera's and the fireballs' line-of-sight casts
+      const box = new THREE.Mesh(new THREE.BoxGeometry(solid[0], solid[1], solid[2]).translate(solid[3], solid[1] / 2, 0));
+      m.updateMatrixWorld(true);
+      box.matrixWorld.copy(m.matrixWorld);
+      worldMeshes.push(box);
+    }
     return;
   }
   if (A.sailing && /ship|sloop|rowboat/.test(key)) {
@@ -2296,21 +2660,37 @@ placed.forEach(({ key, tx, ty, w, h, name, ry }) => {
   if (key === 'fountain') circles.push([tx + w / 2, ty + h / 2, 1.5]);
   if (key === 'fence') {
     const z = ty + 0.65;
+    if (PROPS3D.fence_bay) {
+      for (let x = tx; x < tx + w; x++) { at(x + 0.5, z); putModel('fence_bay'); }
+      at(tx + w, z); putModel('fence_post');
+      return;
+    }
     at(0, 0);
     for (let x = tx; x <= tx + w; x++) put('toon', 'box', '#e0a060', x, 0.4, z, 0.14, 0.8, 0.14);
     for (const y of [0.32, 0.62]) put('toon', 'box', WOOD, tx + w / 2, y, z, w, 0.09, 0.06);
     return;
   }
+  if (CITY_PROPS[key]) { at(tx + w / 2, ty + h / 2, ry || 0); putModel(key); return; }
   const tree = key.startsWith('tree');
   at(tx + w / 2, ty + h / 2, tree || key === 'boulder' || key === 'crystal' ? r * Math.PI * 2 : ry || 0, tree ? 0.85 + hash(tx, ty, 72) * 0.35 : 1);
   ((TOWN && TOWN_BUILD[key]) || BUILD[key] || BUILD.crate)(r, w, h, name || '');
 });
+flushCity();
 
 // One instanced mesh per tree kind per 24-tile chunk, so chunks off screen (or outside the
-// shadow camera) are culled instead of drawing every tree on the map every frame.
+// shadow camera) are culled instead of drawing every tree on the map every frame. A chunk whose
+// nearest edge is past TREE_LOD_DIST from the camera draws the low-poly trees (treeLod()).
+const TREE_LOD_DIST = 35, TL_V = new THREE.Vector3();
+function treeLod() {
+  for (const c of treeChunks) {
+    const d = camera.position.distanceTo(TL_V.copy(c.im.boundingSphere.center)) - c.im.boundingSphere.radius;
+    const want = d > TREE_LOD_DIST ? c.lo : c.hi;
+    if (c.im.geometry !== want) c.im.geometry = want;
+  }
+}
 {
   const mat = toon({ vertexColors: true }), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3();
-  for (const { geo, spots } of Object.values(BLENDER_TREES)) {
+  for (const { geo, lo, spots } of Object.values(BLENDER_TREES)) {
     const chunks = new Map();
     for (const sp of spots) { const k = `${Math.floor(sp[0] / 24)},${Math.floor(sp[1] / 24)}`; (chunks.get(k) || chunks.set(k, []).get(k)).push(sp); }
     for (const list of chunks.values()) {
@@ -2319,6 +2699,7 @@ placed.forEach(({ key, tx, ty, w, h, name, ry }) => {
       im.computeBoundingSphere();
       im.castShadow = im.receiveShadow = true;
       scene.add(im);
+      if (lo) treeChunks.push({ im, hi: geo, lo });
     }
   }
 }
@@ -2328,7 +2709,7 @@ PLANKS.forEach(([x1, y1, x2, y2, kind]) => {
   at(0, 0);
   for (let y = y1; y <= y2; y++) {
     const face = kind === 'quay' && y === y2;
-    put('toon', 'box', face ? '#8a7ab8' : y % 2 ? '#c8925e' : '#b98452', (x1 + x2 + 1) / 2, face ? -0.3 : 0.02, y + 0.5, x2 - x1 + 1, face ? 0.7 : 0.1, 0.94);
+    put('toon', 'box', face ? '#948d82' : y % 2 ? '#c8925e' : '#b98452', (x1 + x2 + 1) / 2, face ? -0.3 : 0.02, y + 0.5, x2 - x1 + 1, face ? 0.7 : 0.1, 0.94);
   }
   if (kind === 'dock') for (let y = y1 + 1; y <= y2 + 1; y += 2) for (const x of [x1 + 0.1, x2 + 0.9]) put('toon', 'cyl', WOOD_DK, x, -0.3, y, 0.1, 0.8, 0.1);
 });
@@ -2417,7 +2798,8 @@ if (CAVE) {
 
 // room shell: timber-framed plaster walls with windows; the front wall is low with a door gap
 if (INDOOR) {
-  const Wd = MAP_W, H = 3.4, wall = '#ecdcb8', beam = '#6a4426', [g0, g1] = A.exits[0].range;
+  const GSTONE = GRAND && AREA !== 'stag'; // stone halls stand taller than timber rooms
+  const Wd = MAP_W, H = GSTONE ? 5 : 3.4, wall = GSTONE ? '#c9c2b2' : '#ecdcb8', beam = GSTONE ? '#8d867a' : '#6a4426', [g0, g1] = A.exits[0].range;
   at(0, 0);
   put('toon', 'box', wall, Wd / 2, H / 2, 0.25, Wd, H, 0.5);
   for (const x of [0.25, Wd - 0.25]) put('toon', 'box', wall, x, H / 2, MAP_H / 2, 0.5, H, MAP_H);
@@ -2432,23 +2814,45 @@ if (INDOOR) {
     put('toon', 'box', beam, o[0] + (side ? side * 0.07 : 0), 2.0, o[1] + (side ? 0 : 0.08), side ? 0.03 : 0.06, 1.0, side ? 0.06 : 0.03);
     put('toon', 'box', beam, o[0] + (side ? side * 0.07 : 0), 2.0, o[1] + (side ? 0 : 0.08), side ? 0.03 : 1.1, 0.06, side ? 1.1 : 0.03);
   };
-  win(3.2, 0.52, 0); win(8.6, 0.52, 0); win(0.52, 4.6, 1); win(Wd - 0.52, 4.6, -1);
+  const midX = Wd / 2, stone = AREA !== 'stag' && GRAND;
+  if (!GRAND) { win(3.2, 0.52, 0); win(8.6, 0.52, 0); win(0.52, 4.6, 1); win(Wd - 0.52, 4.6, -1); }
+  else for (let z = 4; z < MAP_H - 2; z += 5) { win(0.52, z, 1); win(Wd - 0.52, z, -1); }
   for (const [a, b] of [[0, g0], [g1 + 1, Wd]]) put('toon', 'box', wall, (a + b) / 2, 0.5, MAP_H - 0.25, b - a, 1.0, 0.5);
   for (const x of [g0, g1 + 1]) put('toon', 'box', beam, x, 1.3, MAP_H - 0.25, 0.24, 2.6, 0.55);
-  put('toon', 'cyl', '#e0b048', 6.5, 0.012, 5.6, 2.6, 0.02, 1.8);
-  put('toon', 'cyl', '#a83a3a', 6.5, 0.02, 5.6, 2.4, 0.03, 1.6);
-  const fire = new THREE.PointLight('#ff9a4a', 6, 9, 1.5);
-  fire.position.set(12, 1.0, 2.2);
-  fire.userData.base = 6;
-  scene.add(fire);
-  flicker.push(fire);
-  const lamp = new THREE.PointLight('#ffd8a0', 5, 14, 1.4);
-  lamp.position.set(6.5, 3.0, 5);
-  scene.add(lamp);
-  at(6.5, 5);
-  put('toon', 'cyl', '#2a2420', 0, 3.25, 0, 0.02, 0.5, 0.02);
-  put('glow', 'sph', '#ffe8b0', 0, 2.92, 0, 0.16);
-  put('toon', 'cone', '#3a3438', 0, 3.05, 0, 0.26, 0.18, 0.26);
+  if (!GRAND) {
+    put('toon', 'cyl', '#e0b048', 6.5, 0.012, 5.6, 2.6, 0.02, 1.8);
+    put('toon', 'cyl', '#a83a3a', 6.5, 0.02, 5.6, 2.4, 0.03, 1.6);
+    const fire = new THREE.PointLight('#ff9a4a', 6, 9, 1.5);
+    fire.position.set(12, 1.0, 2.2);
+    fire.userData.base = 6;
+    scene.add(fire);
+    flicker.push(fire);
+    const lamp = new THREE.PointLight('#ffd8a0', 5, 14, 1.4);
+    lamp.position.set(6.5, 3.0, 5);
+    scene.add(lamp);
+    at(6.5, 5);
+    put('toon', 'cyl', '#2a2420', 0, 3.25, 0, 0.02, 0.5, 0.02);
+    put('glow', 'sph', '#ffe8b0', 0, 2.92, 0, 0.16);
+    put('toon', 'cone', '#3a3438', 0, 3.05, 0, 0.26, 0.18, 0.26);
+  } else {
+    if (stone) { // a carpet from the door to the far end
+      put('toon', 'box', '#e0b048', midX, 0.012, MAP_H / 2, 2.7, 0.02, MAP_H - 2.4);
+      put('toon', 'box', AREA === 'throne' ? '#8a2434' : '#35508f', midX, 0.02, MAP_H / 2, 2.3, 0.03, MAP_H - 2.4);
+    }
+    if (AREA === 'stag') { // the hearth on the back wall
+      const fire = new THREE.PointLight('#ff9a4a', 6, 9, 1.5);
+      fire.position.set(14, 1.0, 2.2);
+      fire.userData.base = 6;
+      scene.add(fire);
+      flicker.push(fire);
+    }
+    const lights = MAP_H > 15 ? [0.22, 0.5, 0.78] : [0.3, 0.7]; // chandeliers down the middle
+    for (const f of lights) {
+      const l = new THREE.PointLight('#ffd8a0', 9, 18, 1.3);
+      l.position.set(midX, 3.2, MAP_H * f);
+      scene.add(l);
+    }
+  }
   HATCHES.forEach((h) => { // a trapdoor in the floor: a dark shaft in a timber collar, the top of a ladder, and the lid propped open against the wall
     at(h.x + 0.5, h.y + 0.5);
     put('flat', 'box', '#000000', 0, 0.015, 0, 1.3, 0.02, 1.3);
@@ -2747,16 +3151,57 @@ A.exits.forEach(({ edge, range: [a, b], name }) => {
 });
 (A.doors || []).forEach((d) => gates.push({ x: d.x + d.w / 2, z: d.y, y: 2.4, name: d.name }));
 
-// backdrop: spiky purple mountains and neon towers at night; snow-capped blue-grey peaks by day
+// backdrop: spiky purple mountains and neon towers at night; snow-capped blue-grey peaks by day.
+// By day the peaks and foothills are the Blender-sculpted ones (tools/blender/mountains.py: unit
+// radius and height, colour and AO baked per face), merged into one mesh; ?blender=0 keeps the cones.
+const MTN = DAY && !UNDER && !INDOOR && !NO_BLENDER
+  ? await new GLTFLoader().loadAsync('/game/assets3d/mountains.glb').then((g) => {
+    const o = {};
+    g.scene.traverse((m) => { if (m.isMesh) o[m.name] = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry; });
+    return o;
+  }).catch(() => null)
+  : null;
+const mtnParts = [];
+function putMtn(key, x, z, rx, h, rz, ry, tint) {
+  const src = MTN[key], g = new THREE.BufferGeometry(), n = src.attributes.position.count, sc = src.attributes.color;
+  g.setAttribute('position', src.attributes.position.clone());
+  g.applyMatrix4(M4.compose(V.set(x, -1, z), Q.setFromEuler(E.set(0, ry, 0)), SV.set(rx, h, rz)));
+  const col = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { col[i * 3] = sc.getX(i) * tint; col[i * 3 + 1] = sc.getY(i) * tint; col[i * 3 + 2] = sc.getZ(i) * tint; }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  mtnParts.push(g);
+}
 at(0, 0);
 for (let i = 0; i < (UNDER || INDOOR ? 0 : 140); i++) {
   const a = (i / 140) * Math.PI * 2 + hash(i, 1, 201) * 0.04, rr = Math.hypot(MAP_W, MAP_H) / 2 + 32 + hash(i, 2, 202) * 26, h = 9 + hash(i, 3, 203) * 20;
   const x = MAP_W / 2 + Math.cos(a) * rr, z = MAP_H / 2 + Math.sin(a) * rr * 0.85, sx = 2 + hash(i, 5, 205) * 2.5, sz = 2 + hash(i, 6, 206) * 2.5, ry = hash(i, 7, 207) * 3;
   if (DAY) {
-    const w = 2.2;  // broader peaks by day
-    put('flat', 'pyr', hash(i, 4, 204) > 0.5 ? '#7d9cba' : '#93b0cc', x, h / 2 - 1, z, sx * w, h, sz * w, 0, ry, 0);
-    put('flat', 'pyr', '#f4f8ff', x, h - 1 - h * 0.14, z, sx * w * 0.29, h * 0.28, sz * w * 0.29, 0, ry, 0);
+    // six-sided slate peaks that lean a little, a few big ones among them, under a two-tier snow
+    // cap; a ring of green foothills (below) sits in front of them
+    const big = hash(i, 8, 208) > 0.86, H = big ? h * 1.6 + 6 : h, w = big ? 2.6 : 2.2, lx = (hash(i, 9, 209) - 0.5) * 0.12, lz = (hash(i, 10, 210) - 0.5) * 0.12;
+    if (MTN) { // a sculpted massif, a little wider than the cone it replaces so neighbours join into a range
+      if (i % 2 && !big) continue; // half as many: each one is broader
+      putMtn(`peak_${Math.floor(hash(i, 11, 211) * 4)}`, x, z, sx * w * 1.7, H * 1.05 + 1, sz * w * 1.7, ry, 0.9 + hash(i, 4, 204) * 0.2);
+      continue;
+    }
+    const rock = ['#6f88a6', '#7f98b4', '#8aa3bd', '#6a7f9a'][Math.floor(hash(i, 4, 204) * 4)];
+    put('flat', 'peak', rock, x, H / 2 - 1, z, sx * w, H, sz * w, lx, ry, lz);
+    put('flat', 'peak', '#dfe9f5', x + lz * H * 0.32, H * 0.72 - 1, z - lx * H * 0.32, sx * w * 0.47, H * 0.2, sz * w * 0.47, lx, ry, lz);
+    put('flat', 'peak', '#f8fbff', x + lz * H * 0.4, H * 0.87 - 1, z - lx * H * 0.4, sx * w * 0.27, H * 0.26, sz * w * 0.27, lx, ry, lz);
   } else put('flat', 'pyr', hash(i, 4, 204) > 0.5 ? '#6a2aa8' : '#8a3abe', x, h / 2 - 1, z, sx, h, sz, 0, ry, 0);
+}
+for (let i = 0; i < (DAY && !UNDER && !INDOOR ? 90 : 0); i++) { // foothills: soft forested domes between the map and the peaks
+  const a = (i / 90) * Math.PI * 2 + hash(i, 1, 221) * 0.05, rr = Math.hypot(MAP_W, MAP_H) / 2 + 16 + hash(i, 2, 222) * 12, h = 5 + hash(i, 3, 223) * 7;
+  const x = MAP_W / 2 + Math.cos(a) * rr, z = MAP_H / 2 + Math.sin(a) * rr * 0.85, r = 7 + hash(i, 4, 224) * 6;
+  if (MTN) { putMtn(`hill_${Math.floor(hash(i, 8, 228) * 3)}`, x, z, r, h + 1, r * (0.7 + hash(i, 6, 226) * 0.5), hash(i, 7, 227) * 3, 0.92 + hash(i, 5, 225) * 0.16); continue; }
+  put('flat', 'hill', ['#4f8a5c', '#5a9466', '#467d58', '#62996a'][Math.floor(hash(i, 5, 225) * 4)], x, -1, z, r, h, r * (0.7 + hash(i, 6, 226) * 0.5), 0, hash(i, 7, 227) * 3, 0);
+}
+if (mtnParts.length) {
+  const m = new THREE.Mesh(mergeGeometries(mtnParts), toon({ vertexColors: true, flatShading: true }));
+  m.geometry.computeVertexNormals();
+  m.receiveShadow = true; // far outside the sun's shadow camera, so it never casts
+  scene.add(m);
+  mtnParts.forEach((g) => g.dispose());
 }
 for (let i = 0; i < (DAY || UNDER || INDOOR ? 0 : 9); i++) {
   const a = (i / 9) * Math.PI * 2 + 0.3, rr = 40 + hash(i, 8, 208) * 8, h = 6 + hash(i, 9, 209) * 12, w = 2.5 + hash(i, 10, 210) * 2;
@@ -2773,6 +3218,16 @@ for (let i = 0; i < (DAY || UNDER || INDOOR ? 0 : 9); i++) {
   const run = (ax, az, bx, bz, cut) => {
     const len = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(len)), along = az === bz;
     const inGap = (x) => cut && x > cut[0] + 0.05 && x < cut[1] - 0.05;
+    if (PROPS3D.fence_bay) { // whole bays, stretched a hair to fill the run; the gate pillars stand at the gap's ends
+      for (let i = 0; i < n; i++) {
+        const x = ax + ((bx - ax) * (i + 0.5)) / n, z = az + ((bz - az) * (i + 0.5)) / n;
+        if (inGap(x)) continue;
+        at(x, z, along ? 0 : -Math.PI / 2, len / n); putModel('fence_bay');
+      }
+      at(bx, bz); putModel('fence_post');
+      at(0, 0);
+      return;
+    }
     for (let i = 0; i <= n; i++) { const x = ax + ((bx - ax) * i) / n, z = az + ((bz - az) * i) / n; if (!inGap(x)) put('toon', 'box', '#8a5632', x, 0.45, z, 0.13, 0.9, 0.13); }
     for (let i = 0; i < n; i++) {
       const x = ax + ((bx - ax) * (i + 0.5)) / n, z = az + ((bz - az) * (i + 0.5)) / n;
@@ -2783,6 +3238,9 @@ for (let i = 0; i < (DAY || UNDER || INDOOR ? 0 : 9); i++) {
   run(X0, Z0, X0, Z1); run(X1, Z0, X1, Z1);
   const gz = side === 'n' ? Z0 : Z1;
   for (const x of gap) {
+    at(x, gz);
+    if (putModel('gate_pillar')) continue;
+    at(0, 0);
     put('toon', 'box', '#c87848', x, 0.6, gz, 0.34, 1.2, 0.34);
     put('toon', 'box', '#8e8a9a', x, 1.24, gz, 0.4, 0.08, 0.4);
     put('glow', 'sph', '#ffe08a', x, 1.38, gz, 0.08);
@@ -2825,7 +3283,7 @@ if (SAFE) { SAFE.camp.position.set(SAFE.x, 0, SAFE.y); scene.add(SAFE.camp); }
 const inSafe = (x, z, pad = 0) => !!SAFE && Math.hypot(x - SAFE.x, z - SAFE.y) < SAFE.r + pad;
 const BOARD_AT = A.sailing ? { x: 20.5 + HX, z: 31.4 + HZ } : null;
 // shop counters (buildings named in shops.js) and the crafting table: stand in front and press F
-const shopSpots = placed.filter((o) => o.name && SHOPS[o.name]).map((o) => {
+const shopSpots = placed.filter((o) => o.name && SHOPS[o.name] && o.key !== 'inn').map((o) => {
   const d = o.h / 2 + 0.7, ry = o.ry || 0;
   return { name: o.name, x: o.tx + o.w / 2 + Math.sin(ry) * d, z: o.ty + o.h / 2 + Math.cos(ry) * d };
 });
@@ -2958,6 +3416,17 @@ const SKY_KEYS = [
   [20, '#181c4a', '#463868', '#2a2850', '#5e60a0', '#201e2c', 0.6, '#a0b0ff', 0.5, 0.8, 0.5, '#1c3474'],
   [24, '#070b24', '#1a2650', '#141c3c', '#4a5a98', '#16182a', 0.5, '#9ab0ff', 0.55, 1, 0.55, '#16306a'],
 ];
+// The anime palette: a deeper blue sky, and shade that is violet rather than grey (warm sun, cool ambient).
+if (ANIME) [
+  [0, '#0a1140', '#2c3f8e', '#1c2a5c', '#6a78d8', '#2c2858', 0.62, '#a8baff', 0.75, 1, 0.5, '#1a3c86'],
+  [5, '#1a2058', '#6a5aa8', '#4a4a88', '#7a7ad0', '#3a2f5c', 0.7, '#c0b8ff', 0.65, 0.8, 0.45, '#24468c'],
+  [6.5, '#3f63c8', '#ffb48c', '#f0b0a4', '#c8a8e0', '#7a5a78', 1.0, '#ffbe78', 1.75, 0.05, 0.34, '#4f86d0'],
+  [8, '#1d6be0', '#a6e2ff', '#b8e4ff', '#b4bcff', '#7c74a8', 1.15, '#fff0c4', 2.3, 0, 0.26, '#2f92e6'],
+  [16.5, '#1d6be0', '#a6e2ff', '#b8e4ff', '#b4bcff', '#7c74a8', 1.15, '#fff0c4', 2.35, 0, 0.26, '#2f92e6'],
+  [18.5, '#4a48b4', '#ff9a6a', '#f09a8c', '#c09ae0', '#6a4a70', 0.95, '#ffa050', 1.7, 0.1, 0.38, '#5a70c0'],
+  [20, '#1c1e5e', '#6a4a9a', '#3e3870', '#7a72c8', '#332a58', 0.7, '#b4b8ff', 0.7, 0.75, 0.48, '#22408a'],
+  [24, '#0a1140', '#2c3f8e', '#1c2a5c', '#6a78d8', '#2c2858', 0.62, '#a8baff', 0.75, 1, 0.5, '#1a3c86'],
+].forEach((k, i) => { SKY_KEYS[i] = k; });
 const sky = { canvas: canvasOf(4, 256), hour: -1, wet: 0, night: 0, dir: new THREE.Vector3(-0.47, 0.88, 0.35) };
 sky.tex = new THREE.CanvasTexture(sky.canvas);
 sky.tex.colorSpace = THREE.SRGBColorSpace;
@@ -2973,6 +3442,10 @@ const stars = (() => {
 })();
 const moon = new THREE.Mesh(new THREE.SphereGeometry(7, 20, 14), new THREE.MeshBasicMaterial({ color: '#f4f0d8', fog: false, transparent: true }));
 const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff4c8', fog: false, transparent: true }));
+const animeSky = ANIME && OUTDOOR ? createAnimeSky(THREE, renderer, { size: PHONE ? 2048 : 4096 }) : null;
+if (animeSky) { scene.add(animeSky.dome); scene.remove(clouds); } // painted clouds instead of the ball ones
+const petals = ANIME && OUTDOOR && TOWN ? createPetals(THREE, { count: PHONE ? 60 : 160 }) : null;
+if (petals) scene.add(petals.mesh);
 if (OUTDOOR) { scene.background = sky.tex; scene.add(stars, moon, sunDisc); }
 const C1 = new THREE.Color(), C2 = new THREE.Color();
 const lerpHex = (a, b, t, out) => out.set(a).lerp(C2.set(b), t);
@@ -2993,6 +3466,7 @@ function updateSky() {
     g.addColorStop(0, top); g.addColorStop(0.55, '#' + new THREE.Color(top).lerp(C2.set(hor), 0.55).getHexString()); g.addColorStop(1, hor);
     x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     sky.tex.needsUpdate = true;
+    if (animeSky) { animeSky.uniforms.uTop.value.set(top); animeSky.uniforms.uLow.value.set(hor); }
   }
   lerpHex(A0[3], B0[3], t, scene.fog.color);
   lerpHex(A0[4], B0[4], t, hemi.color);
@@ -3020,6 +3494,16 @@ function updateSky() {
   sunDisc.visible = up; moon.visible = !up;
   (up ? sunDisc : moon).position.copy(camera.position).addScaledVector(sky.dir, 280);
   stars.position.copy(camera.position);
+  if (animeSky) {
+    const su = animeSky.uniforms;
+    animeSky.dome.position.copy(camera.position);
+    su.uSun.value.copy(sky.dir); su.uSunCol.value.copy(sun.color); su.uNight.value = sky.night; su.uWet.value = wet;
+    su.uTurn.value = (performance.now() / 1000) * 0.0004;
+  }
+  if (petals) {
+    petals.uniforms.uTime.value = performance.now() / 1000; petals.uniforms.uAt.value.copy(camera.position); petals.uniforms.uK.value = 1 - sky.night * 0.55;
+    petals.mesh.visible = wet < 0.3;
+  }
 }
 
 await LOAD.step('Growing the grass', 78);
@@ -3095,11 +3579,12 @@ function part(geo, mat, parent, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx) {
   return m;
 }
 const EYE_W = toon({ color: '#ffffff' }), EYE_P = toon({ color: '#1a0a20' }), EYE_H = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+// Eyes cast no shadow: theirs falls inside the head, and it was 6 of a slime's 8 shadow draws.
 function eyes(parent, sep, y, z, r) {
   for (const s of [-1, 1]) {
-    part(SPH, EYE_W, parent, s * sep, y, z, r);
-    part(SPH, EYE_P, parent, s * sep * 1.05, y - r * 0.05, z + r * 0.6, r * 0.55);
-    part(SPH, EYE_H, parent, s * sep + r * 0.15, y + r * 0.3, z + r * 0.95, r * 0.16);
+    part(SPH, EYE_W, parent, s * sep, y, z, r).castShadow = false;
+    part(SPH, EYE_P, parent, s * sep * 1.05, y - r * 0.05, z + r * 0.6, r * 0.55).castShadow = false;
+    part(SPH, EYE_H, parent, s * sep + r * 0.15, y + r * 0.3, z + r * 0.95, r * 0.16).castShadow = false;
   }
 }
 
@@ -3141,10 +3626,21 @@ if (LOCAL_DEV && charData) {
   } catch (err) {}
 }
 const HERO_H = 1.55; // head-top height, for name tags
+const toonHeroes = new Set(); // every toon hero in the world, for heroLod()
 function makeHero(look) {
   const h = makeHero3D(look);
   scene.add(h.root);
+  toonHeroes.add(h);
   return h;
+}
+// Far heroes drop their ink outlines (hero3d lod). One left the world drops out of the list, at
+// full detail again in case it comes back.
+const HL_V = new THREE.Vector3();
+function heroLod() {
+  for (const h of toonHeroes) {
+    if (!h.root.parent) { h.lod(0); toonHeroes.delete(h); continue; }
+    h.lod(camera.position.distanceTo(h.root.getWorldPosition(HL_V)) * (CAPITAL_MAP ? 1.8 : 1)); // a crowd: outlines go sooner
+  }
 }
 document.querySelector('.avatar').style.background = `url(${SPRITE.renderDir(charData || DEFAULT_CHAR, 'down', 0, true).toDataURL()}) center 18% / 150% no-repeat, radial-gradient(circle at 35% 30%, #d8ff5a, #7ac400)`;
 
@@ -3341,7 +3837,7 @@ function setView(v) {
 }
 const cycleView = () => setView(shoulder ? 'first' : firstPerson ? 'third' : 'shoulder');
 const setFirstPerson = (on) => setView(on ? 'first' : 'third');
-if (INDOOR) { camDist = camDistT = 7.5; camPitch = camPitchT = 0.95; }
+if (INDOOR) { camDist = camDistT = GRAND ? 9.5 : 7.5; camPitch = camPitchT = 0.95; }
 if (STANDS) { camDist = camDistT = 11; camPitch = camPitchT = 0.62; } // looking down at the sand
 function makePlayerHero(look) {
   if (!BLENDER_HERO && !GLB_HERO) return makeHero(look);
@@ -3379,6 +3875,38 @@ const npcs = (A.npcs || []).map(([name, sub, x, z, look, line]) => {
   labelsEl.appendChild(el);
   return { name, sub, line, x, z, el, small: el.querySelector('small'), hero: makeHero(look), heading: 0 };
 });
+// Highcrown's watch and townsfolk (citylife.js): a crowd on paper, a few heroes near you
+// Each hero is dozens of meshes and the shadow pass draws them all again, so in the city only people
+// close to you cast a real shadow.
+const castNear = (h, d) => {
+  if (!h.casters) { h.casters = []; h.root.traverse((o) => { if (o.isMesh && o.castShadow) h.casters.push(o); }); h.casts = true; }
+  const on = d < (h.casts ? 11 : 9);
+  if (on !== h.casts) { h.casts = on; for (const o of h.casters) o.castShadow = on; }
+};
+const cityHeroes = new Set();
+const city = CAPITAL_MAP ? createCityLife({ maxHeroes: PHONE ? 6 : 10,
+  makeHero: (look) => { const h = makeHero(look); cityHeroes.add(h); return h; },
+  removeHero: (h) => { cityHeroes.delete(h); h.dispose?.(); scene.remove(h.root); }, rng: Math.random, posts: GUARD_POSTS, patrols: PATROLS, strolls: STROLLS,
+  people: { GUARD_LINES, CITIZEN_LINES, CITIZEN_LOOKS }, isBlocked: (tx, ty) => !blocked[ty] || blocked[ty][tx] !== false }) : null;
+const cityCtx = { px: 0, pz: 0, cx: 0, cz: 0, viewDist: 0, night: 0 };
+const cityTag = city && document.createElement('div'); // one shared name tag, for whoever is nearest
+if (cityTag) { cityTag.className = 'tag'; cityTag.innerHTML = '<span></span><small></small>'; cityTag.hidden = true; labelsEl.appendChild(cityTag); }
+function updateCity(dt, now) {
+  Object.assign(cityCtx, { px: P.x, pz: P.z, cx: camera.position.x, cz: camera.position.z, viewDist: PHONE ? 22 : 34 });
+  const hr = gameHour(); cityCtx.night = hr < 5 || hr > 21 ? 1 : hr < 7 ? (7 - hr) / 2 : hr > 19 ? (hr - 19) / 2 : 0;
+  city.update(dt, now, cityCtx);
+  for (const h of cityHeroes) if (h.root.visible) castNear(h, Math.hypot(h.root.position.x - P.x, h.root.position.z - P.z));
+  for (const n of npcs) if (n.hero.root.visible) castNear(n.hero, Math.hypot(n.x - P.x, n.z - P.z));
+  let near = null, nd = 5;
+  for (const c of city.list) if (c.visible) { const d = Math.hypot(c.x - P.x, c.z - P.z); if (d < nd) { nd = d; near = c; } }
+  const pos = near && toScreen(near.x, HERO_H + 0.3, near.z);
+  cityTag.hidden = !pos;
+  if (!pos) return;
+  cityTag.style.transform = `translate(${pos[0]}px, ${pos[1]}px) translate(-50%, -100%)`;
+  const say = nd < 2.4 && near.line ? `\u201C${near.line}\u201D` : near.sub;
+  if (cityTag.firstChild.textContent !== near.name) cityTag.firstChild.textContent = near.name;
+  if (cityTag.lastChild.textContent !== say) cityTag.lastChild.textContent = say;
+}
 let nitro = 1, nitroLock = false, fainted = false, leaving = false;
 
 // The gear-drop stash, and lookups for equipment slots that hold a catalog id OR a gear-drop uid.
@@ -3534,18 +4062,12 @@ const resolveItem = (id) => ITEM(resolveBase(id));
 // RARITY_COLOR mirrors GAME.RARITIES colors (available even before GAME loads)
 const RARITY_COLOR = { common: '#9a95a8', uncommon: '#6ad47a', rare: '#6a9af0', legendary: '#e8c46a' };
 const equippedIds = () => Object.values((charData || DEFAULT_CHAR).equipment || {}).map(resolveBase);
-function iconOf(id) {
-  if (CONSUMABLES[id]) return CONSUMABLES[id].emoji;
-  if (FARM_ITEMS[id]) return FARM_ITEMS[id].emoji;
-  if (LOOT[id]) return LOOT[id].emoji || `<img src="/game/world/assets/loot/${id}.png" alt="">`;
-  const it = ITEM(id);
-  return it ? `<img src="/game/assets/items/${id}.png" alt="">` : '❓';
-}
+const iconOf = (id) => (ITEM(id) || CONSUMABLES[id] || FARM_ITEMS[id] || LOOT[id] ? art(id) : '❓');
 function infoOf(id) {
   const it = ITEM(id);
   if (it) {
     const r = GAME.RARITIES[it.rarity];
-    return `<span style="color:${r.color === '#9a95a8' ? '#7a6a5a' : r.color}">${r.label}</span> ${GAME.SLOT_LABELS[it.slot]} &middot; ` + Object.entries(it.stats).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${GAME.STAT_LABELS[k]}`).join(' ');
+    return `<span style="color:${RARITY_INK[it.rarity]};font-weight:800">${r.label}</span> ${GAME.SLOT_LABELS[it.slot]} &middot; ` + Object.entries(it.stats).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${GAME.STAT_LABELS[k]}`).join(' ');
   }
   if (CONSUMABLES[id]) return CONSUMABLES[id].smoke ? `Vanish for ${CONSUMABLES[id].smoke}s (N)` : `Restores ${CONSUMABLES[id].heal} HP`;
   if (FARM_ITEMS[id]) return FARM_ITEMS[id].info;
@@ -3573,7 +4095,7 @@ function gearButton(id) {
 function renderModal() {
   if (!modal) return;
   $('shopPanel').hidden = false;
-  $('shopGold').textContent = `\u{1F4B0} ${field.gold} gold`;
+  $('shopGold').innerHTML = `${art('ui_gold')} ${field.gold}`;
   if (modal.kind === 'pools') return poolView.render({ title: $('shopTitle'), greet: $('shopGreet'), tabs: $('shopTabs'), list: $('shopList') });
   if (modal.kind === 'orchard') return orchardView.render({ title: $('shopTitle'), greet: $('shopGreet'), tabs: $('shopTabs'), list: $('shopList') });
   if (modal.kind === 'quests') return questView.render({ title: $('shopTitle'), greet: $('shopGreet'), tabs: $('shopTabs'), list: $('shopList'), open: () => !!modal && modal.kind === 'quests' });
@@ -4349,9 +4871,13 @@ function updateFireballs(dt, t) {
   }
 }
 
+// Each spark fades on its own, so it needs its own material; spent ones are reused, not remade.
+const SPARK_MATS = [];
 function burst(x, y, z, color, n = 10) {
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2, mesh = new THREE.Mesh(GEO.box, new THREE.MeshBasicMaterial({ color, transparent: true }));
+    const mat = SPARK_MATS.pop() || new THREE.MeshBasicMaterial({ transparent: true });
+    mat.color.set(color); mat.opacity = 1;
+    const a = (i / n) * Math.PI * 2, mesh = new THREE.Mesh(GEO.box, mat);
     mesh.scale.setScalar(0.08);
     mesh.position.set(x, y, z);
     scene.add(mesh);
@@ -4500,10 +5026,14 @@ function faint() {
 // Drops pop out of the monster, bounce, then hover until walked over.
 const COIN_GEO = new THREE.CylinderGeometry(0.2, 0.2, 0.06, 18), GEM_GEO = new THREE.OctahedronGeometry(0.18, 0);
 const COIN_MAT = toon({ color: '#ffcf3a', emissive: '#a86a00' });
+// Drop materials are never changed after they're made: one per colour, shared (it was a new
+// material per drop, never disposed).
+const GEM_MATS = new Map();
+const gemMat = (col, glow) => GEM_MATS.get(col + glow) || GEM_MATS.set(col + glow, toon({ color: col, emissive: col, emissiveIntensity: glow, flatShading: true })).get(col + glow);
 function spawnDrop(d, x, z) {
   const mesh = d.kind === 'gold'
     ? new THREE.Mesh(COIN_GEO, COIN_MAT)
-    : new THREE.Mesh(GEM_GEO, toon({ color: LOOT[d.id].color, emissive: LOOT[d.id].color, emissiveIntensity: 0.35, flatShading: true }));
+    : new THREE.Mesh(GEM_GEO, gemMat(LOOT[d.id].color, 0.35));
   if (d.kind === 'gold') mesh.rotation.x = Math.PI / 2;
   mesh.castShadow = true;
   mesh.position.set(x, 0.6, z);
@@ -4526,7 +5056,7 @@ function itemGridSize(id) {
 }
 function spawnGearDrop(d, x, z) {
   const col = RARITY_COLOR[d.inst.rarity] || '#fff';
-  const mesh = new THREE.Mesh(GEM_GEO, toon({ color: col, emissive: col, emissiveIntensity: 0.55, flatShading: true }));
+  const mesh = new THREE.Mesh(GEM_GEO, gemMat(col, 0.55));
   mesh.castShadow = true;
   mesh.scale.setScalar(1.4); // larger than material drops so it's readable at a glance
   mesh.position.set(x, 0.6, z);
@@ -4651,6 +5181,12 @@ function toggleHelp(show) {
 }
 try { if (localStorage.getItem('taproot_help_hidden') === '1') $('helpBar').hidden = true; } catch (e) {}
 
+$('helpMore').addEventListener('click', () => {
+  const full = $('helpBar').classList.toggle('full');
+  $('helpMore').textContent = full ? 'Less' : 'More';
+  $('helpMore').setAttribute('aria-expanded', String(full));
+});
+
 // The chat sits on top of the controls bar, which wraps to a different height on each screen,
 // and on phones the bag opens under the counters and menu buttons: both read the real sizes.
 function layoutHud() {
@@ -4676,7 +5212,7 @@ function setSound(on) {
   sfx.setMuted(!on);
   const b = $('soundBtn');
   b.classList.toggle('off', sfx.muted);
-  b.firstChild.textContent = sfx.muted ? '\u{1F507}' : '\u{1F50A}';
+  b.querySelector('.art').src = ICON_URL(sfx.muted ? 'ui_mute' : 'ui_sound');
   b.setAttribute('aria-pressed', String(!sfx.muted));
   if (on) sfx.play('ui');
 }
@@ -4704,7 +5240,7 @@ function renderOutfit() {
   $('outfitGrid').innerHTML = Object.entries(GEAR_INFO).map(([id, g]) => {
     const on = GLB_WEAR.includes(id) || !!forced[id], lock = forced[id] && !GLB_WEAR.includes(id);
     return `<button type="button" class="bag-item ${on ? 'on' : 'off'}" data-wear="${id}" aria-pressed="${on}" ${lock ? 'disabled' : ''} title="${lock ? `Comes with your ${nameOf(forced[id])}` : on ? 'Click to take off' : 'Click to put on'}">`
-      + `<span class="emo">${g.emoji}</span><span>${g.name}</span><b>${on ? 'On' : 'Off'}</b></button>`;
+      + `${art(id)}<span>${g.name}</span><b>${on ? 'On' : 'Off'}</b></button>`;
   }).join('');
 }
 function toggleHood() {
@@ -4743,7 +5279,7 @@ function renderGearStash() {
     const [w, h] = itemGridSize(inst.base);
     const equipped = equippedUids.has(inst.uid);
     return `<button type="button" class="gear-cell${equipped ? ' equipped' : ''}" data-uid="${inst.uid}" data-rarity="${inst.rarity}" data-w="${w}" data-h="${h}" title="${it ? it.name : inst.base} · ${inst.rarity} · ilvl ${inst.ilvl}">`
-      + `<img src="/game/assets/items/${inst.base}.png" alt="${it ? it.name : inst.base}">`
+      + `<img class="art" src="${ICON_URL(inst.base)}" alt="${it ? it.name : inst.base}">`
       + (inst.rarity !== 'common' ? `<span class="gear-rar">${inst.rarity[0].toUpperCase()}</span>` : '')
       + '</button>';
   }).join('');
@@ -4795,13 +5331,13 @@ function dropGearInst(uid) {
 function renderBag() {
   renderOutfit();
   renderGearStash();
-  $('bagGold').innerHTML = `<img src="/game/world/assets/loot/gold.png" alt="">${field.gold} gold`;
+  $('bagGold').innerHTML = `${art('ui_gold')}${field.gold}`;
   const items = Object.entries(field.bag).filter(([id, n]) => (LOOT[id] || CONSUMABLES[id] || FARM_ITEMS[id]) && n > 0);
   $('bagGrid').innerHTML = items.length
-    ? items.map(([id, n]) => CONSUMABLES[id]
-      ? `<div class="bag-item use" data-use="${id}" title="Click to use"><span class="emo">${CONSUMABLES[id].emoji}</span><span>${CONSUMABLES[id].name}</span><b>x${n}</b></div>`
-      : FARM_ITEMS[id] ? `<div class="bag-item"><span class="emo">${FARM_ITEMS[id].emoji}</span><span>${FARM_ITEMS[id].name}</span><b>x${n}</b></div>`
-      : `<div class="bag-item">${LOOT[id].emoji ? `<span class="emo">${LOOT[id].emoji}</span>` : `<img src="/game/world/assets/loot/${id}.png" alt="">`}<span>${LOOT[id].name}</span><b>x${n}</b></div>`).join('')
+    ? items.map(([id, n]) => {
+      const c = CONSUMABLES[id], tip = c ? `${infoOf(id)} · click to use` : infoOf(id);
+      return `<${c ? `button type="button" data-use="${id}"` : 'div'} class="bag-item${c ? ' use' : ''}" title="${nameOf(id)}: ${tip}">${iconOf(id)}<span>${nameOf(id)}</span><b>${n}</b></${c ? 'button' : 'div'}>`;
+    }).join('')
     : '<p class="bag-empty">Your bag is empty. Defeat monsters to collect their drops.</p>';
 }
 
@@ -4815,6 +5351,17 @@ const miniStatic = (() => {
     fountain: '#5ab4ff', lamp: '#ffe56a', crystal_pad: '#b45aff' };
   placed.forEach((m) => {
     if (/ship|sloop|rowboat|buoy/.test(m.key)) return;
+    if (CAPITAL_MAP && MAP_ROOFS[m.key]) { // Highcrown: roof colours, dark edges and a ridge line
+      const wide = m.w > m.h, [rx, ry, rw, rh] = [m.tx, m.ty, m.w, m.h].map((v) => v * MINI);
+      const parts = m.key !== 'gatehouse' ? [[rx, ry, rw, rh]] // a gatehouse is its two flanks, with the road between
+        : wide ? [[rx, ry, 3 * MINI, rh], [rx + rw - 3 * MINI, ry, 3 * MINI, rh]] : [[rx, ry, rw, 3 * MINI], [rx, ry + rh - 3 * MINI, rw, 3 * MINI]];
+      for (const [a, b, w, h] of parts) {
+        x.fillStyle = '#2c2620'; x.fillRect(a, b, w, h);
+        x.fillStyle = MAP_ROOFS[m.key]; x.fillRect(a + 0.7, b + 0.7, w - 1.4, h - 1.4);
+      }
+      if (!/wall|gate|tower|monument/.test(m.key)) { x.fillStyle = 'rgba(255,255,255,0.35)'; if (wide) x.fillRect(rx + 2, ry + rh / 2 - 0.5, rw - 4, 1); else x.fillRect(rx + rw / 2 - 0.5, ry + 2, 1, rh - 4); }
+      return;
+    }
     const tree = m.key.startsWith('tree'), building = /house|tavern|lighthouse|cave|shop|armoury|hall/.test(m.key);
     x.fillStyle = building ? '#ffffff' : tree ? (m.key === 'tree_pine' ? '#1f7a3c' : '#2f9a34') : colors[m.key] || '#c88a52';
     const inset = tree ? 1 : 0;
@@ -4823,6 +5370,7 @@ const miniStatic = (() => {
   return c;
 })();
 const mctx = $('minimap').getContext('2d');
+let miniDrawn = -1e9;
 function drawMinimap(now) {
   const W = 240, Z = 1.35;
   mctx.clearRect(0, 0, W, W);
@@ -4903,6 +5451,7 @@ function drawWorldMap(now) {
     c.strokeRect(x1 * k, z1 * k, (x2 - x1) * k, (z2 - z1) * k); c.setLineDash([]);
     label(r.title.replace('Taproot ', ''), ((x1 + x2) / 2) * k, ((z1 + z2) / 2) * k, 20, 'rgba(255,255,255,0.8)');
   }
+  if (CAPITAL_MAP) for (const [text, x, y, size] of MAP_LABELS) label(text, x * k, y * k, [0, 17, 13, 11][size] * Math.min(1.2, Math.max(0.8, k / 5)), ['', '#ffe9b0', '#ffffff', '#ffd9a0'][size]);
   for (const m of monsters) {
     if (m.dead) continue;
     c.fillStyle = m.cfg.big ? '#c06aff' : '#ff9a2a';
@@ -4916,7 +5465,7 @@ function drawWorldMap(now) {
     const gx = Math.min(Math.max(g.x, 1.5), MAP_W - 1.5), gz = Math.min(Math.max(g.z, 1), MAP_H - 1);
     c.fillStyle = '#c8ff2e'; c.strokeStyle = '#1a0a20'; c.lineWidth = 2;
     c.beginPath(); c.arc(gx * k, gz * k, 6, 0, Math.PI * 2); c.fill(); c.stroke();
-    if (g.name) label(g.name, gx * k, gz * k + (gz < MAP_H / 2 ? 16 : -16), 14, '#c8ff2e');
+    if (g.name && !(CAPITAL_MAP && !g.edge)) label(g.name, gx * k, gz * k + (gz < MAP_H / 2 ? 16 : -16), 14, '#c8ff2e');
   }
   c.lineWidth = 1.5; c.strokeStyle = '#ffffff';
   for (const g of ghosts.values()) {
@@ -4938,7 +5487,7 @@ function drawWorldMap(now) {
    tile coordinates. Each client sends its position about 8 times a second while moving (and a
    ping every 3 s); others ease toward it, so their heroes walk and turn smoothly. Players in the
    mine or the workshop only see each other there (the 'room' field). */
-const MP_ROOM = UNDER ? AREA : CLUB ? `clubhouse-${PLOT_Q}` : PIT ? 'arena' : INDOOR ? AREA : 'world';
+const MP_ROOM = UNDER ? AREA : CLUB ? `clubhouse-${PLOT_Q}` : PIT ? 'arena' : INDOOR || CAPITAL_MAP ? AREA : 'world'; // Highcrown is its own map, so its own room
 const mp = { id: Math.random().toString(36).slice(2, 10), born: Date.now(), live: false, last: 0, sent: null, atk: 0, atkL: 0, mobSent: 0, wake: 0 };
 mp.name = (charData && charData.name && charData.name.trim()) || 'Wanderer';
 const ghosts = new Map();
@@ -5269,9 +5818,7 @@ async function tradeHandle() { // a new anonymous handle for this trade
 const noTerms = () => ({ gold: 0, items: {} });
 const sameDeal = (a, b) => !!a && !!b && a.gold === b.gold && JSON.stringify(Object.entries(a.items).sort()) === JSON.stringify(Object.entries(b.items).sort());
 function itemInfo(id) {
-  if (CONSUMABLES[id]) return { name: CONSUMABLES[id].name, ico: `<span class="emo">${CONSUMABLES[id].emoji}</span>` };
-  if (FARM_ITEMS[id]) return { name: FARM_ITEMS[id].name, ico: `<span class="emo">${FARM_ITEMS[id].emoji}</span>` };
-  if (LOOT[id]) return { name: LOOT[id].name, ico: `<img src="/game/world/assets/loot/${id}.png" alt="">` };
+  if (CONSUMABLES[id] || FARM_ITEMS[id] || LOOT[id]) return { name: nameOf(id), ico: art(id) };
   return null;
 }
 async function startTrade(name) {
@@ -5331,13 +5878,13 @@ function renderTrade() {
   $('tradeTitle').textContent = `Trade with ${trade.with}`;
   const { mine, theirs } = trade;
   const have = Object.entries(field.bag).filter(([id, n]) => n > 0 && itemInfo(id));
-  $('tradeMine').innerHTML = `<div class="tr-gold">&#128176; <button data-g="-10">-10</button><button data-g="-1">-1</button><b>${mine.gold}</b><button data-g="1">+1</button><button data-g="10">+10</button><small>of ${field.gold}</small></div>`
+  $('tradeMine').innerHTML = `<div class="tr-gold">${art('ui_gold')} <button data-g="-10">-10</button><button data-g="-1">-1</button><b>${mine.gold}</b><button data-g="1">+1</button><button data-g="10">+10</button><small>of ${field.gold}</small></div>`
     + (have.length ? have.map(([id, n]) => {
       const it = itemInfo(id), k = mine.items[id] || 0;
       return `<div class="tr-item${k ? ' on' : ''}">${it.ico}<span>${it.name}</span><button data-i="${id}" data-n="-1">-</button><b>${k}/${n}</b><button data-i="${id}" data-n="1">+</button></div>`;
     }).join('') : '<p class="shop-empty">Nothing in your bag to trade.</p>');
   const theirItems = Object.entries(theirs.items);
-  $('tradeTheirs').innerHTML = `<div class="tr-gold">&#128176; <b>${theirs.gold}</b> gold</div>`
+  $('tradeTheirs').innerHTML = `<div class="tr-gold">${art('ui_gold')} <b>${theirs.gold}</b> gold</div>`
     + (theirItems.length ? theirItems.map(([id, n]) => { const it = itemInfo(id) || { name: id, ico: '' }; return `<div class="tr-item on">${it.ico}<span>${it.name}</span><b>x${n}</b></div>`; }).join('') : '<p class="shop-empty">Nothing yet.</p>');
   $('tradeMineHead').className = trade.readyMe ? 'ready' : '';
   $('tradeTheirsHead').className = trade.readyThem ? 'ready' : '';
@@ -6335,6 +6882,7 @@ tapBtn('rotBtn', () => { if (building) building.r = (building.r + 1) % 4; });
 tapBtn('breakBtn', () => { tapMode = tapMode === 'break' ? 'place' : 'break'; });
 const AIM = new THREE.Raycaster(), AIM_NDC = new THREE.Vector2();
 const CAM_RAY = new THREE.Raycaster(), CAM_DIR = new THREE.Vector3();
+CAM_RAY.firstHitOnly = true; // three-mesh-bvh: the camera only needs the nearest wall
 const SH_F = new THREE.Vector3(), SH_R = new THREE.Vector3(), SH_P = new THREE.Vector3(), SH_W = new THREE.Vector3(); // shoulder camera
 function blockCtx(p) {
   return {
@@ -6543,6 +7091,7 @@ const BUILD_MODELS = {
     put('toon', 'cyl', '#c8a048', 0, 2.02, 0, 0.18, 0.22, 0.18);
   },
 };
+useModels(BUILD_MODELS);
 const MODEL_CACHE = {};
 const model = (key, fn) => (MODEL_CACHE[key] ||= buildGroup(fn)).clone();
 const GHOST_OK = new THREE.MeshBasicMaterial({ color: '#7aff6a', transparent: true, opacity: 0.45, depthWrite: false });
@@ -6561,6 +7110,7 @@ scene.add(buildGroup(() => (A.plots || []).filter((p) => p[4] === 'crops').forEa
 const plotViews = new Map();
 PLOTS.forEach((p) => {
   const sign = buildGroup(() => {
+    if (putModel('plot_sign')) return;
     put('toon', 'cyl', '#7a4428', 0, 0.75, 0, 0.06, 1.5, 0.06);
     put('toon', 'box', '#b0703e', 0, 1.35, 0, 1.5, 0.6, 0.1);
     put('toon', 'box', '#e8c890', 0, 1.35, 0.06, 1.35, 0.45, 0.03);
@@ -6614,17 +7164,17 @@ function rebuildPlot(p, f) {
 function renderSeedBar() {
   $('seedBar').innerHTML = '<div class="h">SEEDS</div>' + SEEDS.map((k, n) => {
     const c = CROPS[k], have = field.bag[k + '_seed'] || 0, g = c.grow / FAST;
-    return `<div class="seed ${k === selSeed ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${c.emoji}</div><b>${c.name}</b><i>ready in ${g >= 60 ? g / 60 + ' hour' : g >= 1 ? g + ' min' : Math.round(g * 60) + ' s'}</i><span class="n">x${have}</span></div>`;
+    return `<div class="seed ${k === selSeed ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${art(k)}</div><b>${c.name}</b><i>ready in ${g >= 60 ? g / 60 + ' hour' : g >= 1 ? g + ' min' : Math.round(g * 60) + ' s'}</i><span class="n">x${have}</span></div>`;
   }).join('');
 }
 function renderBuildBar() {
   $('buildBar').innerHTML = BAR.map((k, n) => {
     if (k.startsWith('block:')) {
       const b = BLOCKS[k.slice(6)], have = field.bag[k.replace(':', '_')] || 0;
-      return `<div class="seed ${k === building.k ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${b.emoji}</div><b>${b.name}</b><i>block${b.tall ? ' &middot; 2 tall' : ''}</i><span class="n">x${have}</span></div>`;
+      return `<div class="seed ${k === building.k ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${art(k.replace(':', '_'))}</div><b>${b.name}</b><i>block${b.tall ? ' &middot; 2 tall' : ''}</i><span class="n">x${have}</span></div>`;
     }
     const it = BUILDS[k], count = myFarm.builds.filter((b) => b.k === k).length;
-    return `<div class="seed ${k === building.k ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${it.emoji}</div><b>${it.name}</b><i>${it.size} x ${it.size} &middot; ${it.about}</i><span class="n">${count >= it.max ? 'max built' : it.cost + ' gold'}</span></div>`;
+    return `<div class="seed ${k === building.k ? 'on' : ''}"><kbd>${n + 1}</kbd><div class="e">${art('build_' + k)}</div><b>${it.name}</b><i>${it.size} x ${it.size} &middot; ${it.about}</i><span class="n">${count >= it.max ? 'max built' : it.cost + ' gold'}</span></div>`;
   }).join('');
   const on = $('buildBar').querySelector('.on'); // phones: keep the picked item in view
   if (on && $('buildBar').scrollWidth > $('buildBar').clientWidth) $('buildBar').scrollLeft = on.offsetLeft - 8;
@@ -6640,9 +7190,30 @@ const BLOCK_LOOK = {
   roof: () => toon({ map: blockTex((x) => { x.fillStyle = '#a8402c'; x.fillRect(0, 0, 64, 64); for (let r = 0; r < 4; r++) { x.fillStyle = r % 2 ? '#c4553a' : '#cc6044'; x.fillRect(0, r * 16, 64, 13); } }) }),
   door: () => toon({ map: blockTex((x) => { x.fillStyle = '#8a5230'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#6a3a20'; for (let c = 0; c < 4; c++) x.fillRect(c * 16, 0, 2, 64); x.fillStyle = '#ffcf3a'; x.fillRect(50, 30, 6, 6); }) }),
 };
+// The Blender-built blocks (tools/blender/blocks.py) unless ?blender=0: a mesh per type, block_<id>, same
+// frame as the code-built shapes below, one shared texture; faces with the blocks_glass material see through.
+const BLENDER_BLOCKS = {};
+if (!NO_BLENDER && PLOTS.length) await new GLTFLoader().loadAsync('/game/assets3d/blocks.glb').then((g) => {
+  g.scene.updateMatrixWorld(true);
+  for (const t of BLOCK_IDS) {
+    const node = g.scene.getObjectByName('block_' + t), geos = [], pane = [];
+    node?.traverse((o) => { if (o.isMesh) { geos.push(o.geometry.clone().applyMatrix4(o.matrixWorld)); pane.push(o.material.name === 'blocks_glass'); } });
+    if (!geos.length) continue;
+    const geo = geos.length > 1 ? mergeGeometries(geos, true) : geos[0];
+    if (geo) BLENDER_BLOCKS[t] = { geo, pane, map: g.scene.getObjectByName('block_' + t).getObjectByProperty('isMesh', true).material.map };
+  }
+}).catch((e) => console.warn('blocks.glb', e));
+let BLOCK_ATLAS = null;
+function blenderBlockMat(t) {
+  const b = BLENDER_BLOCKS[t];
+  BLOCK_ATLAS ||= toon({ map: b.map });
+  const mats = b.pane.map((see) => (see ? new THREE.MeshToonMaterial({ gradientMap, map: b.map, color: '#e8f6ff', transparent: true, opacity: 0.45, depthWrite: false }) : BLOCK_ATLAS));
+  return mats.length > 1 ? mats : mats[0];
+}
 const BLOCK_GEO = {}, BLOCK_MAT = {};
 function blockGeo(t) {
   if (BLOCK_GEO[t]) return BLOCK_GEO[t];
+  if (BLENDER_BLOCKS[t]) return (BLOCK_GEO[t] = BLENDER_BLOCKS[t].geo);
   let g;
   if (BLOCKS[t].shape === 'slope') { // a wedge rising toward +z (rotated by r)
     const P0 = [[-0.5, -0.5, -0.5], [0.5, -0.5, -0.5], [0.5, -0.5, 0.5], [-0.5, -0.5, 0.5], [-0.5, 0.5, 0.5], [0.5, 0.5, 0.5]];
@@ -6657,7 +7228,7 @@ function blockGeo(t) {
   } else g = new THREE.BoxGeometry(1, 1, 1);
   return (BLOCK_GEO[t] = g);
 }
-const blockMat = (t) => (BLOCK_MAT[t] ||= BLOCK_LOOK[t]());
+const blockMat = (t) => (BLOCK_MAT[t] ||= BLENDER_BLOCKS[t] ? blenderBlockMat(t) : BLOCK_LOOK[t]());
 const BM = new THREE.Matrix4(), BQ = new THREE.Quaternion(), BV = new THREE.Vector3(), BS = new THREE.Vector3(1, 1, 1), UP = new THREE.Vector3(0, 1, 0);
 const ZERO = new THREE.Vector3(0, 0, 0), HINGE_A = new THREE.Matrix4().makeTranslation(-0.43, 0, 0), HINGE_B = new THREE.Matrix4().makeTranslation(0.43, 0, 0), SWING = new THREE.Matrix4();
 // One block's instance matrix: hidden blocks shrink to nothing; a door swings on its left edge.
@@ -7198,7 +7769,7 @@ function update(dt, now) {
     s.v[1] -= 9 * dt;
     s.mesh.position.x += s.v[0] * dt; s.mesh.position.y += s.v[1] * dt; s.mesh.position.z += s.v[2] * dt;
     s.mesh.material.opacity = Math.max(0, 1 - s.age / s.life);
-    if (s.age >= s.life) { scene.remove(s.mesh); s.mesh.material.dispose(); sparks.splice(i, 1); }
+    if (s.age >= s.life) { scene.remove(s.mesh); SPARK_MATS.push(s.mesh.material); sparks.splice(i, 1); }
   }
 
   // camera: chase from behind and above, looking a little ahead
@@ -7335,6 +7906,7 @@ function update(dt, now) {
   if (OUTDOOR) sun.position.set(P.x + sky.dir.x * 36, Math.max(sky.dir.y, 0.3) * 36, P.z + sky.dir.z * 36);
   else sun.position.set(P.x - 16, 30, P.z + 12);
   sun.target.position.set(P.x, 0, P.z);
+  snapShadow();
 
   // labels, floating text, gates
   for (let i = floats.length - 1; i >= 0; i--) {
@@ -7347,9 +7919,19 @@ function update(dt, now) {
   }
   if (guildView) guildView.tick(dt); // your companions, idling at Hero Hall or at work on an expedition
   // townsfolk turn to face you when you come near, and talk when you are close
+  heroLod();
+  treeLod();
+  // Townsfolk deep in the fog (60 % of the way to its far edge) aren't drawn or animated: a
+  // hero is ~77 draw calls, and out there it is a few hazy pixels.
+  const fogHide = CAPITAL_MAP ? 28 : scene.fog.near + (scene.fog.far - scene.fog.near) * 0.6; // the capital's streets hide people sooner
+  if (city) updateCity(dt, now);
   for (const n of npcs) {
     const d = Math.hypot(P.x - n.x, P.z - n.z);
-    n.heading += wrapAngle((d < 4 ? Math.atan2(P.x - n.x, P.z - n.z) : 0) - n.heading) * Math.min(1, dt * 4);
+    if (d > 4) n.greeted = false;
+    const far = Math.hypot(camera.position.x - n.x, camera.position.z - n.z) > fogHide;
+    if (n.hero.root.visible === far) n.hero.root.visible = !far;
+    if (far) { n.el.hidden = true; continue; }
+    n.heading += wrapAngle((d < 4 ? Math.atan2(P.x - n.x, P.z - n.z) : (CAPITAL_MAP && KEEPER_TURN[n.name]) || 0) - n.heading) * Math.min(1, dt * 4);
     n.hero.root.position.set(n.x, 0, n.z);
     n.hero.root.rotation.y = n.heading;
     n.hero.update(dt, { lookAt: d < 6 ? P : null });
@@ -7375,7 +7957,7 @@ function update(dt, now) {
   });
   action = modal || fainted ? null : currentAction();
   $('sailBtn').hidden = !action || !!action.info;
-  if (action && $('sailBtn').dataset.label !== action.btn) { $('sailBtn').dataset.label = action.btn; $('sailBtn').innerHTML = `${action.btn}<kbd>F</kbd>`; }
+  if (action && $('sailBtn').dataset.label !== action.btn) { $('sailBtn').dataset.label = action.btn; $('sailBtn').innerHTML = `${artful(action.btn)}<kbd>F</kbd>`; }
   $('nearChip').hidden = !nearest && !action;
   if (action) $('nearText').textContent = action.text;
   else if (nearest) $('nearText').textContent = nearest.name;
@@ -7385,7 +7967,7 @@ function update(dt, now) {
   $('nitroFill').style.opacity = nitroLock ? 0.4 : 1;
   const nt = sprintOn ? `ON ${Math.round(nitro * 100)}%` : nitro >= 1 ? 'Ready' : `${Math.round(nitro * 100)}%`;
   if ($('nitroText').textContent !== nt) $('nitroText').textContent = nt;
-  drawMinimap(now);
+  if (now - miniDrawn >= 33) { miniDrawn = now; drawMinimap(now); } // 30 Hz is plenty for the minimap
   if (mapOpen()) drawWorldMap(now);
   for (const c of ceilings) c.visible = camera.position.y < 4.6 || Math.hypot(camera.position.x - c.userData.at[0], camera.position.z - c.userData.at[1]) > 2.6;
   if (MINE) updateBossBars();
@@ -7485,8 +8067,8 @@ Ledger.load();
 
 SPAWN_LIST.forEach((entry, i) => spawnMonster(entry, i));
 // debug hook for tests and screenshots: __world3d.tp(x, z) teleports, .P is the player state
-window.__world3d = { sfx, P, quests: () => questView, openQuests,
-  gfx: () => ({ preset: GFX.name, scale: governor.scale, govern: GOVERN, pixelRatio: renderer.getPixelRatio(), shadowMap: sun.shadow.mapSize.x, bloom: GFX.p.bloom }),
+window.__world3d = { sfx, P, city, quests: () => questView, openQuests,
+  gfx: () => ({ preset: GFX.name, scale: governor.scale, govern: GOVERN, pixelRatio: renderer.getPixelRatio(), shadowMap: sun.shadow.mapSize.x, bloom: bloom.enabled, bloomW: bloom.renderTargetBright.width }),
   setGfx, rain: () => rain && { wet: rain.wet, amount: rain.plan.amount, local: rain.plan.local, visible: rain.points.visible, drops: rain.points.geometry.drawRange.count },
   districtAt, ghosts, guild: () => guildView, openGuild, spawnDrop, pools: () => poolView, openPools, orchard: () => orchardView, openOrchard, fenn: FENN, arena, social, party: () => party, trade: () => trade, target: () => target, ladders: LADDERS, action: () => action && action.text, runAction: () => action && action.run(),
   // can you walk (4-way, over the collision grid) from one tile to another?
@@ -7499,7 +8081,7 @@ window.__world3d = { sfx, P, quests: () => questView, openQuests,
   killMonster, hitMonster, collect, shopAct, claimPlot, plant, harvest, owned: () => owned, // economy tests
   spawn: (type, x, z) => { spawnMonster(type); const m = monsters[monsters.length - 1]; m.x = x; m.z = z; m.t = 99; m.vx = m.vz = 0; return monsters.length - 1; },
   foeCast: (i) => castFoeBall(monsters[i]), parkour: () => ({ climb: !!climb, roll: !!roll, dodging: dodging(), rollCd }), dodge, chilled, smoked: () => Math.max(0, (smokeUntil - performance.now()) / 1000), colosseum: () => COLO && { arena: [A.doors.find((d) => /area=arena/.test(d.href)).x + 0.5, A.doors.find((d) => /area=arena/.test(d.href)).y + 0.5], stands: [A.doors.find((d) => /area=stands/.test(d.href)).x + 0.5, A.doors.find((d) => /area=stands/.test(d.href)).y + 0.5] }, hazardNow, clockOffset: () => HAZ.offset, hazards: () => [...HAZ.views.values()], hazardClock: (ms) => { HAZ.pinned = ms === undefined || ms === null ? null : ms; }, slowed, setHp: (n) => { hp = n; updateHud(); }, drawnBlocks: (id) => ((plotViews.get(id) || {}).blockMeshes || []).reduce((n, m) => n + m.count, 0), getPitch: () => fpPitch, mana: () => mana, wardReady: () => wardReady, pillars, inSafe: () => inSafe(P.x, P.z), safe: () => SAFE && { x: SAFE.x, y: SAFE.y, r: SAFE.r }, camDistT: () => camDistT, getYaw: () => camYaw, firstPerson: () => firstPerson, setPitch: (v) => { fpPitch = v; }, openShop, hiddenBlocks, doorAngle: (id, i, j, k) => { const v = plotViews.get(id); return (v && v.doorAng && v.doorAng.get(`${i},${j},${k}`)) || 0; }, shopSpots, aimBlock, mouse, camera, building: () => building, toScreen, groundAt, solidAt, setBlocks, plots: PLOTS, placed, decorCrops, myFarm: () => myFarm, farmTile: () => farmTile(), hp: () => hp, mp, monsters, drops, field: () => field, hero: () => hero, sheathed: () => sheathed, fireballs, tp: (x, z, yaw) => { P.x = x; P.z = z; P.vx = P.vz = 0; if (yaw !== undefined) camYaw = yaw; }, cam: (dist, pitch) => { camDistT = camDist = dist; camPitchT = camPitch = pitch; }, size: [MAP_W, MAP_H], info: () => { // one full frame's draw calls and triangles (all passes, shadows included)
-  renderer.info.autoReset = false; renderer.info.reset(); composer.render();
+  renderer.info.autoReset = false; renderer.info.reset(); renderFrame();
   const r = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
   renderer.info.autoReset = true; return r;
 } };
@@ -7514,7 +8096,7 @@ renderBag();
   if (PORTAL) { PORTAL.ring.tick(now); PORTAL.sprout.tick(now); }
   if (SAFE) SAFE.camp.tick(now);
   if (orchardView) orchardView.update(dt, now);
-  if (GFX.p.bloom) composer.render(); else renderer.render(scene, camera); // the glow pass costs a phone more than it shows
+  renderFrame();
   if (!frame.shown) { frame.shown = true; LOAD.done(); if (!cachedGround) setTimeout(saveGround, 1500); } // the first frame is drawn: lift the loading screen
   requestAnimationFrame(frame);
 })();

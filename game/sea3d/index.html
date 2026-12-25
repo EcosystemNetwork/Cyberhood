@@ -6,6 +6,7 @@
 <title>Taproot Sea</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root { --panel: rgba(12, 40, 64, 0.82); --rim: #0e2a44; --glow: rgba(120, 220, 255, 0.45); --gold: #ffcf3a; --sea: #5ad0ff; }
@@ -63,6 +64,15 @@
     .compass .needle { height: 48px; margin-top: -24px; }
     .tl { width: calc(100% - 156px); }
   }
+  /* Blender-rendered UI art (tools/blender/ui_icons.py) */
+  .art { display: block; width: 30px; height: 30px; object-fit: contain; pointer-events: none; }
+  .pill { padding: 3px 14px 3px 6px; } .pill .art { margin: -3px 0; }
+  .chip .dot { width: 30px; height: 30px; background: none; margin: -3px 0; }
+  .actions button { display: flex; align-items: center; justify-content: center; } .actions button[hidden] { display: none; }
+  .mini { top: 16px; right: 18px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+  .mini::before { content: ''; position: absolute; inset: -6.5%; z-index: 1; pointer-events: none; background: url(/game/assets/icons/ring_map.webp) center / contain no-repeat; }
+  .mini-label { z-index: 2; bottom: 14%; }
+  .avatar { position: relative; } .avatar::after { content: ''; position: absolute; inset: -8px; background: url(/game/assets/icons/ring_avatar.webp) center / contain no-repeat; }
 </style>
 <script src="/game/world3d/solo.js"></script>
 <script>
@@ -94,11 +104,11 @@ if (!window.SOLO) {
     <div class="sub">Sail back to <b>Taproot Docks</b> to go ashore &middot; <a href="/game/world3d/?area=docks&amp;from=sea">Leave</a></div>
   </div>
 </div>
-<div class="chip" id="chip" hidden><span class="dot">&#9875;</span><span id="chipText"></span></div>
+<div class="chip" id="chip" hidden><span class="dot"></span><span id="chipText"></span></div>
 <div class="mini"><canvas id="minimap" width="240" height="240" aria-label="Sea chart"></canvas><div class="mini-label">Sea Chart</div></div>
 <div class="pills">
-  <div class="pill" style="--c: #ffcf3a"><span>&#128176;</span><b id="goldText">0</b></div>
-  <div class="pill" style="--c: #5ad0ff"><span>&#127965;</span><b id="foundText">0</b></div>
+  <div class="pill" style="--c: #ffcf3a"><img class="art" src="/game/assets/icons/ui_gold.webp" alt="" draggable="false"><b id="goldText">0</b></div>
+  <div class="pill" style="--c: #5ad0ff"><img class="art" src="/game/assets/icons/ui_island.webp" alt="" draggable="false"><b id="foundText">0</b></div>
 </div>
 <div class="helm">
   <div class="compass"><span class="n">N</span><div class="needle" id="needle"></div><div class="cap"></div></div>
@@ -106,7 +116,7 @@ if (!window.SOLO) {
 </div>
 <div class="actions">
   <button id="actBtn" type="button" tabindex="-1" hidden><span id="actText">Dock</span><kbd>F</kbd></button>
-  <button id="camBtn" type="button" tabindex="-1" aria-label="Camera view">&#127909;<kbd>C</kbd></button>
+  <button id="camBtn" type="button" tabindex="-1" aria-label="Camera view"><img class="art" src="/game/assets/icons/ui_camera.webp" alt="" draggable="false"><kbd>C</kbd></button>
   <div class="sailbtns">
     <button id="downBtn" type="button" tabindex="-1" aria-label="Lower sail">&#9660;</button>
     <button id="upBtn" type="button" tabindex="-1" aria-label="Raise sail">&#9650;</button>

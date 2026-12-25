@@ -66,6 +66,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 const easeInOut = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 
+const ANIME = typeof location === 'undefined' || new URLSearchParams(location.search).get('art') !== 'classic';
 /* ---------- shading: toon ramp + rim light, and ink outlines ---------- */
 const GRAD = (() => {
   const t = new THREE.DataTexture(new Uint8Array([72, 140, 205, 255]), 4, 1, THREE.RedFormat);
@@ -74,15 +75,50 @@ const GRAD = (() => {
   return t;
 })();
 const RIM = { uRimColor: { value: col('#ffe2ff') }, uRimPower: { value: 2.3 }, uRimStrength: { value: 0.55 } };
+// Anime people never fall into murk: their shade is lifted and warmed, in step with the ambient light.
+const softShade = (fs) => (ANIME ? fs.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directDiffuse = min(reflectedLight.directDiffuse, diffuseColor.rgb * 0.95); reflectedLight.indirectDiffuse *= vec3(1.95, 1.6, 1.45);\n#if NUM_HEMI_LIGHTS > 0\n  reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, diffuseColor.rgb * RECIPROCAL_PI * hemisphereLights[0].skyColor * vec3(2.35, 1.85, 1.6), 0.8); // one flat tone, no gradient\n#endif') : fs);
 function rimify(m) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, RIM);
     s.fragmentShader = 'uniform vec3 uRimColor;\nuniform float uRimPower;\nuniform float uRimStrength;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       float rimF = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), uRimPower);
       totalEmissiveRadiance += mix(diffuseColor.rgb, uRimColor, 0.45) * rimF * uRimStrength;`);
+    s.fragmentShader = softShade(s.fragmentShader);
   };
   m.customProgramCacheKey = () => 'hero-rim';
   return m;
+}
+// Anime hair (off with ?art=classic): livelier colours than the 2D sprites' near-blacks, and one bright
+// zigzag band round the crown, the "angel ring". `crown` is each vertex's direction from the head's centre.
+const HAIR_TINT = ['#454080', '#96542c', '#f4c95e', '#d8492f', '#e8e4f0', '#4a72d0'];
+const hairColor = (i, hc) => (ANIME && HAIR_TINT[i]) || hc;
+function hairMat(c) {
+  if (HAIR_MATS.has(c)) return HAIR_MATS.get(c);
+  const m = toon(c);
+  if (!ANIME) return m;
+  const h = m.clone();
+  h.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, RIM, { uHi: { value: col(c).lerp(col('#ffffff'), 0.5) } });
+    s.fragmentShader = 'varying vec3 vCrown;\nuniform vec3 uRimColor, uHi;\nuniform float uRimPower, uRimStrength;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float el = vCrown.y / max(length(vCrown), 1e-4), az = atan(vCrown.x, vCrown.z), zig = abs(fract(az * 3.5) - 0.5) + 0.5 * abs(fract(az * 8.0) - 0.5);
+      float ring = smoothstep(0.60, 0.62, el + zig * 0.10) * (1.0 - smoothstep(0.75, 0.77, el - zig * 0.12));
+      diffuseColor.rgb = mix(diffuseColor.rgb, uHi, ring * 0.75);
+      float rimF = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), uRimPower);
+      totalEmissiveRadiance += mix(diffuseColor.rgb, uRimColor, 0.35) * rimF * uRimStrength * 0.8;`);
+    s.fragmentShader = softShade(s.fragmentShader);
+    s.vertexShader = 'attribute vec3 crown;\nvarying vec3 vCrown;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCrown = crown;');
+  };
+  h.customProgramCacheKey = () => 'hero-hair';
+  HAIR_MATS.set(c, h);
+  return h;
+}
+const HAIR_MATS = new Map();
+/** Marks where on the head a piece of hair sits; `tilt` and `lift` are how the piece is placed on the head. */
+function crowned(g, tilt = 0, lift = 0) {
+  const p = g.attributes.position, out = new Float32Array(p.count * 3), c = Math.cos(tilt), n = Math.sin(tilt);
+  for (let i = 0; i < p.count; i++) out.set([p.getX(i), p.getY(i) * c - p.getZ(i) * n + lift, p.getY(i) * n + p.getZ(i) * c], i * 3);
+  g.setAttribute('crown', new THREE.BufferAttribute(out, 3));
+  return g;
 }
 const MATS = new Map();
 function toon(color, o = {}) {
@@ -98,7 +134,7 @@ function toon(color, o = {}) {
 const glow = (c, i = 1.5) => toon(c, { emissive: c, ei: i });
 
 // Back faces pushed out along the normal in view space; width grows a little with distance so it reads at any zoom.
-const OUTLINE_W = { value: 0.0085 };
+const OUTLINE_W = { value: ANIME ? 0.0105 : 0.0085 };
 const OUTLINE = new THREE.MeshBasicMaterial({ color: '#170a22', side: THREE.BackSide });
 OUTLINE.onBeforeCompile = (s) => {
   s.uniforms.uOut = OUTLINE_W;
@@ -195,7 +231,7 @@ function facePoint(u, v, r) {
   return new THREE.Vector3(-r * Math.cos(phi) * Math.sin(th), r * Math.cos(th), r * Math.sin(phi) * Math.sin(th));
 }
 function paintFace(x, expr, look) {
-  const W = 512, H = 256, EY = H * EYE_V, RX = 50, RY = 60, ink = '#1c0c26';
+  const W = 512, H = 256, EY = H * EYE_V, RX = ANIME ? 55 : 50, RY = ANIME ? 70 : 60, ink = '#1c0c26';
   const hc = HAIRS[look.hc] || HAIRS[0], iris = IRIS[look.hc] || IRIS[0], skin = SKINS[look.skin] || SKINS[1];
   x.clearRect(0, 0, W, H);
   x.lineCap = x.lineJoin = 'round';
@@ -604,11 +640,11 @@ function makePet(type, M) {
 export function makeHero3D(look = {}) {
   look = Object.assign({ skin: 1, hc: 0, hs: 'short' }, look);
   const eq = Object.assign({}, look.equipment || {});
-  const skin = SKINS[look.skin] || SKINS[1], hc = HAIRS[look.hc] || HAIRS[0];
+  const skin = SKINS[look.skin] || SKINS[1], hc = hairColor(look.hc || 0, HAIRS[look.hc] || HAIRS[0]);
   const f = OUTFITS[eq.body] || OUTFITS.bare, bootC = FEET[eq.feet] || f.boots;
   const shirtMat = f.extra === 'chain' ? toon('#ffffff', { map: mailTexture(f.shirt) }) : toon(f.shirt);
   const M = {
-    skin: toon(skin), skinDk: toon(dark(skin)), hair: toon(hc), hairHi: toon(mixc(hc, '#ffffff', 0.42)),
+    skin: toon(skin), skinDk: toon(dark(skin)), hair: hairMat(hc), hairHi: toon(mixc(hc, '#ffffff', 0.42)),
     shirt: shirtMat, sleeve: toon(f.sleeve || f.shirt), pants: toon(f.pants || f.shirt), gloves: toon(f.gloves || skin),
     boot: toon(bootC), sole: toon(dark(dark(bootC))), belt: toon(f.belt || '#5a4632'), gold: toon('#e0b450'),
     helm: toon('#b4bcc8'), helmDk: toon('#6e7684'), metal: toon('#b4bcc8'),
@@ -750,16 +786,18 @@ export function makeHero3D(look = {}) {
   const faceCtx = faceCanvas.getContext('2d'), faceTex = new THREE.CanvasTexture(faceCanvas);
   faceTex.colorSpace = THREE.SRGBColorSpace;
   faceTex.anisotropy = 4;
-  const faceMesh = new THREE.Mesh(new THREE.SphereGeometry(0.2725, 48, 24, F_PHI0, F_PHI, F_TH0, F_TH),
-    new THREE.MeshToonMaterial({ map: faceTex, gradientMap: GRAD, transparent: true, depthWrite: false }));
+  const faceMat = new THREE.MeshToonMaterial({ map: faceTex, gradientMap: GRAD, transparent: true, depthWrite: false });
+  faceMat.onBeforeCompile = (s) => { s.fragmentShader = softShade(s.fragmentShader); };
+  faceMat.customProgramCacheKey = () => 'hero-face';
+  const faceMesh = new THREE.Mesh(new THREE.SphereGeometry(0.2725, 48, 24, F_PHI0, F_PHI, F_TH0, F_TH), faceMat);
   hs.add(faceMesh);
 
   // hair: a cap plus strands, each group on its own spring
   const capped = CAPPED(eq) && !!HEAD_GEAR[eq.head];
   if (look.hs !== 'bald') {
     const cap = group(hs, [0, 0, 0], [-0.61, 0, 0]);
-    part(new THREE.SphereGeometry(0.29, 32, 18, 0, Math.PI * 2, 0, 1.75), M.hair, cap);
-    if (!capped) part(new THREE.TorusGeometry(0.296, 0.013, 6, 30, 1.3), M.hairHi, hs, [0, 0, 0], null, [0.75, 0, Math.PI / 2 - 0.65], false);
+    part(crowned(new THREE.SphereGeometry(0.29, 32, 18, 0, Math.PI * 2, 0, 1.75), -0.61), M.hair, cap);
+    if (!capped && !ANIME) part(new THREE.TorusGeometry(0.296, 0.013, 6, 30, 1.3), M.hairHi, hs, [0, 0, 0], null, [0.75, 0, Math.PI / 2 - 0.65], false);
   }
   const spec = hairSpec(look, capped), HAIR_SPRING = { bangs: [140, 12, 0.25], sides: [70, 7, 0.8], back: [45, 5, 1.1], top: [90, 8, 0.5] };
   for (const [name, list] of Object.entries(spec)) {
@@ -767,7 +805,7 @@ export function makeHero3D(look = {}) {
     const pivot = group(hs, [0, 0.15, 0]), [k, c, gain] = HAIR_SPRING[name];
     springs.push({ obj: pivot, k, c, gain, offset: [0, -0.15, 0] });
     const g = mergeGeometries(list.map(([pts, r]) => strand(pts.map(([x, y, z]) => [x, y - 0.15, z]), r, 0.003)));
-    part(g, M.hair, pivot);
+    part(crowned(g, 0, 0.15), M.hair, pivot);
   }
   if (HEAD_GEAR[eq.head]) HEAD_GEAR[eq.head](hs, M, ctx);
   if (EYE_GEAR[eq.eyes]) EYE_GEAR[eq.eyes](hs);
@@ -1044,6 +1082,14 @@ export function makeHero3D(look = {}) {
     },
     emote(name, dur = 0.8) { st.emote = name; st.emoteT = dur; },
     setVisible(v) { root.visible = v; },
+    // Level of detail, from the caller's camera distance. Far away the ink outline is a pixel or
+    // two but still one draw call per body part (about half the hero's), so it goes.
+    lod(dist) {
+      const level = dist > 30 ? 1 : 0;
+      if (level === st.lod) return;
+      st.lod = level;
+      root.traverse((o) => { if (o.material === OUTLINE) o.visible = level === 0; });
+    },
   };
 }
 

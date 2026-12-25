@@ -169,7 +169,8 @@
     font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
     transition: border-color 0.15s, background 0.15s, color 0.15s;
   }
-  .tab-ico { display: block; font-size: 16px; line-height: 1; margin-bottom: 2px; }
+  .tab-ico { display: block; width: 34px; height: 34px; margin: 0 auto 2px; }
+  .slot-tab:not([aria-pressed="true"]) .tab-ico { opacity: 0.75; }
   .slot-tab:hover { border-color: var(--accent); color: var(--fg); }
   .slot-tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .slot-tab .eq-dot { display: block; width: 6px; height: 6px; border-radius: 50%; margin: 4px auto 0; background: transparent; }
@@ -196,7 +197,7 @@
   }
   .icard:hover { transform: translateY(-2px); }
   .icard .icard-icon { font-size: 32px; line-height: 1; }
-  .icard .icard-img { width: 48px; height: 48px; image-rendering: pixelated; }
+  .icard .icard-img { width: 84px; height: 84px; margin: -2px 0; }
   .icard-name { font-family: var(--display); font-size: 13px; line-height: 1.2; }
   .icard-rarity {
     font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
@@ -596,6 +597,7 @@
   $('edit').addEventListener('click', () => show('creator'));
   $('back').addEventListener('click', () => show(player.hasChar ? 'home' : 'landing'));
 
+  const SLOT_ART = { head: 'iron_helm', eyes: 'round_specs', body: 'steel_armor', rhand: 'iron_sword', lhand: 'wooden_shield', feet: 'leather_boots', pet: 'ui_paw' };
   let armTab = 'head';
   let armDirty = false;
   const STAT_MAX = { hp: 250, atk: 30, def: 30, mag: 30, spd: 20 };
@@ -616,7 +618,7 @@
     }).join('');
 
     $('aSlotTabs').innerHTML = SLOTS.map((slot) =>
-      `<button type="button" class="slot-tab" data-tab="${slot}" aria-pressed="${armTab === slot}"${eq[slot] ? ' data-filled' : ''}><span class="tab-ico">${SLOT_ICONS[slot]}</span>${SLOT_LABELS[slot]}<span class="eq-dot"></span></button>`
+      `<button type="button" class="slot-tab" data-tab="${slot}" aria-pressed="${armTab === slot}"${eq[slot] ? ' data-filled' : ''}><img class="tab-ico" src="/game/assets/icons/${SLOT_ART[slot]}.webp" alt="" width="34" height="34">${SLOT_LABELS[slot]}<span class="eq-dot"></span></button>`
     ).join('');
     $('aSlotTitle').textContent = 'Select ' + SLOT_LABELS[armTab] + ' Item';
 
@@ -628,7 +630,7 @@
     $('aItems').innerHTML = owned.map((id) => {
       const it = ITEMS[id];
       return `<button type="button" class="icard ${it.rarity}" data-equip="${id}" aria-pressed="${eq[armTab] === id}">`
-        + `<img class="icard-img" src="/game/assets/items/${id}.png" alt="" width="48" height="48">`
+        + `<img class="icard-img" src="/game/assets/icons/${id}.webp" alt="" width="84" height="84">`
         + `<b class="icard-name">${it.name}</b>`
         + `<span class="icard-rarity">${RARITIES[it.rarity].label}</span>`
         + `<span class="icard-pwr">PWR +${ipwr(it)}</span></button>`;

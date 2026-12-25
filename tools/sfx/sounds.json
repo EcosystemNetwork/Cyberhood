@@ -1,0 +1,429 @@
+{
+ "flow": "https://elevenlabs.io/app/flows/Vz91Y9m759EC9txQ4h2q",
+ "model": "eleven_text_to_sound_v3",
+ "sounds": {
+  "swing": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "rOf5XbmwCyK5ZbeHg4Sv",
+     "prompt": "Fast sword swoosh, sharp airy blade whoosh, high-pitched"
+    },
+    {
+     "id": "hA1npcA8RF9S0cnCvV5T",
+     "prompt": "Fast sword swoosh, sharp airy blade whoosh, high-pitched"
+    },
+    {
+     "id": "b4YWgWIbpllzU639MrmC",
+     "prompt": "Fast sword swoosh, sharp airy blade whoosh, high-pitched"
+    }
+   ]
+  },
+  "hit": {
+   "level": -12,
+   "takes": [
+    {
+     "id": "EqsozvIXMrpZWDylHtmt",
+     "prompt": "Sword blade slicing into a creature, punchy fleshy impact with a crisp metallic edge, close-mic, dry, single hit"
+    },
+    {
+     "id": "zOugcJcwZgKmPGpiSulp",
+     "prompt": "Sword blade slicing into a creature, punchy fleshy impact with a crisp metallic edge, close-mic, dry, single hit"
+    },
+    {
+     "id": "EZoc4FN26NgaKGVfZscL",
+     "prompt": "Sword blade slicing into a creature, punchy fleshy impact with a crisp metallic edge, close-mic, dry, single hit"
+    }
+   ]
+  },
+  "kill": {
+   "level": -12,
+   "takes": [
+    {
+     "id": "YUiuc4PuCepbV3jb68u0",
+     "prompt": "Small fantasy monster defeated, squelchy crunch followed by a soft magical dissolve, short, dry"
+    },
+    {
+     "id": "bALdo1Qh2ENFhc8RmvG1",
+     "prompt": "Small fantasy monster defeated, squelchy crunch followed by a soft magical dissolve, short, dry"
+    }
+   ]
+  },
+  "hurt": {
+   "level": -12,
+   "takes": [
+    {
+     "id": "9zYa2G0RwolljQSXyQ50",
+     "prompt": "Punch impact on leather armor, meaty thud with a slap"
+    },
+    {
+     "id": "HFqMm9W8IdArIn8zQwnV",
+     "prompt": "Punch impact on leather armor, meaty thud with a slap"
+    },
+    {
+     "id": "1CBfzqDIi3EVXrO6moOx",
+     "prompt": "Punch impact on leather armor, meaty thud with a slap"
+    }
+   ]
+  },
+  "faint": {
+   "level": -15,
+   "takes": [
+    {
+     "id": "vckyatfUfuXf5IZikJfz",
+     "prompt": "Defeat stinger, slow descending four-note soft harp and low bell melody, gentle and sad, fantasy game"
+    }
+   ]
+  },
+  "cast": {
+   "level": -15,
+   "takes": [
+    {
+     "id": "7rWAuJlFTsxZlL9ekGGC",
+     "prompt": "Magic staff firing a fireball, quick airy ignition whoosh with a warm crackle, short, dry"
+    },
+    {
+     "id": "9C9ph1HVxRba1shNrxAh",
+     "prompt": "Magic staff firing a fireball, quick airy ignition whoosh with a warm crackle, short, dry"
+    }
+   ]
+  },
+  "boom": {
+   "level": -9,
+   "takes": [
+    {
+     "id": "XzEFpVaQ1XhEbsatLvbW",
+     "prompt": "Fireball explosion, deep punchy boom with a fiery burst and short rumbling tail"
+    },
+    {
+     "id": "ZYMOPs1GPDmHLzfMBzko",
+     "prompt": "Fireball explosion, deep punchy boom with a fiery burst and short rumbling tail"
+    }
+   ]
+  },
+  "parry": {
+   "level": -13,
+   "takes": [
+    {
+     "id": "VKA6x2g79JsuuyZ8K0fa",
+     "prompt": "Metal shield deflecting a blow, bright ringing steel clang, single hit, short ring"
+    },
+    {
+     "id": "rk0uCNZvsu1OZRqzlWzw",
+     "prompt": "Metal shield deflecting a blow, bright ringing steel clang, single hit, short ring"
+    }
+   ]
+  },
+  "splat": {
+   "level": -14,
+   "takes": [
+    {
+     "id": "wgK2oA9wtuk11kwOLcJc",
+     "prompt": "Ripe tomato splatting on a wall, wet juicy squish, comedic, single hit, dry"
+    }
+   ]
+  },
+  "throw": {
+   "level": -19,
+   "takes": [
+    {
+     "id": "6yyXPxdMF5aukMDf4LpW",
+     "prompt": "Light quick throwing whoosh, soft airy swish"
+    },
+    {
+     "id": "x3btJuKciAZLlDZr5FOG",
+     "prompt": "Light quick throwing whoosh, soft airy swish"
+    }
+   ]
+  },
+  "crate": {
+   "level": -11,
+   "takes": [
+    {
+     "id": "nICa4LLEMiJUfdNralFn",
+     "prompt": "Wooden crate smashing apart, splintering planks and falling wood pieces, close-mic, dry"
+    },
+    {
+     "id": "QVon1U8p9S3jzQ7on9ie",
+     "prompt": "Wooden crate smashing apart, splintering planks and falling wood pieces, close-mic, dry"
+    }
+   ]
+  },
+  "chill": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "uvm1MS8mRx9GtRbDmGBD",
+     "prompt": "Ice freeze spell, quick crackling frost with glassy icy shimmer, short"
+    }
+   ]
+  },
+  "poof": {
+   "level": -14,
+   "takes": [
+    {
+     "id": "quKKPv0CU7ZjHzj56TA6",
+     "prompt": "Smoke bomb poof, soft muffled pop with a puffy airy hiss fading out, short"
+    }
+   ]
+  },
+  "jump": {
+   "level": -20,
+   "takes": [
+    {
+     "id": "IhFGmENfoA3iaCkLvPfQ",
+     "prompt": "Character jump, quick light cloth rustle and soft upward air whoosh, no voice, dry"
+    },
+    {
+     "id": "8d5zKHvqbtGCKuNvcosH",
+     "prompt": "Character jump, quick light cloth rustle and soft upward air whoosh, no voice, dry"
+    }
+   ]
+  },
+  "jump2": {
+   "level": -19,
+   "takes": [
+    {
+     "id": "niBmos1CyKDSZeB0E4qH",
+     "prompt": "Magical double jump, quick rising air whoosh with a light sparkle, no voice, short"
+    }
+   ]
+  },
+  "land": {
+   "level": -18,
+   "takes": [
+    {
+     "id": "ShLGnB37l02shoFjWNWC",
+     "prompt": "Landing from a jump, two boots thudding together on packed dirt, single dull thump, dry"
+    }
+   ]
+  },
+  "step": {
+   "level": -24,
+   "takes": [
+    {
+     "id": "97TRYdx52s42emczwZON",
+     "prompt": "One single soft footstep, leather boot on grassy dirt, short light thud with a faint crunch, close-mic, dry"
+    },
+    {
+     "id": "c5MquHtzBEEl5ror6oaj",
+     "prompt": "One single soft footstep, leather boot on grassy dirt, short light thud with a faint crunch, close-mic, dry"
+    },
+    {
+     "id": "ZsYlNFyvtXLQCEPNswFm",
+     "prompt": "One single soft footstep, leather boot on grassy dirt, short light thud with a faint crunch, close-mic, dry"
+    },
+    {
+     "id": "aEfzHqV43IwZkWoJNIbT",
+     "prompt": "One single soft footstep, leather boot on grassy dirt, short light thud with a faint crunch, close-mic, dry"
+    }
+   ]
+  },
+  "coin": {
+   "level": -18,
+   "takes": [
+    {
+     "id": "IuaxeCtDWAuAJmnc0PZC",
+     "prompt": "Gold coin pickup, two bright metallic coin clinks, warm short ring, fantasy game reward"
+    },
+    {
+     "id": "RC8c9L0qo85of67nQuLC",
+     "prompt": "Gold coin pickup, two bright metallic coin clinks, warm short ring, fantasy game reward"
+    },
+    {
+     "id": "Y2ILDGyMYHX57xeWJ0Gv",
+     "prompt": "Gold coin pickup, two bright metallic coin clinks, warm short ring, fantasy game reward"
+    }
+   ]
+  },
+  "pickup": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "znPhn2N1bqhJoiQ8XeTk",
+     "prompt": "Item pickup, soft pop with a small warm wooden marimba pluck, fantasy game, short"
+    }
+   ]
+  },
+  "levelup": {
+   "level": -14,
+   "takes": [
+    {
+     "id": "YWRIklWg0fclZWaASlT8",
+     "prompt": "Level up fanfare, bright rising harp and chimes with a triumphant shimmering finish, fantasy game"
+    }
+   ]
+  },
+  "heal": {
+   "level": -18,
+   "takes": [
+    {
+     "id": "Cl1a6ucbVEx26rqAoERl",
+     "prompt": "Healing spell, warm gentle rising shimmer with soft bells, soothing, short"
+    }
+   ]
+  },
+  "win": {
+   "level": -15,
+   "takes": [
+    {
+     "id": "r3bXHmHufOajwPlWjM73",
+     "prompt": "Short medieval victory fanfare, triumphant brass horns with a drum hit, single phrase"
+    }
+   ]
+  },
+  "buy": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "7x7mAezFhj53SpSQcE6u",
+     "prompt": "Handful of gold coins dropped into a leather pouch, bright jingle"
+    },
+    {
+     "id": "ADsnj1pUJAxi1AMVxZGa",
+     "prompt": "Handful of gold coins dropped into a leather pouch, bright jingle"
+    }
+   ]
+  },
+  "craft": {
+   "level": -16,
+   "takes": [
+    {
+     "id": "AbJ9AOWg5C3UOkeI7F2T",
+     "prompt": "Blacksmith hammer striking an anvil twice, bright metallic clinks with a short ring"
+    }
+   ]
+  },
+  "equip": {
+   "level": -18,
+   "takes": [
+    {
+     "id": "lPyFZyWBBDafs8N1fMj2",
+     "prompt": "Metal buckle clasp snapping shut on leather armor, crisp click"
+    },
+    {
+     "id": "eXmm619FIHUdx5SqvOgQ",
+     "prompt": "Metal buckle clasp snapping shut on leather armor, crisp click"
+    }
+   ]
+  },
+  "plant": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "GL2BtcMJdZsPeGV3Jown",
+     "prompt": "Planting a seed, hand patting loose soil, soft earthy rustle and thump, close-mic, dry"
+    },
+    {
+     "id": "Juvjncr5ojKkQgrWNW84",
+     "prompt": "Hand digging and patting garden soil, crumbly earth scoop"
+    }
+   ]
+  },
+  "harvest": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "c9z5yk8EepoqPcdplsmq",
+     "prompt": "Harvesting a crop, leafy stem snap and rustle pulled from soil, crisp, close-mic, dry"
+    },
+    {
+     "id": "BmpK2HhNjsb9MBDWk1Dq",
+     "prompt": "Harvesting a crop, leafy stem snap and rustle pulled from soil, crisp, close-mic, dry"
+    }
+   ]
+  },
+  "build": {
+   "level": -15,
+   "takes": [
+    {
+     "id": "FnWrfKYrFMAiqNGRLrxV",
+     "prompt": "Loud solid knock of a wooden block placed on wood"
+    },
+    {
+     "id": "gO6v69b6UOnmbMMRvNuY",
+     "prompt": "Loud solid knock of a wooden block placed on wood"
+    },
+    {
+     "id": "wWlvORbClDAw4g17IJWJ",
+     "prompt": "Loud solid knock of a wooden block placed on wood"
+    }
+   ]
+  },
+  "break": {
+   "level": -14,
+   "takes": [
+    {
+     "id": "ocXut3GvXnAWDAICTpU9",
+     "prompt": "Loud axe chop into a log, sharp wooden crack"
+    },
+    {
+     "id": "vHrW4IjEDaiO6uth1g4e",
+     "prompt": "Loud axe chop into a log, sharp wooden crack"
+    },
+    {
+     "id": "pGj5gzWnKUe5Zld0wJPX",
+     "prompt": "Loud axe chop into a log, sharp wooden crack"
+    },
+    {
+     "id": "JIVh7P8iZuQ79B0UfNv3",
+     "prompt": "Loud axe chop into a log, sharp wooden crack"
+    }
+   ]
+  },
+  "claim": {
+   "level": -15,
+   "takes": [
+    {
+     "id": "zjoitTz810s6CKkVw0g1",
+     "prompt": "Land claimed stinger, warm three-note rising bell and harp chord, proud and bright, fantasy game"
+    }
+   ]
+  },
+  "ui": {
+   "level": -23,
+   "takes": [
+    {
+     "id": "Ucgp4h6J9reboh7Jzmnr",
+     "prompt": "Interface button click, single tiny soft wooden tick, very short, dry"
+    }
+   ]
+  },
+  "open": {
+   "level": -20,
+   "takes": [
+    {
+     "id": "TWycuTf900YWBXfzl8jv",
+     "prompt": "Leather backpack opening, soft flap and light cloth rustle, short, close-mic, dry"
+    }
+   ]
+  },
+  "close": {
+   "level": -20,
+   "takes": [
+    {
+     "id": "EiawrS3B35ESsUm022hD",
+     "prompt": "Leather backpack closing, soft muffled flap thump, short, close-mic, dry"
+    }
+   ]
+  },
+  "chat": {
+   "level": -21,
+   "takes": [
+    {
+     "id": "cGyhRyfkdNcdLbQzP5gX",
+     "prompt": "Chat message notification, soft two-note wooden marimba blip, friendly, quiet, short"
+    }
+   ]
+  },
+  "ask": {
+   "level": -17,
+   "takes": [
+    {
+     "id": "KPCNr2MlqB5MaIsaZJQk",
+     "prompt": "Player request alert, small hand bell rung twice, clear and attention-getting, short ring"
+    }
+   ]
+  }
+ }
+}

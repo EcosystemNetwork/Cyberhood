@@ -60,20 +60,22 @@ export function pixelRatio(preset, devicePixelRatio, scale = 1) {
  *   flickers between two scales.
  * - After any change it waits `cooldownMs` and starts a fresh window, so it
  *   judges the new scale, not frames from the old one.
+ * - If the floor is no faster than full scale was, pixels aren't the problem (a busy
+ *   CPU, a 30 Hz screen): it goes back to full scale and leaves it for `retryMs`.
  * - Frames over 250 ms are a hidden tab or a breakpoint, not a slow GPU: ignored.
  */
 export function createGovernor({
   budgetMs = 1000 / 55, min = 0.68, max = 1, window = 45, cooldownMs = 2000,
-  down = 0.08, up = 0.04,
+  down = 0.08, up = 0.04, retryMs = 300000,
 } = {}) {
-  let scale = max, lastChange = -Infinity;
+  let scale = max, lastChange = -Infinity, fullP90 = 0, holdUntil = -Infinity;
   const frames = [];
   return {
     get scale() { return scale; },
     setRange(lo, hi = max) { min = lo; max = hi; scale = Math.min(max, Math.max(min, scale)); },
-    reset() { scale = max; frames.length = 0; lastChange = -Infinity; },
+    reset() { scale = max; frames.length = 0; lastChange = holdUntil = -Infinity; },
     push(ms, now) {
-      if (!(ms > 0) || ms > 250) return scale;
+      if (!(ms > 0) || ms > 250 || now < holdUntil) return scale;
       frames.push(ms);
       if (frames.length < window || now - lastChange < cooldownMs) {
         if (frames.length > window) frames.shift();
@@ -82,7 +84,11 @@ export function createGovernor({
       const p90 = [...frames].sort((a, b) => a - b)[Math.floor(frames.length * 0.9)];
       frames.length = 0;
       let next = scale;
-      if (p90 > budgetMs * 1.2) next = Math.max(min, scale - down);
+      if (p90 > budgetMs * 1.2) {
+        if (scale === max) fullP90 = p90;
+        if (scale > min) next = Math.max(min, scale - down);
+        else if (p90 > fullP90 * 0.9) { next = max; holdUntil = now + retryMs; }
+      }
       else if (p90 < budgetMs * 0.75) next = Math.min(max, scale + up);
       next = Math.round(next * 100) / 100;
       if (next !== scale) { scale = next; lastChange = now; }
